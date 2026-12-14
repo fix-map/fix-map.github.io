@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>找師傅・師傅認領・代管工作台｜高雄修繕師傅地圖</title>
+<meta name="description" content="高雄 38 區、21,148 家修繕業者全名單：依區域和問題找水電、抓漏、冷氣、熱水器師傅；師傅可用 LINE 認領自己的店；包租代管業者有免費工作台。">
+<link rel="canonical" href="https://fix-map.github.io/app.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.7.0/style.css">
+<style>
+/*
+VOICE: 工地老手的口吻——短句、直接、講「哪一區、誰、多久能來」。
+IDEA: 整座城市是一張管線圖。資料像水從稅籍總管流進來，經過三個閥門（找師傅／陌開／認領），最後流到用戶手上。
+PICTURE: 上方是一條銅管，四個閥門是四站，一顆水滴沿管線流到目前那站；背景是夜間施工藍圖格線＋上升的水珠粒子。
+COLOUR and TYPE: 石墨綠黑 #0d1716 主場景、水青 #5fe1ff 主重點、銅管 #d98a55 只用在線條、品管綠 #3ddc84、安燈紅 #ff5a4a；Noto Sans TC 900 大標、Barlow Condensed 800 數字、霞鶩文楷 說明句。
+LAYOUT: 手機優先的功能（找師傅、業者認領）在電腦上直接放進手機框預覽；電腦優先的功能（陌開戰情）用整片三欄工作台；每站一個畫面不捲。
+*/
+:root{--bg:#0d1716;--bg2:#12201f;--ink:#e9f3f1;--mut:#9fb5b1;--line:rgba(159,181,177,.18);--water:#5fe1ff;--copper:#d98a55;--ok:#3ddc84;--warn:#ffcf5a;--ng:#ff5a4a;--glass:rgba(18,32,31,.72);--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background:
+ linear-gradient(rgba(95,225,255,.045) 1px,transparent 1px) 0 0/32px 32px,
+ linear-gradient(90deg,rgba(95,225,255,.045) 1px,transparent 1px) 0 0/32px 32px,
+ radial-gradient(1200px 600px at var(--gx,20%) -10%,rgba(95,225,255,.14),transparent 60%),
+ radial-gradient(900px 500px at 110% 110%,rgba(217,138,85,.12),transparent 60%);transition:background-position .8s;z-index:0;pointer-events:none}
+body[data-g="2"]::before{--gx:60%}
+body[data-g="3"]::before{--gx:85%}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wf{font-family:"LXGW WenKai TC","Noto Sans TC",serif}
+.num{font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-weight:800;letter-spacing:.01em}
+mark{background:linear-gradient(transparent 55%,rgba(95,225,255,.35) 55%);color:inherit;padding:0 2px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+
+/* ===== top: brand + pipe strip ===== */
+header{position:relative;z-index:5;padding:10px 18px 0;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut)}
+.brand b{color:var(--ink);font-weight:900;font-size:14px;letter-spacing:.04em}
+.brand .src{margin-left:auto}
+.pipe{position:relative;height:74px}
+.pipe svg{position:absolute;inset:0;width:100%;height:100%}
+.stations{position:absolute;inset:0;display:flex;justify-content:space-between;padding:0 4%}
+.st{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mut);padding-top:20px;min-width:72px}
+.st .v{width:26px;height:26px;border-radius:50%;border:3px solid var(--copper);background:var(--bg);display:grid;place-items:center;font:800 13px "Barlow Condensed";color:var(--copper);transition:.3s}
+.st .t{font-weight:700;font-size:13px;white-space:nowrap}
+.st .d{font-size:10.5px;padding:0 7px;border-radius:99px;border:1px solid var(--line)}
+.st.on{color:var(--ink)}
+.st.on .v{border-color:var(--water);color:var(--bg);background:var(--water);box-shadow:0 0 18px rgba(95,225,255,.6)}
+.pipe svg.drop{position:absolute;inset:auto;top:-1px;width:16px;height:20px;transition:left .7s cubic-bezier(.6,-.2,.3,1.3);pointer-events:none;filter:drop-shadow(0 0 6px rgba(95,225,255,.8))}
+
+main{position:relative;z-index:2;height:calc(100% - 112px);padding:6px 18px 14px}
+.page{display:none;height:100%;animation:in .45s ease}
+.page.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lead{display:flex;flex-direction:column;gap:6px;max-width:360px}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--water)}
+h1{font-weight:900;font-size:clamp(26px,3vw,40px);line-height:1.15}
+.lead p{color:var(--mut)}
+.devtag{display:inline-flex;gap:6px;align-items:center;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;width:max-content}
+.devtag svg{width:14px;height:14px}
+.glass{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--r)}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:99px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--water);color:#062024;border-color:var(--water);font-weight:700}
+.btn{white-space:nowrap;flex:none;border:0;border-radius:12px;padding:9px 14px;font-weight:700;background:rgba(95,225,255,.12);color:var(--water)}
+.btn.solid{background:var(--water);color:#062024}
+.small{font-size:12px;color:var(--mut)}
+
+/* ===== phone frame pages ===== */
+.split{width:100%;display:grid;grid-template-columns:minmax(260px,360px) auto 1fr;gap:34px;align-items:center}
+.phone{width:390px;height:min(780px,100%);max-height:100%;border-radius:44px;border:10px solid #1e2b2a;box-shadow:0 0 0 1px #2c3c3a,0 30px 80px rgba(0,0,0,.6);background:#0a1312;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.phone::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:20px;background:#000;z-index:3}
+.scr{flex:1;display:flex;flex-direction:column;overflow:hidden;padding-top:38px}
+.side-notes{display:flex;flex-direction:column;gap:12px;max-width:340px}
+.note{padding:14px 16px}
+.note h4{font-size:14px;margin-bottom:4px}
+.note p{font-size:13px;color:var(--mut)}
+
+/* find */
+.f-top{padding:6px 14px 8px}
+.f-top h3{font-weight:900;font-size:20px}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+.row::-webkit-scrollbar{display:none}
+.prob{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.prob button{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;padding:8px 2px 6px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.prob button svg{width:22px;height:22px;stroke:var(--water);fill:none;stroke-width:1.8}
+.prob button.on{border-color:var(--water);background:rgba(95,225,255,.14)}
+.tg{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tg label{font-size:12px;display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.tg input{accent-color:var(--water)}
+.count{display:flex;align-items:baseline;gap:6px;padding:4px 14px;border-top:1px solid var(--line)}
+.count .num{font-size:30px;color:var(--water)}
+.list{flex:1;overflow-y:auto;padding:4px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.card{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.025);animation:in .35s ease both}
+.card .nm{font-weight:700;display:flex;gap:6px;align-items:center}
+.card .nm .yr{margin-left:auto;font:800 15px "Barlow Condensed";color:var(--water);white-space:nowrap}
+.card .ad{font-size:12px;color:var(--mut)}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}
+.tag{font-size:11px;border-radius:6px;padding:1px 6px;background:rgba(95,225,255,.1);color:#bfeffa}
+.tag.pick{background:rgba(61,220,132,.16);color:#9ff0c2}
+.tag.side{background:rgba(255,255,255,.06);color:var(--mut)}
+.acts{display:flex;gap:6px;margin-top:6px}
+.acts a,.acts button{flex:1;text-align:center;text-decoration:none;font-size:12.5px;font-weight:700;border-radius:10px;padding:7px 0;background:rgba(95,225,255,.1);color:var(--water);border:0}
+.acts .star.on{background:var(--warn);color:#2a1d00}
+.more{margin:6px auto 0}
+.tabbar{display:flex;border-top:1px solid var(--line);background:#0b1514}
+.tabbar button{flex:1;background:none;border:0;padding:9px 0 14px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabbar button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tabbar button.on{color:var(--water)}
+.empty{padding:30px 10px;text-align:center;color:var(--mut)}
+
+/* ===== desk: war room ===== */
+.desk{width:100%;display:grid;grid-template-columns:250px 1fr;grid-template-rows:auto 1fr;gap:12px;min-height:0}
+.desk .lead{grid-column:1/3;max-width:none;flex-direction:row;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.desk .lead h1{font-size:clamp(24px,2.4vw,32px)}
+.kpis{display:flex;gap:10px;margin-left:auto}
+.kpi{padding:6px 14px;min-width:92px}
+.kpi .num{font-size:28px;line-height:1}
+.kpi span{font-size:11px;color:var(--mut)}
+.filters{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;min-height:0}
+.filters h5{font-size:12px;color:var(--mut);letter-spacing:.1em;margin-bottom:5px}
+.filters .chips{display:flex;flex-wrap:wrap;gap:5px}
+.filters .chip{padding:4px 9px;font-size:12px}
+.filters input[type=search],.filters select{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.filters input[type=range]{width:100%;accent-color:var(--water)}
+.work{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:10px;min-height:0;position:relative}
+.work.withpanel{grid-template-columns:1fr 330px}
+.distbar{display:flex;gap:3px;align-items:flex-end;height:64px;padding:8px 12px 18px;position:relative}
+.distbar button{flex:1;background:rgba(95,225,255,.25);border:0;border-radius:4px 4px 0 0;position:relative;min-width:6px;transition:height .4s}
+.distbar button.on{background:var(--water)}
+.distbar button:hover::after,.distbar button.on::after{content:attr(data-l);position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:10px;white-space:nowrap;color:var(--mut)}
+.tbl{overflow:auto;min-height:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:#132422;text-align:left;font-weight:700;color:var(--mut);font-size:12px;padding:8px;cursor:pointer;white-space:nowrap;z-index:1}
+td{padding:7px 8px;border-top:1px solid var(--line);white-space:nowrap}
+td.n{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+tr{cursor:pointer}
+tbody tr:hover{background:rgba(95,225,255,.06)}
+tr.sel{background:rgba(95,225,255,.12)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#44524f;vertical-align:middle}
+.s1{background:var(--warn)}.s2{background:var(--water)}.s3{background:var(--ok)}.s4{background:var(--ng)}
+.pager{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.pager .btn{padding:5px 10px}
+.panel{grid-row:1/4;grid-column:2;padding:14px;overflow-y:auto;display:none;flex-direction:column;gap:10px;animation:in .3s ease}
+.work.withpanel .panel{display:flex}
+.panel h3{font-weight:900;font-size:19px;line-height:1.3}
+.panel dl{display:grid;grid-template-columns:70px 1fr;gap:4px 8px;font-size:13px}
+.panel dt{color:var(--mut)}
+.stbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.stbtns button{font-size:11.5px;border:1px solid var(--line);background:none;border-radius:8px;padding:6px 0}
+.stbtns button.on{background:var(--water);color:#062024;font-weight:700}
+.panel textarea{width:100%;min-height:90px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:8px}
+.x{margin-left:auto;background:none;border:0;color:var(--mut);font-size:20px}
+
+/* ===== claim ===== */
+.steps{display:flex;gap:4px;padding:6px 14px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--water)}
+.cl{flex:1;overflow-y:auto;padding:8px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.cl h3{font-weight:900;font-size:21px;line-height:1.3}
+.cl input[type=text],.cl input[type=tel],.cl select{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.pickrow{display:flex;flex-direction:column;gap:6px}
+.pickrow button{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;padding:9px 12px}
+.pickrow button b{display:block}
+.pubcard{border:1px solid var(--water);border-radius:16px;padding:14px;background:linear-gradient(160deg,rgba(95,225,255,.12),rgba(255,255,255,.02))}
+.badge{display:inline-flex;gap:4px;align-items:center;font-size:11px;font-weight:700;color:#062024;background:var(--ok);border-radius:99px;padding:2px 8px}
+
+/* ===== data flow page ===== */
+.flow{width:100%;display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:30px;align-items:center}
+.layers{display:flex;flex-direction:column;gap:8px}
+.layer{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;padding:12px 16px;text-align:left;border:1px solid var(--line);background:var(--glass);border-radius:14px;position:relative;overflow:hidden}
+.layer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:linear-gradient(90deg,rgba(95,225,255,.18),transparent);transition:width .8s}
+.layer.on::before{--w:100%}
+.layer .num{font-size:26px;color:var(--water);position:relative}
+.layer b{position:relative}
+.layer .small{position:relative}
+.layer .st2{position:relative;font-size:11px;padding:2px 8px;border-radius:99px}
+.done{background:rgba(61,220,132,.18);color:#9ff0c2}
+.todo{background:rgba(255,207,90,.16);color:#ffe39c}
+.detail{padding:16px;margin-top:4px;font-size:13.5px;color:var(--mut)}
+.detail b{color:var(--ink)}
+.matrix{font-size:13px}
+.matrix td,.matrix th{padding:7px 10px;white-space:normal}
+.matrix .y{color:var(--ok);font-weight:700}
+.matrix .m{color:var(--warn)}
+
+/* ===== mobile ===== */
+@media (max-width:820px){
+ body{overflow:hidden;font-size:14.5px}
+ header{padding:6px 8px 0}
+ .brand .src{display:none}
+ .pipe{height:58px}
+ .st{min-width:0}.st .t{font-size:11.5px}.st .d{display:none}
+ main{height:calc(100% - 86px);padding:2px 0 0}
+ .split,.flow{display:flex;flex-direction:column;gap:0;height:100%}
+ .split>.lead,.split>.side-notes{display:none}
+ .phone{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
+ .phone::before{display:none}
+ .scr{padding-top:0}
+ .desk{display:flex;flex-direction:column;padding:0 10px;gap:8px}
+ .desk .lead h1{font-size:22px}.kpis{margin:0;flex-wrap:wrap}.kpi{min-width:0;padding:4px 10px}.kpi .num{font-size:20px}
+ .desk .lead p{display:none}
+ .filters{flex-direction:row;overflow-x:auto;padding:8px;gap:8px;flex:none}
+ .filters>div{min-width:200px}
+ .work,.work.withpanel{display:flex;flex-direction:column;flex:1;min-height:0}
+ .distbar{display:none}
+ .panel{position:fixed;inset:auto 0 0 0;max-height:75%;z-index:20;border-radius:20px 20px 0 0}
+ .mobile-hint{display:block!important}
+ .flow{padding:0 12px;overflow-y:auto;gap:12px}
+ .flow .lead{max-width:none}
+}
+.mobile-hint{display:none;font-size:12px;color:#2a1d00;background:var(--warn);border-radius:10px;padding:6px 10px}
+/* ===== sub pills + 代管工作台 ===== */
+body{display:flex;flex-direction:column}
+main{flex:1;min-height:0;height:auto!important}
+.subs{display:none;gap:6px;justify-content:center;padding:2px 0 4px;flex-wrap:wrap}
+.subs.on{display:flex}
+.subs button{white-space:nowrap;flex:none;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:99px;padding:4px 12px 4px 4px;font-size:12.5px;display:flex;align-items:center;gap:6px;color:var(--mut)}
+.subs button b{font:800 13px "Barlow Condensed";width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(217,138,85,.25);color:var(--copper)}
+.subs button.on{color:var(--ink);border-color:var(--water)}
+.subs button.on b{background:var(--water);color:#062024}
+.subs button i{font-style:normal;font-size:10px;opacity:.7}
+.page.sub{display:none}.page.sub.on{display:flex}
+.ws{width:100%;display:grid;grid-template-columns:1fr 340px;grid-template-rows:auto 1fr;gap:12px;min-height:0}
+.ws>.lead{grid-column:1/3;max-width:none;flex-direction:row;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.ws>.lead h1{font-size:clamp(22px,2.3vw,30px)}
+.ws .box{padding:12px;overflow:auto;min-height:0}
+.ws .box h4{font-size:13px;color:var(--mut);margin-bottom:6px;letter-spacing:.08em}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fm label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+.fm label.w{grid-column:1/3}
+.fm input,.fm select,.ws select,.ws input[type=text],.ws input[type=number],.ws input[type=date]{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:14px;width:100%}
+.fm input.bad{border-color:var(--ng);box-shadow:0 0 0 3px rgba(255,90,74,.18)}
+.warn{font-size:12px;color:#ffb3aa;background:rgba(255,90,74,.12);border-radius:8px;padding:6px 9px}
+.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.calc div{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.calc .num{font-size:24px;color:var(--water);display:block;line-height:1.1}
+.calc span{font-size:11px;color:var(--mut)}
+.pill{font-size:11px;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.pill.d{background:rgba(95,225,255,.14);color:#bfeffa}.pill.b{background:rgba(217,138,85,.18);color:#f3c3a2}
+.pill.exp{background:rgba(255,207,90,.18);color:#ffe39c}.pill.ng{background:rgba(255,90,74,.16);color:#ffb3aa}.pill.ok{background:rgba(61,220,132,.16);color:#9ff0c2}
+.r-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sample{font-size:11px;color:#ffe39c;border:1px dashed rgba(255,207,90,.5);border-radius:8px;padding:3px 8px;width:max-content}
+/* calendar */
+.cal{padding:0 12px}
+.cal .mh{display:flex;align-items:center;gap:8px;padding:2px 0 6px}
+.cal .mh b{font:800 22px "Barlow Condensed";flex:1;text-align:center}
+.cal .mh button{background:rgba(95,225,255,.1);border:0;color:var(--water);border-radius:10px;width:36px;height:32px;font-size:16px}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.grid7 .wd{font-size:11px;color:var(--mut)}
+.grid7 button{background:rgba(255,255,255,.03);border:1px solid transparent;border-radius:9px;height:38px;font:700 14px "Barlow Condensed";position:relative;color:var(--ink)}
+.grid7 button.today{border-color:var(--water)}
+.grid7 button.sel{background:var(--water);color:#062024}
+.grid7 button .ds{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);display:flex;gap:2px}
+.grid7 button .ds i{width:5px;height:5px;border-radius:50%;background:var(--water)}
+.grid7 button .ds i.o{background:var(--copper)}.grid7 button .ds i.ng{background:var(--ng)}.grid7 button .ds i.ok{background:var(--ok)}
+.evs{flex:1;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.ev{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.025)}
+.ev .a{font-weight:700;font-size:13.5px}
+.ev .s{font-size:11.5px;color:var(--mut);grid-column:1}
+.ev .num{font-size:19px;grid-row:1;grid-column:2;text-align:right}
+.ev button{grid-column:2;border:0;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;background:rgba(95,225,255,.12);color:var(--water)}
+.ev.done{opacity:.55}.ev.done button{background:rgba(61,220,132,.18);color:#9ff0c2}
+.ev.late{border-color:rgba(255,90,74,.6)}
+/* contract docs */
+.doc{background:#f4f7f6;color:#1b2422;border-radius:12px;padding:22px 26px;font-size:13.5px;line-height:1.8;overflow:auto}
+.doc h2{font-weight:900;text-align:center;font-size:19px;margin-bottom:10px;letter-spacing:.2em}
+.doc h5{font-size:13.5px;margin-top:8px}
+.doc mark{background:#bff1ff;color:#08343d;padding:0 3px;border-radius:3px;font-weight:700}
+.doc mark.empty{background:#ffd9d4;color:#7a1b10}
+.dtabs{display:flex;gap:6px;margin-bottom:8px}
+/* ledger */
+.lg td,.lg th{font-size:12.5px}
+.lg .neg{color:#ffb3aa}.lg .pos{color:#9ff0c2}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bars .br{display:grid;grid-template-columns:120px 1fr 80px;gap:8px;align-items:center;font-size:12px}
+.bars .tr{height:12px;border-radius:6px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.bars .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--water);border-radius:6px}
+.bars .tr i.o{background:var(--copper)}
+/* tickets */
+.tk{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:4px}
+.tk .h{display:flex;gap:6px;align-items:center;font-weight:700}
+.tk .h .pill{margin-left:auto}
+.flowst{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.flowst button{font-size:11px;border:1px solid var(--line);background:none;border-radius:8px;padding:5px 0;color:var(--mut)}
+.flowst button.on{background:var(--water);color:#062024;font-weight:700;border-color:var(--water)}
+.vpick{display:flex;flex-direction:column;gap:6px}
+.vpick button{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;padding:8px 10px}
+.vpick button.on{border-color:var(--water);background:rgba(95,225,255,.12)}
+.vpick button b{display:block}
+@media (max-width:820px){
+ .subs{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:2px 8px 4px}
+ .subs button i{display:none}
+ .ws{display:flex;flex-direction:column;padding:0 10px;overflow-y:auto}
+ .ws>.lead p{display:none}
+ .ws>*{flex:none}
+ .ws .box{overflow-x:auto}
+ .bars .br{grid-template-columns:90px 1fr 64px}
+}
+
+body[data-g="4"]::before{--gx:40%}body[data-g="5"]::before{--gx:70%}
+
+/* ===== v3 軟體版：依角色分開 ===== */
+header{padding:10px 18px 8px;border-bottom:1px solid var(--line);background:rgba(13,23,22,.7);backdrop-filter:blur(8px)}
+.brand{font-size:12px}
+.pipe,.subs{display:none!important}
+.tabs{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-top:6px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{display:flex;gap:6px;align-items:center;text-decoration:none;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 5px;font-size:13.5px;white-space:nowrap;flex:none}
+.tabs a b{font:800 13px "Barlow Condensed";width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.tabs a.on{color:#081614;background:var(--rc);border-color:var(--rc);font-weight:700}
+.tabs a.on b{background:rgba(0,0,0,.18)}
+.rsw{flex:none;border:0;background:none;color:var(--ink);font-weight:900;font-size:15px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;padding:0 12px 0 10px;margin-right:4px;border-left:4px solid var(--rc)}
+.rsw i{font-style:normal;font-size:10.5px;color:var(--mut);font-weight:400}
+main{padding-top:12px}
+.split{display:flex!important;justify-content:center;align-items:stretch}
+.split>.lead,.split>.side-notes{display:none!important}
+.phone{width:min(460px,100%)!important;height:100%!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:0 20px 60px rgba(0,0,0,.45)!important}
+.phone::before{display:none}.scr{padding-top:8px!important}
+.ws>.lead h1,.ws>.lead p,.ws>.lead .eyebrow,.ws>.lead .devtag,.desk>.lead h1,.desk>.lead p,.desk>.lead .eyebrow,.desk>.lead .devtag,.flow>.lead{display:none!important}
+.ws{grid-template-rows:auto 1fr}.desk .lead{min-height:0}
+.flow{grid-template-columns:1fr!important;max-width:900px;margin:0 auto}
+#picker{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(5,10,10,.82);backdrop-filter:blur(6px);padding:16px}
+#picker.on{display:grid}
+#picker .box{max-width:880px;width:100%}
+#picker h2{font-weight:900;font-size:clamp(24px,3vw,34px);margin-bottom:4px}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.roles button{text-align:left;border:1px solid var(--line);border-top:4px solid var(--rc);background:var(--glass);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .2s}
+.roles button:hover{transform:translateY(-3px);border-color:var(--rc)}
+.roles b{font-size:18px;font-weight:900}.roles span{font-size:13px;color:var(--mut)}.roles em{font-style:normal;font-size:12px;color:var(--rc);margin-top:auto}
+.lgbtn{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:13px;font-weight:700;font-size:15px;border:0}
+.lgbtn svg{width:22px;height:22px}
+.lgbtn.line{background:#06C755;color:#fff}.lgbtn.google{background:#fff;color:#1f1f1f}
+@media (max-width:820px){.brand>span{display:none}.roles{grid-template-columns:1fr 1fr}.roles button{min-height:0}header{padding:6px 8px}.brand .src{display:none}main{padding:8px 0 0}.phone{border:0!important;border-radius:0!important;box-shadow:none!important}}
+#pmlogin{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(5,10,10,.8);padding:16px}
+#pmlogin.on{display:grid}
+#pmform{width:min(380px,100%);padding:22px;display:flex;flex-direction:column;gap:10px}
+#pmform h3{font-weight:900;font-size:20px}
+#pmform input{width:100%;margin-top:4px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);font-size:16px}
+.tabs .who{font-size:12px;color:var(--mut);white-space:nowrap;flex:none}
+.tabs .btn{padding:6px 12px}
+body[data-auth="1"] .sample{display:none}
+.brand .home{color:var(--water);text-decoration:none;font-weight:700;margin-right:10px;white-space:nowrap}.brand .home:hover{text-decoration:underline}
+</style>
+</head>
+<body data-g="1">
+<canvas id="fx"></canvas>
+<header>
+ <div class="brand"><a class="home" href="./">← 首頁</a><b>修繕師傅地圖・高雄</b><span>稅籍全覆蓋・代管工作台為示意資料</span><span class="src" id="src"></span></div>
+ <nav class="tabs" id="tabs" aria-label="功能"></nav>
+</header>
+<div id="picker"><div class="box"><span class="eyebrow">修繕師傅地圖・高雄</span><h2>你是哪一種使用者？</h2><p class="wf" style="color:var(--mut)">不同身分看到不同功能。之後隨時可以從左上角切換。</p><div class="roles"></div></div></div>
+<div id="pmlogin"><form id="pmform" class="glass" autocomplete="on"><h3>包租代管業者登入</h3><p class="small">登入後看到你自己的物件（姓名已遮蔽、帳號已移除）。</p>
+<label class="small">帳號<input id="pmu" name="username" autocomplete="username" required></label><label class="small">密碼<input id="pmp" name="password" type="password" autocomplete="current-password" required></label>
+<p id="pmmsg" class="small" style="color:#ffb3aa;min-height:1.2em"></p><div style="display:flex;gap:8px"><button type="button" class="btn" data-pmx>取消</button><button class="btn solid" style="flex:1">登入</button></div>
+<p class="small">試作版：資料加密放在網頁裡，你修改的內容只存在這台裝置。</p></form></div>
+<main>
+ <!-- P1 找師傅 -->
+ <section class="page" id="p1" data-g="1">
+  <div class="split">
+   <div class="lead">
+    <span class="eyebrow">站 1 ・ 給包租代管、房東</span>
+    <h1>報修一來，<br>三分鐘找到附近師傅</h1>
+    <p class="wf">在現場、在車上用，所以<mark>做成手機</mark>：先選區、再點問題，有登記的業者全部列出來，一鍵查電話或導航。</p>
+    <span class="devtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/></svg>手機優先</span>
+   </div>
+   <div class="phone"><div class="scr" id="find"></div></div>
+   <div class="side-notes">
+    <div class="note glass"><h4>排序就是「常用篩選」</h4><p>Google 好評的排前面，再來是主業做修繕的，接著依年資排序。母體一筆都不刪。</p></div>
+    <div class="note glass"><h4>為什麼沒有電話？</h4><p>稅籍資料只有登記名稱和地址。「查電話」會帶店名和地址去 Google 找；業者在站 3 認領之後，就會直接顯示電話和 LINE。</p></div>
+    <div class="note glass"><h4>收藏＝我的師傅名單</h4><p>點星號收進常用名單，下一次報修直接從「收藏」叫人。這份名單只存在這台裝置上。</p></div>
+   </div>
+  </div>
+ </section>
+ <!-- P2 陌開戰情 -->
+ <section class="page" id="p2" data-g="2">
+  <div class="desk">
+   <div class="lead">
+    <div><span class="eyebrow">站 2 ・ 給我們自己（業務）</span>
+    <h1>陌開戰情：一萬家，逐家打勾</h1>
+    <p class="wf">要大量篩選、對照、寫記錄，所以<mark>做成電腦</mark>：左邊篩選，中間名單，點一列在右邊記錄狀態。</p></div>
+    <span class="devtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>電腦優先</span>
+    <div class="kpis" id="kpis"></div>
+    <div class="mobile-hint">這站建議用電腦；手機只適合打完電話後快速補記錄。</div>
+   </div>
+   <aside class="filters glass" id="filters"></aside>
+   <div class="work" id="work">
+    <div class="glass distbar" id="distbar" title="點長條＝只看那一區"></div>
+    <div class="glass tbl"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <div class="pager" id="pager"></div>
+    <aside class="glass panel" id="panel"></aside>
+   </div>
+  </div>
+ </section>
+ <!-- P3 業者認領 -->
+ <section class="page" id="p3" data-g="3">
+  <div class="split">
+   <div class="lead">
+    <span class="eyebrow">站 3 ・ 給水電師傅</span>
+    <h1>師傅自己認領，<br>資料自己長大</h1>
+    <p class="wf">陌開時傳一個連結給師傅，他們<mark>用手機</mark>點進來，輸入統編就能認領自己的那一筆，補上電話、服務區和專長。</p>
+    <span class="devtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/></svg>手機優先</span>
+   </div>
+   <div class="phone"><div class="scr" id="claim"></div></div>
+   <div class="side-notes">
+    <div class="note glass"><h4>一次只問一題</h4><p>師傅多半在工地，最怕長表單。四步就能完成，每一步一個畫面。</p></div>
+    <div class="note glass"><h4>示意版</h4><p>現在填的資料只存在這支手機上，還沒有接後台。正式版會接 Google Sheet 或資料庫，認領後要用電話驗證。</p></div>
+    <div class="note glass"><h4>平台飛輪</h4><p>認領的師傅越多，站 1 能直接顯示的電話越多，房東就越願意用；用的人越多，師傅越願意來認領。</p></div>
+   </div>
+  </div>
+ </section>
+ <!-- P4 代管工作台 -->
+ <section class="page sub" id="p4-1" data-g="4">
+  <div class="ws">
+   <div class="lead"><div><span class="eyebrow">站 4-1 ・ 租約總表</span><h1>輸入一次租約，代管費自己算好</h1>
+    <p class="wf">填完租金就<mark>自動帶出代管費和實付房東</mark>；日期打錯會直接變紅，換約時繳租日也會跟著改。</p></div>
+    <span class="devtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>電腦優先</span>
+    <span class="sample">示意資料：地址、姓名、金額都是編的</span></div>
+   <div class="glass box" id="ctable"></div>
+   <div class="glass box" id="cform"></div>
+  </div>
+ </section>
+ <section class="page sub" id="p4-2" data-g="4">
+  <div class="split">
+   <div class="lead"><span class="eyebrow">站 4-2 ・ 收租提醒</span><h1>今天要收誰、<br>要匯給誰</h1>
+    <p class="wf">取代 Excel 加 Google 日曆。月曆上<mark>藍點是收房客租、銅點是付房東</mark>，逾期會變紅；收到、匯出點一下就打勾。</p>
+    <span class="devtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/></svg>手機優先</span>
+    <span class="sample">示意資料</span></div>
+   <div class="phone"><div class="scr" id="calp"></div></div>
+   <div class="side-notes">
+    <div class="note glass"><h4>日期從租約算出來</h4><p>收租日、匯款日都是從站 4-1 的租約推算的，不用再手打一次，也就不會打成 1902 年。</p></div>
+    <div class="note glass"><h4>代管：收到後 5 日內匯房東</h4><p>照委託管理書第四條，「匯給房東」排在繳租日後第 5 天，金額已經先扣掉代管費。</p></div>
+    <div class="note glass"><h4>包租：付房東的租金另外排</h4><p>包租物件依照和房東約定的日子提醒付款，收支會自動帶到站 4-4 的對帳。</p></div>
+   </div>
+  </div>
+ </section>
+ <section class="page sub" id="p4-3" data-g="4">
+  <div class="ws">
+   <div class="lead"><div><span class="eyebrow">站 4-3 ・ 一鍵合約</span><h1>選一筆租約，兩份合約一起出來</h1>
+    <p class="wf">租賃契約和委託管理書的<mark>地址、租期、租金、房東</mark>都從同一筆租約帶入；藍底是自動填的，紅底是還沒填的。</p></div>
+    <span class="devtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>電腦優先</span>
+    <span class="sample">示意：只列出要填的重點條文</span></div>
+   <div class="glass box" id="docbox"></div>
+   <div class="glass box" id="docside"></div>
+  </div>
+ </section>
+ <section class="page sub" id="p4-4" data-g="4">
+  <div class="ws">
+   <div class="lead"><div><span class="eyebrow">站 4-4 ・ 收支對帳</span><h1>每間房這個月賺多少，一眼看清</h1>
+    <p class="wf">收房客租、付房東租、水電網路、修繕<mark>分物件、分月份</mark>自動歸好；代管費收入也一起算。</p></div>
+    <span class="devtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>電腦優先</span>
+    <span class="sample">示意資料</span></div>
+   <div class="glass box" id="ledger"></div>
+   <div class="glass box" id="ledside"></div>
+  </div>
+ </section>
+ <section class="page sub" id="p4-5" data-g="4">
+  <div class="split">
+   <div class="lead"><span class="eyebrow">站 4-5 ・ 修繕派工</span><h1>報修、派工、結案，<br>房東隨時看得到</h1>
+    <p class="wf">報修時直接從<mark>站 1 的師傅名單</mark>挑同區業者；完工的費用會自動進對帳，也就是委託書第八條要的「執行紀錄」。</p>
+    <span class="devtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/></svg>手機優先</span>
+    <span class="sample">示意資料</span></div>
+   <div class="phone"><div class="scr" id="tkp"></div></div>
+   <div class="side-notes">
+    <div class="note glass"><h4>師傅從全量名單挑</h4><p>依物件所在的區和問題類型，從稅籍母體推薦 5 家；用久了就變成 Caren 自己的常用師傅。</p></div>
+    <div class="note glass"><h4>四個狀態</h4><p>報修、已派工、完工、已請款。每一步都記下日期，和房東對帳時有憑有據。</p></div>
+    <div class="note glass"><h4>給房東看</h4><p>「房東紀錄」分頁依物件列出每一筆修繕，之後可以做成房東專用的唯讀連結。</p></div>
+   </div>
+  </div>
+ </section>
+ <section class="page" id="pl"><div class="split"><div class="phone"><div class="scr" id="loginp"></div></div></div></section>
+ <section class="page" id="pj"><div class="split"><div class="phone"><div class="scr" id="jobsp"></div></div></div></section>
+ <!-- P5 資料怎麼來 -->
+ <section class="page" id="p5" data-g="5">
+  <div class="flow">
+   <div class="lead">
+    <span class="eyebrow">站 5 ・ 資料怎麼來</span>
+    <h1>先全量，<br>再篩選</h1>
+    <p class="wf">母體來自<mark>財政部稅籍登記</mark>，每家都有統編。之後的每一層都用統編接上去，同一套換縣市就能用到全台。</p>
+   </div>
+   <div>
+    <div class="layers" id="layers"></div>
+    <div class="detail glass" id="ldetail"></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<div id="loading" style="position:fixed;inset:0;display:grid;place-items:center;z-index:50;background:#0d1716;color:#9fb5b1">載入 21,148 家業者資料…</div>
+<script>
+(async()=>{
+let D;try{const res=await fetch('kh.json');D=await res.json();}catch(e){document.getElementById('loading').textContent='資料載入失敗，請重新整理';return}
+document.getElementById('loading').remove();
+const R=D.rows, TAGS=D.tags, DIST=D.dists, NOW=2026;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+if($('#src'))$('#src').textContent='資料：'+D.src+'（共 '+R.length.toLocaleString()+' 家）';
+const tagsOf=m=>TAGS.filter((t,i)=>m&(1<<i));
+const yrs=r=>r[6]?NOW-r[6]:null;
+const addr=r=>'高雄市'+DIST[r[2]]+r[3];
+const gq=r=>'https://www.google.com/search?q='+encodeURIComponent(r[1]+' '+DIST[r[2]]+' 電話');
+const gm=r=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r[1]+' '+addr(r));
+const CORE=0b11111; // 水電 空調 防水 修繕 設備安裝
+
+/* ===== structure strip ===== */
+/* ===== P1 find ===== */
+const API='https://script.google.com/macros/s/AKfycbwKZsSTsopNoKCana0ziFFDZX3ZM2zBA4vumgyV-wd9ucJQLGmZc9tewYpN45a2n4cMrQ/exec';
+const LINE_ADD='https://line.me/R/ti/p/@408igrzd';
+let CLAIMS={};
+fetch(API).then(r=>r.json()).then(j=>{(j.claims||[]).forEach(c=>{CLAIMS[String(c.id).replace(/^'/,'')]={phone:String(c.phone).replace(/^'/,''),areas:c.areas}});if(curView==='p1')renderFind()}).catch(()=>{});
+const PROB=[
+ {n:'漏水抓漏',m:0b101,i:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>'},
+ {n:'水管不通',m:0b1001,i:'<path d="M3 9h12v6H3zM15 11h6"/><path d="M7 9v6M11 9v6"/>'},
+ {n:'跳電插座',m:0b1,i:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'},
+ {n:'熱水器',m:0b10001,i:'<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 9c2 1 2 3 0 4M14 9c2 1 2 3 0 4"/>'},
+ {n:'冷氣',m:0b10,i:'<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 17l-1 3M12 17v3M17 17l1 3"/>'},
+ {n:'空屋整理',m:(1<<5)|(1<<6)|(1<<3)|(1<<8),i:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>'},
+ {n:'防水',m:0b100,i:'<path d="M3 13a9 9 0 0 1 18 0zM12 13v6a2 2 0 0 1-4 0"/>'},
+ {n:'全部水電',m:CORE,i:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>'}];
+const F=store.get('find',{d:0,p:7,main:true,y5:false,inv:false,tab:'find'});
+let favs=store.get('favs',[]),shown=30;
+function findList(){
+ const pm=PROB[F.p].m;
+ let L=R.filter(r=>(F.tab==='fav'?favs.includes(r[0]):(r[2]===F.d&&(r[4]&pm)))&&(!F.main||r[5]||F.tab==='fav')&&(!F.y5||(yrs(r)>=5))&&(!F.inv||r[9]));
+ L.sort((a,b)=>((CLAIMS[b[0]]?1:0)-(CLAIMS[a[0]]?1:0))||(b[10]-a[10])||(b[5]-a[5])||((b[6]&&a[6])?((Math.min(yrs(b),30))-(Math.min(yrs(a),30))):(b[6]?1:-1)));
+ return L;}
+function renderFind(){
+ const L=findList();
+ const topD=DIST.slice(0,10).map((d,i)=>`<button class="chip ${F.d===i?'on':''}" data-d="${i}">${d.replace('區','')}</button>`).join('');
+ const sel=`<select data-dsel class="chip" aria-label="其他區">${DIST.map((d,i)=>`<option value="${i}" ${F.d===i?'selected':''}>${d}</option>`).join('')}</select>`;
+ $('#find').innerHTML=`
+ <div class="f-top">${F.tab==='fav'?`<h3>我的師傅名單</h3><p class="small">${favs.length} 家，存在這台裝置</p>`:`
+  <div style="display:flex;align-items:center;gap:8px"><h3>哪裡壞了？</h3><a class="btn" style="margin-left:auto;text-decoration:none;font-size:12px;background:#06C755;color:#fff" href="${LINE_ADD}" target="_blank" rel="noopener">師傅認領／LINE 報修</a></div>
+  <div class="row">${topD}${sel}</div>
+  <div class="prob">${PROB.map((p,i)=>`<button class="${F.p===i?'on':''}" data-p="${i}"><svg viewBox="0 0 24 24">${p.i}</svg>${p.n}</button>`).join('')}</div>`}
+  <div class="tg"><label><input type="checkbox" data-k="main" ${F.main?'checked':''}>只看主業</label><label><input type="checkbox" data-k="y5" ${F.y5?'checked':''}>年資 5 年以上</label><label><input type="checkbox" data-k="inv" ${F.inv?'checked':''}>有開發票</label></div>
+ </div>
+ <div class="count"><span class="num">${L.length.toLocaleString()}</span><span class="small">家${F.tab==='fav'?'':'・'+esc(DIST[F.d])+'・'+PROB[F.p].n}</span></div>
+ <div class="list" id="flist">${L.length?L.slice(0,shown).map((r,i)=>cardHTML(r,i)).join('')+(L.length>shown?`<button class="btn more" data-more>再看 30 家</button>`:''):`<div class="empty">${F.tab==='fav'?'還沒有收藏。到「找師傅」點星號加入。':'這個條件沒有業者，取消上面的勾選試試。'}</div>`}</div>
+ <div class="tabbar"><button class="${F.tab==='find'?'on':''}" data-tab="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>找師傅</button><button class="${F.tab==='fav'?'on':''}" data-tab="fav"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>收藏 ${favs.length}</button></div>`;
+}
+function cardHTML(r,i){const y=yrs(r),cl=CLAIMS[r[0]];return `<div class="card" style="animation-delay:${Math.min(i,12)*30}ms"><div class="nm">${esc(r[1])}<span class="yr">${y===null?'':y<1?'未滿1年':y+' 年'}</span></div>
+ <div class="ad">${esc(DIST[r[2]]+r[3])}</div>
+ <div class="tags">${cl?'<span class="tag pick">已認領</span>':''}${r[10]?'<span class="tag pick">Google 好評</span>':''}${tagsOf(r[4]).map(t=>`<span class="tag">${t}</span>`).join('')}${r[5]?'':'<span class="tag side">兼營</span>'}</div>
+ ${cl?`<div class="ad" style="color:var(--ink)">電話 <b class="num" style="font-size:16px">${esc(cl.phone)}</b>${cl.areas?'・服務區 '+esc(cl.areas):''}</div>`:''}<div class="acts">${cl?`<a href="tel:${esc(cl.phone)}">打電話</a>`:`<a href="${gq(r)}" target="_blank" rel="noopener">查電話</a>`}<a href="${gm(r)}" target="_blank" rel="noopener">地圖</a><button class="star ${favs.includes(r[0])?'on':''}" data-fav="${r[0]}">${favs.includes(r[0])?'已收藏':'收藏'}</button></div></div>`}
+$('#find').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.d){F.d=+t.dataset.d;shown=30}else if(t.dataset.p){F.p=+t.dataset.p;shown=30}else if(t.dataset.tab){F.tab=t.dataset.tab;shown=30}else if(t.dataset.more!==undefined){shown+=30}
+ else if(t.dataset.fav){const id=t.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set('favs',favs);}
+ else return; store.set('find',F);const st=$('#flist')?.scrollTop||0;renderFind();if(t.dataset.fav||t.dataset.more!==undefined)$('#flist').scrollTop=st;});
+$('#find').addEventListener('change',e=>{const t=e.target;if(t.dataset.k){F[t.dataset.k]=t.checked}else if(t.dataset.dsel!==undefined){F.d=+t.value}shown=30;store.set('find',F);renderFind();});
+renderFind();
+
+/* ===== P2 war room ===== */
+const ST=['未聯絡','已聯絡','有興趣','已認領','不適合'];
+let crm=store.get('crm',{}); // id -> {s,n}
+const W={d:[],t:[0],ymin:0,cap:0,main:'all',inv:false,s:'all',q:'',sort:'y',dir:-1,page:0,sel:null};
+const COLS=[['s','狀態'],['name','名稱'],['d','區'],['t','類別'],['y','年資'],['cap','資本額'],['org','組織'],['inv','發票']];
+function warList(){const q=W.q.trim();
+ let L=R.filter(r=>(!W.d.length||W.d.includes(r[2]))&&(!W.t.length||W.t.some(i=>r[4]&(1<<i)))&&(yrs(r)??0)>=W.ymin&&r[7]>=W.cap&&(W.main==='all'||(W.main==='main'?r[5]:!r[5]))&&(!W.inv||r[9])&&(W.s==='all'||((crm[r[0]]?.s||0)==+W.s))&&(!q||r[1].includes(q)||r[0].includes(q)||r[3].includes(q)));
+ const k={s:r=>crm[r[0]]?.s||0,name:r=>r[1],d:r=>r[2],t:r=>r[4],y:r=>yrs(r)??-1,cap:r=>r[7],org:r=>r[8],inv:r=>r[9]}[W.sort];
+ L.sort((a,b)=>{const x=k(a),y=k(b);return (x>y?1:x<y?-1:0)*W.dir});return L;}
+function renderFilters(){
+ const dc=DIST.map((d,i)=>`<button class="chip ${W.d.includes(i)?'on':''}" data-wd="${i}">${d.replace('區','')}</button>`).join('');
+ $('#filters').innerHTML=`
+ <div><h5>搜尋</h5><input type="search" data-wq placeholder="名稱、統編或路名" value="${esc(W.q)}"></div>
+ <div><h5>類別</h5><div class="chips">${TAGS.map((t,i)=>`<button class="chip ${W.t.includes(i)?'on':''}" data-wt="${i}">${t}</button>`).join('')}</div></div>
+ <div><h5>年資至少 <span class="num" style="color:var(--water)">${W.ymin}</span> 年</h5><input type="range" min="0" max="40" value="${W.ymin}" data-wy></div>
+ <div><h5>資本額至少</h5><select data-wc>${[0,100000,500000,1000000,5000000].map(v=>`<option value="${v}" ${W.cap===v?'selected':''}>${v?(v/10000)+' 萬':'不限'}</option>`).join('')}</select></div>
+ <div><h5>主業／兼營</h5><div class="chips">${[['all','全部'],['main','主業'],['side','兼營']].map(([v,l])=>`<button class="chip ${W.main===v?'on':''}" data-wm="${v}">${l}</button>`).join('')}<button class="chip ${W.inv?'on':''}" data-wi>有發票</button></div></div>
+ <div><h5>陌開狀態</h5><div class="chips"><button class="chip ${W.s==='all'?'on':''}" data-ws="all">全部</button>${ST.map((s,i)=>`<button class="chip ${W.s==i?'on':''}" data-ws="${i}"><span class="dot s${i}"></span> ${s}</button>`).join('')}</div></div>
+ <div><h5>區（可複選）</h5><div class="chips">${dc}</div></div>
+ <div><button class="btn solid" data-export style="width:100%">複製目前名單（CSV）</button><p class="small" id="cpmsg" style="margin-top:6px">可直接貼到 Google Sheet 或 Excel，會一起帶出狀態和記錄。記錄存在這台電腦的瀏覽器裡。</p></div>`;}
+function renderWar(){
+ const L=warList(); const tot=Object.values(crm);
+ $('#kpis').innerHTML=[[R.length,'母體'],[L.length,'篩選後'],[tot.filter(x=>x.s>=1&&x.s<=3).length,'已聯絡'],[tot.filter(x=>x.s==2).length,'有興趣'],[tot.filter(x=>x.s==3).length,'已認領']].map(([n,l],i)=>`<div class="kpi glass"><div class="num" style="color:${['var(--ink)','var(--water)','var(--warn)','var(--water)','var(--ok)'][i]}">${n.toLocaleString()}</div><span>${l}</span></div>`).join('');
+ // dist bars on filtered without dist filter
+ const base=R.filter(r=>(!W.t.length||W.t.some(i=>r[4]&(1<<i)))&&(W.main==='all'||(W.main==='main'?r[5]:!r[5])));
+ const cnt=DIST.map((_,i)=>0);base.forEach(r=>cnt[r[2]]++);const mx=Math.max(...cnt,1);
+ $('#distbar').innerHTML=DIST.map((d,i)=>`<button class="${W.d.includes(i)?'on':''}" data-wd="${i}" data-l="${d} ${cnt[i]}" style="height:${Math.max(4,cnt[i]/mx*100)}%" aria-label="${d} ${cnt[i]} 家"></button>`).join('');
+ $('#thead').innerHTML='<tr>'+COLS.map(([k,l])=>`<th data-sort="${k}">${l}${W.sort===k?(W.dir>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
+ const P=50,pages=Math.max(1,Math.ceil(L.length/P));W.page=Math.min(W.page,pages-1);
+ $('#tbody').innerHTML=L.slice(W.page*P,W.page*P+P).map(r=>{const s=crm[r[0]]?.s||0,y=yrs(r);return `<tr data-id="${r[0]}" class="${W.sel===r[0]?'sel':''}"><td><span class="dot s${s}"></span> ${ST[s]}</td><td class="n">${r[10]?'<span class="tag pick">好評</span> ':''}${esc(r[1])}</td><td>${esc(DIST[r[2]].replace('區',''))}</td><td>${tagsOf(r[4]).slice(0,2).join('、')}</td><td class="num">${y===null?'–':y}</td><td class="num">${r[7]?Math.round(r[7]/10000).toLocaleString()+'萬':'–'}</td><td>${esc(D.orgs[r[8]])}</td><td>${r[9]?'有':''}</td></tr>`}).join('')||'<tr><td colspan="8" class="empty">沒有符合的業者</td></tr>';
+ $('#pager').innerHTML=`<button class="btn" data-pg="-1" ${W.page?'':'disabled'}>上一頁</button><span class="num">${W.page+1} / ${pages}</span><button class="btn" data-pg="1" ${W.page<pages-1?'':'disabled'}>下一頁</button><span>每頁 50 家・點欄位標題可排序・點一列記錄陌開狀態</span>`;
+ renderFilters(); if(W.sel)renderPanel();}
+function renderPanel(){const r=R.find(x=>x[0]===W.sel);if(!r)return;const c=crm[r[0]]||{s:0,n:''};const y=yrs(r);
+ $('#panel').innerHTML=`<div style="display:flex;align-items:start"><h3>${esc(r[1])}</h3><button class="x" data-close aria-label="關閉">×</button></div>
+ <div class="tags">${tagsOf(r[4]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+ <dl><dt>統編</dt><dd class="num">${esc(r[0])}</dd><dt>地址</dt><dd>${esc(addr(r))}</dd><dt>年資</dt><dd>${y===null?'–':y+' 年（'+r[6]+' 設立）'}</dd><dt>資本額</dt><dd>${r[7].toLocaleString()} 元</dd><dt>組織</dt><dd>${esc(D.orgs[r[8]])}${r[5]?'・主業':'・兼營'}${r[9]?'・有發票':''}</dd></dl>
+ <div class="acts"><a href="${gq(r)}" target="_blank" rel="noopener">查電話</a><a href="${gm(r)}" target="_blank" rel="noopener">地圖</a></div>
+ <h5 class="small">陌開狀態</h5><div class="stbtns">${ST.map((s,i)=>`<button class="${c.s===i?'on':''}" data-set="${i}">${s}</button>`).join('')}</div>
+ <h5 class="small">記錄</h5><textarea data-note placeholder="誰接的、怎麼說、下次何時再聯絡">${esc(c.n)}</textarea>
+ <p class="small">記錄會自動存。按 Esc 關閉。</p>`;}
+function closePanel(){W.sel=null;$('#work').classList.remove('withpanel');if(curView==='p2')renderWar();}
+$('#p2').addEventListener('click',e=>{const t=e.target.closest('button,tr[data-id],th');if(!t)return;const ds=t.dataset;
+ if(ds.wd!==undefined){const i=+ds.wd;W.d=W.d.includes(i)?W.d.filter(x=>x!==i):[...W.d,i]}
+ else if(ds.wt!==undefined){const i=+ds.wt;W.t=W.t.includes(i)?W.t.filter(x=>x!==i):[...W.t,i]}
+ else if(ds.wm)W.main=ds.wm;else if(ds.wi!==undefined)W.inv=!W.inv;else if(ds.ws)W.s=ds.ws;
+ else if(ds.sort){if(W.sort===ds.sort)W.dir*=-1;else{W.sort=ds.sort;W.dir=-1}}
+ else if(ds.pg){W.page+=+ds.pg;renderWar();return}
+ else if(ds.id){W.sel=ds.id;$('#work').classList.add('withpanel');renderWar();return}
+ else if(ds.set!==undefined){const c=crm[W.sel]||{s:0,n:''};c.s=+ds.set;crm[W.sel]=c;store.set('crm',crm);renderWar();return}
+ else if(ds.close!==undefined){closePanel();return}
+ else if(ds.export!==undefined){exportCSV();return}
+ else return; W.page=0;renderWar();});
+$('#p2').addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.wq!==undefined){W.q=t.value;W.page=0;clearTimeout(t._t);t._t=setTimeout(()=>{renderWar();const s=$('[data-wq]');s.focus();s.setSelectionRange(s.value.length,s.value.length)},250)}
+ else if(t.dataset.wy!==undefined){W.ymin=+t.value;W.page=0;renderWar();$('[data-wy]').focus()}
+ else if(t.dataset.note!==undefined){const c=crm[W.sel]||{s:0,n:''};c.n=t.value;crm[W.sel]=c;store.set('crm',crm)}});
+$('#p2').addEventListener('change',e=>{if(e.target.dataset.wc!==undefined){W.cap=+e.target.value;W.page=0;renderWar()}});
+function exportCSV(){const L=warList();const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const rows=[['統一編號','名稱','區','地址','類別','主業','年資','資本額','組織別','發票','陌開狀態','記錄'].join(',')].concat(L.map(r=>[r[0],r[1],DIST[r[2]],addr(r),tagsOf(r[4]).join('、'),r[5]?'主業':'兼營',yrs(r)??'',r[7],D.orgs[r[8]],r[9]?'Y':'',ST[crm[r[0]]?.s||0],crm[r[0]]?.n||''].map(q).join(',')));
+ const txt=rows.join('\n');navigator.clipboard.writeText(txt).then(()=>{$('#cpmsg').textContent='已複製 '+L.length.toLocaleString()+' 家，貼到 Google Sheet 或 Excel 即可。'}).catch(()=>{$('#cpmsg').textContent='瀏覽器不允許複製，請換用電腦版 Chrome 再試。'});}
+
+/* ===== P3 claim ===== */
+const C=store.get('claim',{step:0,q:'',id:null,tel:'',line:'',areas:[],skills:[],urgent:false});
+const SK=['漏水抓漏','水管不通','電路跳電','熱水器','冷氣','衛浴更換','老屋配線','空屋整理'];
+function renderClaim(){const r=C.id?R.find(x=>x[0]===C.id):null;const s=C.step;
+ let body='';
+ if(s===0){const q=C.q.trim();const M=q.length>=2?R.filter(x=>x[0].startsWith(q)||x[1].includes(q)).slice(0,6):[];
+  body=`<span class="eyebrow">第 1 步 / 共 4 步</span><h3>你的店名或統編是？</h3><input type="text" data-cq value="${esc(q)}" placeholder="例如：萬馬水電、47651539" autocomplete="off">
+  <div class="pickrow">${M.map(x=>`<button data-cid="${x[0]}"><b>${esc(x[1])}</b><span class="small">${esc(DIST[x[2]]+x[3])}・統編 ${x[0]}</span></button>`).join('')}${q.length>=2&&!M.length?'<p class="small">找不到這筆登記。正式版會提供「新增未登記的師傅」。</p>':''}</div>`}
+ else if(s===1){body=`<span class="eyebrow">第 2 步 / 共 4 步</span><h3>師傅怎麼聯絡你？</h3><label class="small">手機（客人一鍵撥號）</label><input type="tel" data-cf="tel" value="${esc(C.tel)}" placeholder="09xx-xxx-xxx"><label class="small">LINE ID（可不填）</label><input type="text" data-cf="line" value="${esc(C.line)}" placeholder="LINE ID">`}
+ else if(s===2){body=`<span class="eyebrow">第 3 步 / 共 4 步</span><h3>你跑哪幾區？</h3><div class="tg" style="gap:6px">${DIST.slice(0,16).map((d,i)=>`<button class="chip ${C.areas.includes(i)?'on':''}" data-ca="${i}">${d.replace('區','')}</button>`).join('')}</div>`}
+ else if(s===3){body=`<span class="eyebrow">第 4 步 / 共 4 步</span><h3>你最拿手的是？</h3><div class="tg" style="gap:6px">${SK.map(k=>`<button class="chip ${C.skills.includes(k)?'on':''}" data-cs="${esc(k)}">${k}</button>`).join('')}</div><label class="tg"><label><input type="checkbox" data-cu ${C.urgent?'checked':''}>可以接急修（當天到）</label></label>`}
+ else {body=`<h3>完成！這是房東看到的樣子</h3><div class="pubcard"><div class="nm" style="display:flex;gap:6px;align-items:center;font-weight:900;font-size:17px">${esc(r?r[1]:'')}<span class="badge">已認領</span></div><p class="small">${esc(r?addr(r):'')}${r&&yrs(r)!==null?'・開業 '+yrs(r)+' 年':''}</p>
+  <div class="tags">${C.urgent?'<span class="tag pick">可急修</span>':''}${C.skills.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div><p class="small">服務區：${C.areas.map(i=>DIST[i].replace('區','')).join('、')||'未填'}</p>
+  <div class="acts"><a href="tel:${esc(C.tel.replace(/[^0-9+]/g,''))}">撥打 ${esc(C.tel)||'（未填）'}</a>${C.line?`<button>LINE</button>`:''}</div></div>
+  <p class="small">示意版：資料只存在這支手機，還沒有送出到任何地方。</p><button class="btn" data-reset>重新試一次</button>`}
+ $('#claim').innerHTML=`<div class="steps">${[0,1,2,3].map(i=>`<i class="${s>i||s===4?'on':s===i?'on':''}" style="opacity:${s>=i?1:.35}"></i>`).join('')}</div>
+ ${r&&s>0&&s<4?`<div style="padding:0 16px" class="small">認領中：<b style="color:var(--ink)">${esc(r[1])}</b></div>`:''}
+ <div class="cl">${body}</div>
+ ${s>0&&s<4?`<div style="display:flex;gap:8px;padding:10px 16px 16px"><button class="btn" data-cb>上一步</button><button class="btn solid" data-cn style="flex:1">${s===3?'完成認領':'下一步'}</button></div>`:''}`;}
+$('#claim').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.cid){C.id=d.cid;C.step=1}else if(d.cn!==undefined)C.step++;else if(d.cb!==undefined)C.step--;
+ else if(d.ca!==undefined){const i=+d.ca;C.areas=C.areas.includes(i)?C.areas.filter(x=>x!==i):[...C.areas,i]}
+ else if(d.cs){C.skills=C.skills.includes(d.cs)?C.skills.filter(x=>x!==d.cs):[...C.skills,d.cs]}
+ else if(d.reset!==undefined){Object.assign(C,{step:0,q:'',id:null,tel:'',line:'',areas:[],skills:[],urgent:false})}else return;
+ store.set('claim',C);renderClaim();});
+$('#claim').addEventListener('input',e=>{const t=e.target;if(t.dataset.cq!==undefined){C.q=t.value;store.set('claim',C);renderClaim();const i=$('[data-cq]');i.focus();i.setSelectionRange(i.value.length,i.value.length)}else if(t.dataset.cf){C[t.dataset.cf]=t.value;store.set('claim',C)}else if(t.dataset.cu!==undefined){C.urgent=t.checked;store.set('claim',C)}});
+renderClaim();
+
+/* ===== P4 layers ===== */
+const kh=R.filter(r=>r[4]&CORE).length;
+const LY=[
+ {n:R.length.toLocaleString(),t:'稅籍全量母體',s:'財政部稅籍登記，高雄所有修繕相關業別',st:['done','完成'],d:`<b>全台 170,863 家、高雄 ${R.length.toLocaleString()} 家</b>（其中水電直接相關 ${kh.toLocaleString()} 家）。從 171 萬筆營業登記裡，篩出主業或兼營有水電、空調、防水、修繕、裝修的業者。每家都有統編，是所有後續資料串接的鑰匙。`},
+ {n:'甲乙丙',t:'資歷：承裝業登記',s:'電器承裝業、自來水管承裝商的等級',st:['todo','待補'],d:'<b>下一步要做的。</b>到市政府經發局下載「電器承裝業」和「自來水管承裝商」清冊，用統編或名稱對上去，就能標出「合法承裝・乙級」這類資格。'},
+ {n:'6',t:'常用篩選',s:'Google 好評、主業、年資',st:['done','示範中'],d:'目前有 6 家 Google 好評的業者對上了統編，標成「好評」。這只是加在母體上的一個標記，<b>不會刪掉任何一筆</b>。之後可以再加「Caren 用過、推薦」這類標記。'},
+ {n:'0',t:'業者自己維護',s:'認領後補電話、服務區、專長',st:['todo','示意版'],d:'站 3 的認領流程目前只是示意。正式版的資料寫進 Google Sheet 或資料庫，並用手機簡訊驗證。<b>認領數是「能不能變成平台」的關鍵指標。</b>'}];
+const MX=[['找師傅（房東、代管報修）','y','m','在現場或路上，要一鍵撥號、導航'],['我的師傅收藏','y','m','常叫的那幾位，隨手就能找到'],['陌開戰情（篩選、記錄、匯出）','m','y','上萬筆的表格、多條件篩選、打字記錄'],['打完電話快速補狀態','y','m','手機上點一下狀態就好'],['業者認領','y','','師傅多在工地，只用手機'],['租約總表、一鍵合約、收支對帳','m','y','打字多、要對照兩份合約和整月帳目'],['收租提醒、修繕派工','y','m','人在外面，要隨手打勾、拍照、叫師傅'],['資料更新（稅籍、資歷層）','','y','下載大檔、比對，由我們在電腦上做']];
+let lsel=0;
+function renderLayers(){$('#layers').innerHTML=LY.map((l,i)=>`<button class="layer ${i<=lsel?'on':''}" data-l="${i}"><span class="num">${l.n}</span><span><b>${l.t}</b><br><span class="small">${l.s}</span></span><span class="st2 ${l.st[0]}">${l.st[1]}</span></button>`).join('')+`<button class="layer ${lsel===4?'on':''}" data-l="4"><span class="num">⇄</span><span><b>哪個功能用哪個裝置</b><br><span class="small">這頁的設計依據</span></span><span class="st2 done">看表</span></button>`;
+ $('#ldetail').innerHTML=lsel<4?LY[lsel].d:`<table class="matrix"><thead><tr><th>功能</th><th>手機</th><th>電腦</th><th>理由</th></tr></thead><tbody>${MX.map(m=>`<tr><td>${m[0]}</td><td class="${m[1]}">${m[1]==='y'?'主要':m[1]==='m'?'可用':'—'}</td><td class="${m[2]}">${m[2]==='y'?'主要':m[2]==='m'?'可用':'—'}</td><td>${m[3]}</td></tr>`).join('')}</tbody></table>`;}
+$('#layers').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lsel=+b.dataset.l;renderLayers();});
+
+/* ===== 代管工作台（示意資料） ===== */
+const pd=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return y?new Date(y,m-1,d):null};
+const fd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const TODAY=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
+const money=n=>(Math.round(n)||0).toLocaleString();
+const roc=s=>{const d=pd(s);return d?`民國 ${d.getFullYear()-1911} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`:''};
+function seed(){return{
+ cs:[
+ {id:'C1',type:'代管',dist:'鳳山區',addr:'示範路18號3樓之2（分租套房）',landlord:'陳美玲',tenant:'林志豪',rent:8500,dep:2,start:'2026-08-03',end:'2027-08-02',payDay:3,feeMode:'fixed',rate:10,fixed:800,elec:'冷氣電表每度 5 元',water:'房東負擔',bank:'示範銀行 000-123456'},
+ {id:'C2',type:'代管',dist:'三民區',addr:'範例街95號5樓',landlord:'黃大同',tenant:'張雅婷',rent:19500,dep:2,start:'2026-07-01',end:'2027-06-30',payDay:1,feeMode:'rate',rate:10,fixed:0,elec:'依台電帳單',water:'房客負擔',bank:'示範銀行 000-222333'},
+ {id:'C3',type:'代管',dist:'苓雅區',addr:'測試路7號2樓',landlord:'吳淑芬',tenant:'劉建宏',rent:10000,dep:2,start:'2026-10-01',end:'2027-09-30',payDay:1,feeMode:'rate',rate:8,fixed:0,elec:'依台電帳單',water:'房東負擔',bank:'示範銀行 000-444555',note:'原合約提早解約，10 月新簽約，繳租日改每月 1 日'},
+ {id:'C4',type:'代管',dist:'小港區',addr:'樣本路22號',landlord:'鄭國明',tenant:'許佩君',rent:9000,dep:2,start:'2026-07-01',end:'2027-01-31',payDay:1,feeMode:'rate',rate:9,fixed:0,elec:'依台電帳單',water:'房客負擔',bank:'示範銀行 000-666777'},
+ {id:'C5',type:'包租',dist:'大寮區',addr:'假設路三段40號',landlord:'蔡金水',tenant:'周怡安',rent:13390,dep:2,start:'2026-07-01',end:'2028-06-30',payDay:1,lrent:8015,lday:10,elec:'依台電帳單',water:'房客負擔',bank:''},
+ {id:'C6',type:'包租',dist:'鳳山區',addr:'虛構路101號（整層分租 2 間）',landlord:'李春櫻',tenant:'101 房 楊子賢／201 房 謝宜蓁',rent:26800,dep:2,start:'2026-08-05',end:'2028-08-04',payDay:5,lrent:13015,lday:10,elec:'二房東代繳後分攤',water:'二房東代繳後分攤',bank:''}],
+ paid:{},
+ led:[{d:'2026-11-17',cid:'C6',k:'電費',a:1743},{d:'2026-11-17',cid:'C6',k:'電費',a:273},{d:'2026-11-27',cid:'C6',k:'網路費',a:948},{d:'2026-12-01',cid:'C6',k:'水費',a:426}],
+ tk:[{id:'T1',cid:'C6',p:6,desc:'屋頂防水漏水',vid:'',vn:'（示意）防水工程行',cost:39915,st:3,d:'2026-09-05',dd:'2026-09-12'},
+     {id:'T2',cid:'C6',p:5,desc:'拉門更換',vid:'',vn:'（示意）裝修工程行',cost:25000,st:3,d:'2026-11-01',dd:'2026-11-07'},
+     {id:'T3',cid:'C1',p:3,desc:'熱水器不熱',vid:'',vn:'',cost:0,st:0,d:fd(TODAY),dd:''}]}}
+let RS=store.get('rent_v1',null);
+
+let AUTH=store.get('pm_auth',null);
+const RKEY=()=>AUTH?'rent_real':'rent_v1';
+const saveRS=()=>store.set(RKEY(),RS);
+const cById=id=>RS.cs.find(c=>c.id===id);
+const fee=c=>c.type!=='代管'?0:(c.feeMode==='fixed'?+c.fixed:Math.round(c.rent*c.rate/100));
+const toLandlord=c=>c.type==='代管'?c.rent-fee(c):c.lrent;
+const daysLeft=c=>{const e=pd(c.end);return e?Math.round((e-TODAY)/864e5):null};
+const badDate=s=>{const d=pd(s);return !d||d.getFullYear()<2015||d.getFullYear()>2040};
+
+/* events for a month */
+function monthEvents(y,m){const ev=[],last=new Date(y,m+1,0).getDate(),key=y+'-'+String(m+1).padStart(2,'0');
+ RS.cs.forEach(c=>{const s=pd(c.start),e=pd(c.end);if(!s||!e)return;
+  const mk=(day,kind,amt,label)=>{const d=new Date(y,m,Math.min(day,last));if(d<new Date(s.getFullYear(),s.getMonth(),1)||d>e)return;
+   const k=c.id+'|'+key+'|'+kind;ev.push({d,c,kind,amt,label,k,done:!!RS.paid[k]})};
+  mk(c.payDay,'in',c.rent,'收房客租金');
+  if(c.type==='代管')mk(c.payDay+5,'out',toLandlord(c),'匯給房東（已扣代管費）');
+  else mk(c.lday,'out',c.lrent,'付房東租金');});
+ return ev.sort((a,b)=>a.d-b.d);}
+
+if(!RS){RS=seed();for(let i=-6;i<=0;i++){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+i,1);monthEvents(d.getFullYear(),d.getMonth()).forEach(x=>{if(x.d<TODAY&&!(x.c.id==='C4'&&i===0))RS.paid[x.k]=true})}}
+if(AUTH){const r=store.get('rent_real',null);if(r)RS=r;else{AUTH=null;store.set('pm_auth',null)}}
+const BLOB={"s": "1s9c249w9C3ma+8nhziMYA==", "i": "gtkeMlcqBLzdHXxh", "c": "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"};
+const b64u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function pmLogin(u,pw){if(u.trim().toLowerCase()!=='caren')throw new Error('帳號不對');
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64u(BLOB.s),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ let txt;try{txt=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u(BLOB.i)},key,b64u(BLOB.c)))}catch(e){throw new Error('密碼不對')}
+ const data=JSON.parse(txt);const old=store.get('rent_real',null);AUTH={u:'caren',name:data.owner};store.set('pm_auth',AUTH);
+ if(old){RS=old}else{RS=data;const cut=pd(data.paidBefore);for(let i=-8;i<=0;i++){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+i,1);monthEvents(d.getFullYear(),d.getMonth()).forEach(x=>{if(x.d<cut)RS.paid[x.k]=true})}saveRS()}
+ selC=RS.cs[0].id;docC=RS.cs[0].id;ledAdd.cid=RS.cs[RS.cs.length-1].id;}
+function pmLogout(){AUTH=null;store.set('pm_auth',null);RS=store.get('rent_v1',null)||seed();selC=RS.cs[0].id;docC=RS.cs[0].id;ledAdd.cid=RS.cs[RS.cs.length-1].id;}
+/* ---------- 4-1 租約總表 ---------- */
+let selC='C1',draft=null,swapDate='';
+function renderCT(){
+ $('#ctable').innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><h4 style="margin:0">${RS.cs.length} 筆租約</h4><button class="btn" data-new style="margin-left:auto">＋ 新增租約</button>${AUTH?'':'<button class="btn" data-reseed title="清掉修改，回到示意資料">重置示意資料</button>'}</div>
+ <table><thead><tr><th>類型</th><th>物件</th><th>房客</th><th>月租</th><th>繳租日</th><th>代管費／付房東</th><th>實付房東</th><th>到期</th></tr></thead><tbody>
+ ${RS.cs.map(c=>{const dl=daysLeft(c);return `<tr data-c="${c.id}" class="${selC===c.id?'sel':''}"><td><span class="pill ${c.type==='代管'?'d':'b'}">${c.type}</span></td><td class="n">${esc(c.dist.replace('區',''))} ${esc(c.addr)}</td><td class="n" style="max-width:120px">${esc(c.tenant)}</td><td class="num">${money(c.rent)}</td><td>每月 ${c.payDay} 日</td><td class="num">${c.type==='代管'?money(fee(c)):money(c.lrent)}</td><td class="num">${money(toLandlord(c))}</td><td>${dl===null?'':dl<0?'<span class="pill ng">已到期</span>':dl<=60?`<span class="pill exp">剩 ${dl} 天</span>`:esc(c.end)}</td></tr>`}).join('')}</tbody></table>
+ <p class="small" style="margin-top:8px">點一列在右邊編輯。到期前 60 天會變黃色，提醒你續約或招租。</p>`;}
+function renderCF(){if(!cById(selC)&&RS.cs[0])selC=RS.cs[0].id;const c=draft||cById(selC);if(!c){$('#cform').innerHTML='';return}
+ const f=fee(c),bs=badDate(c.start),be=badDate(c.end),order=!bs&&!be&&pd(c.end)<=pd(c.start);
+ const inp=(k,l,t='text',w='')=>`<label class="${w}">${l}<input type="${t}" data-f="${k}" value="${esc(c[k]??'')}" class="${(k==='start'&&bs)||(k==='end'&&(be||order))?'bad':''}"></label>`;
+ $('#cform').innerHTML=`<h4>${draft?'新增租約':'編輯租約'}</h4>
+ <div class="fm">
+ <label>類型<select data-f="type"><option ${c.type==='代管'?'selected':''}>代管</option><option ${c.type==='包租'?'selected':''}>包租</option></select></label>
+ <label>區<select data-f="dist">${(DIST.includes(c.dist)?DIST:[c.dist,...DIST]).map(d=>`<option ${c.dist===d?'selected':''}>${d}</option>`).join('')}</select></label>
+ ${inp('addr','地址（區以後）','text','w')}${inp('landlord','房東')}${inp('tenant','房客')}
+ ${inp('rent','月租金','number')}${inp('dep','押金（月）','number')}
+ ${inp('start','起租日','date')}${inp('end','到期日','date')}
+ ${inp('payDay','每月繳租日','number')}
+ ${c.type==='代管'?`<label>代管費算法<select data-f="feeMode"><option value="rate" ${c.feeMode!=='fixed'?'selected':''}>租金 %</option><option value="fixed" ${c.feeMode==='fixed'?'selected':''}>固定金額</option></select></label>${c.feeMode==='fixed'?inp('fixed','代管費（元）','number'):inp('rate','代管費 %（8–10）','number')}`:`${inp('lrent','付房東租金','number')}${inp('lday','每月付房東日','number')}`}
+ </div>
+ ${bs||be?`<p class="warn" style="margin-top:8px">日期看起來打錯了（年份不在 2015–2040 之間），例如 1902 年。</p>`:''}${order?'<p class="warn" style="margin-top:8px">到期日比起租日還早。</p>':''}
+ <div class="calc"><div><span class="num">${money(c.rent)}</span><span>房客月租</span></div><div><span class="num">${money(c.type==='代管'?f:c.rent-c.lrent)}</span><span>${c.type==='代管'?'代管費（自動）':'每月價差'}</span></div><div><span class="num">${money(toLandlord(c))}</span><span>${c.type==='代管'?'實付房東':'付房東'}</span></div></div>
+ ${c.note?`<p class="small">備註：${esc(c.note)}</p>`:''}
+ <div class="r-acts">${draft?'<button class="btn solid" data-save>建立租約</button><button class="btn" data-cancel>取消</button>':`<span class="small">修改會自動存</span>`}</div>
+ ${draft?'':`<div class="glass" style="padding:10px;margin-top:10px;border-radius:12px"><h4>提早解約、重新簽約</h4><p class="small">輸入新起租日：舊約在前一天結束，新約從這天起算一年，繳租日改成新起租日那天。</p><div style="display:flex;gap:6px;margin-top:6px"><input type="date" data-swap value="${esc(swapDate)}"><button class="btn" data-doswap>換約</button></div></div>`}`;}
+function cfInput(e){const t=e.target,k=t.dataset.f;if(!k)return;const c=draft||cById(selC);
+ c[k]=['rent','dep','payDay','rate','fixed','lrent','lday'].includes(k)?+t.value:t.value;
+ if(k==='start'&&!badDate(t.value)){c.payDay=pd(t.value).getDate()}
+ if(k==='type'&&c.type==='包租'){c.lrent=c.lrent||Math.round(c.rent*.6);c.lday=c.lday||10}
+ if(k==='type'&&c.type==='代管'){c.feeMode=c.feeMode||'rate';c.rate=c.rate||10}
+ if(!draft)saveRS();
+ const pos=t.selectionStart;renderCF();if(!draft)renderCT();const n=$(`#cform [data-f="${k}"]`);if(n&&e.type==='input'){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}
+$('#cform').addEventListener('input',cfInput);$('#cform').addEventListener('change',e=>{if(e.target.tagName==='SELECT')cfInput(e);if(e.target.dataset.swap!==undefined)swapDate=e.target.value});
+$('#p4-1').addEventListener('click',e=>{const t=e.target.closest('button,tr[data-c]');if(!t)return;const d=t.dataset;
+ if(d.c){selC=d.c;draft=null}
+ else if(d.new!==undefined){draft={id:'C'+Date.now(),type:'代管',dist:DIST[0],addr:'',landlord:'',tenant:'',rent:0,dep:2,start:fd(TODAY),end:fd(new Date(TODAY.getFullYear()+1,TODAY.getMonth(),TODAY.getDate()-1)),payDay:TODAY.getDate(),feeMode:'rate',rate:10,fixed:0,elec:'依台電帳單',water:'房東負擔',bank:''}}
+ else if(d.save!==undefined){if(badDate(draft.start)||badDate(draft.end))return;RS.cs.push(draft);selC=draft.id;draft=null;saveRS()}
+ else if(d.cancel!==undefined)draft=null;
+ else if(d.reseed!==undefined){RS=seed();saveRS();selC='C1';draft=null}
+ else if(d.doswap!==undefined){const c=cById(selC),ns=pd(swapDate);if(!c||!ns||badDate(swapDate))return;
+  const oldEnd=new Date(ns);oldEnd.setDate(oldEnd.getDate()-1);c.end=fd(oldEnd);c.note='已提早解約，換新約';
+  const n={...c,id:'C'+Date.now(),start:fd(ns),end:fd(new Date(ns.getFullYear()+1,ns.getMonth(),ns.getDate()-1)),payDay:ns.getDate(),note:'由舊約換約，繳租日改每月 '+ns.getDate()+' 日'};RS.cs.push(n);selC=n.id;swapDate='';saveRS()}
+ else return;renderCT();renderCF();});
+
+/* ---------- 4-2 收租提醒 ---------- */
+let calY=TODAY.getFullYear(),calM=TODAY.getMonth(),calSel=TODAY.getDate();
+function renderCal(){const ev=monthEvents(calY,calM),first=new Date(calY,calM,1).getDay(),last=new Date(calY,calM+1,0).getDate();
+ const byDay={};ev.forEach(x=>{(byDay[x.d.getDate()]=byDay[x.d.getDate()]||[]).push(x)});
+ const late=ev.filter(x=>!x.done&&x.d<TODAY);
+ const sel=(byDay[calSel]||[]);const list=late.length&&calSel===TODAY.getDate()&&calY===TODAY.getFullYear()&&calM===TODAY.getMonth()?[...new Set([...late,...sel])]:sel;
+ let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
+ for(let d=1;d<=last;d++){const es=byDay[d]||[],dt=new Date(calY,calM,d);
+  cells+=`<button data-day="${d}" class="${dt-TODAY===0?'today':''} ${calSel===d?'sel':''}">${d}<span class="ds">${es.slice(0,3).map(x=>`<i class="${x.done?'ok':x.d<TODAY?'ng':x.kind==='out'?'o':''}"></i>`).join('')}</span></button>`}
+ const sumIn=ev.filter(x=>x.kind==='in').reduce((a,x)=>a+x.amt,0),gotIn=ev.filter(x=>x.kind==='in'&&x.done).reduce((a,x)=>a+x.amt,0);
+ $('#calp').innerHTML=`<div class="f-top"><h3>收租提醒</h3><p class="small">本月應收 <b class="num" style="color:var(--water);font-size:17px">${money(sumIn)}</b>・已收 <b class="num" style="color:var(--ok);font-size:17px">${money(gotIn)}</b>${late.length?`・<span style="color:#ffb3aa">逾期 ${late.length} 筆</span>`:''}</p></div>
+ <div class="cal"><div class="mh"><button data-mv="-1" aria-label="上個月">‹</button><b>${calY} / ${String(calM+1).padStart(2,'0')}</b><button data-mv="1" aria-label="下個月">›</button></div>
+ <div class="grid7">${'日一二三四五六'.split('').map(w=>`<span class="wd">${w}</span>`).join('')}${cells}</div></div>
+ <div class="evs">${list.length?list.map(x=>`<div class="ev ${x.done?'done':''} ${!x.done&&x.d<TODAY?'late':''}"><span class="a">${x.kind==='in'?'收':'付'}・${esc(x.c.dist.replace('區',''))} ${esc(x.c.addr)}</span><span class="num" style="color:${x.kind==='in'?'var(--water)':'var(--copper)'}">${x.kind==='in'?'+':'−'}${money(x.amt)}</span><span class="s">${x.d.getMonth()+1}/${x.d.getDate()} ${x.label}・${esc(x.kind==='in'?x.c.tenant:x.c.landlord)}${!x.done&&x.d<TODAY?'・<b style="color:#ffb3aa">逾期</b>':''}</span><button data-k="${esc(x.k)}">${x.done?'✓ 已完成':x.kind==='in'?'標記已收':'標記已匯'}</button></div>`).join(''):'<div class="empty">這天沒有要收或要付的款。點有圓點的日子看看。</div>'}</div>`;}
+$('#calp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.day)calSel=+d.day;else if(d.mv){calM+=+d.mv;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}calSel=1}
+ else if(d.k){RS.paid[d.k]=!RS.paid[d.k];saveRS()}else return;renderCal();});
+
+/* ---------- 4-3 一鍵合約 ---------- */
+let docC='C1',docT=0;
+function renderDoc(){const c=cById(docC)||RS.cs[0];if(!c)return;docC=c.id;
+ const v=x=>x===''||x==null||x===0?'<mark class="empty">待填</mark>':`<mark>${esc(x)}</mark>`;
+ const full='高雄市'+c.dist+c.addr;
+ const lease=`<h2>住宅租賃契約書</h2>
+ <h5>二、租賃標的</h5><p>門牌：${v(full)}</p>
+ <h5>三、租賃期間</h5><p>自 ${v(roc(c.start))} 起至 ${v(roc(c.end))} 止。</p>
+ <h5>四、租金約定及支付</h5><p>承租人每月租金為新臺幣 ${v(money(c.rent))} 元整，每期繳納 1 個月租金，於每月 ${v(c.payDay)} 日前支付。</p>
+ <h5>五、押金約定及返還</h5><p>押金為 ${v(c.dep)} 個月租金，金額為 ${v(money(c.rent*c.dep))} 元整。</p>
+ <h5>六、相關費用</h5><p>水費：${v(c.water)}；電費：${v(c.elec)}。</p>
+ <h5>立契約書人</h5><p>出租人：${v(c.landlord)}　承租人：${v(c.tenant)}</p>`;
+ const mandate=c.type==='代管'?`<h2>委託管理契約書</h2>
+ <p>委託人：${v(c.landlord)}　受託人：${v(RS.company||'（貴公司名稱）')}</p>
+ <h5>第一條 租賃標的</h5><p>房屋座落：${v(full)}，使用目的：住家。</p>
+ <h5>第二條 委託期間</h5><p>自 ${v(roc(c.start))} 起至 ${v(roc(c.end))} 止。</p>
+ <h5>第三條 報酬約定</h5><p>委託人每月支付受託人代管費新臺幣 ${v(money(fee(c)))} 元整${c.feeMode==='fixed'?'':'（租金 '+esc(c.rate)+'%）'}。</p>
+ <h5>第四條 委託管理項目</h5><p>代為收取租金，於收取後 5 日內轉帳至委託人帳戶：${v(c.bank)}；每月實付 ${v(money(toLandlord(c)))} 元。</p>`:`<h2>委託管理契約書</h2><p style="color:#6b7471">這筆是<b>包租</b>（二房東轉租），不需要委託管理書；改用「包租契約」，其中付房東租金每月 ${v(money(c.lrent))} 元、每月 ${v(c.lday)} 日支付。</p>`;
+ const missing=[c.addr,c.landlord,c.tenant,c.rent,c.start,c.end,c.bank||c.type==='包租'].filter(x=>x===''||x===0||x==null).length;
+ $('#docbox').innerHTML=`<div class="dtabs"><button class="chip ${docT===0?'on':''}" data-dt="0">租賃契約</button><button class="chip ${docT===1?'on':''}" data-dt="1">委託管理書</button><button class="btn" data-copy style="margin-left:auto">複製這份內容</button></div><div class="doc" id="doctext">${docT===0?lease:mandate}</div>`;
+ $('#docside').innerHTML=`<h4>選租約</h4><div class="vpick">${RS.cs.map(x=>`<button class="${x.id===docC?'on':''}" data-dc="${x.id}"><b>${esc(x.dist.replace('區',''))} ${esc(x.addr)}</b><span class="small">${x.type}・${esc(x.tenant)}</span></button>`).join('')}</div>
+ <div class="calc" style="grid-template-columns:1fr 1fr"><div><span class="num">${docT===0?7:5}</span><span>自動帶入欄位</span></div><div><span class="num" style="color:${missing?'var(--ng)':'var(--ok)'}">${missing}</span><span>還沒填</span></div></div>
+ <p class="small" id="copymsg">紅底的欄位回到站 4-1 補上。正式版會直接輸出成 Word 或 PDF，用你們原本的合約格式。</p>`;}
+$('#p4-3').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.dt)docT=+d.dt;else if(d.dc)docC=d.dc;
+ else if(d.copy!==undefined){navigator.clipboard.writeText($('#doctext').innerText).then(()=>{$('#copymsg').textContent='已複製，可以貼到 Word 或 LINE。'}).catch(()=>{$('#copymsg').textContent='瀏覽器不允許複製。'});return}else return;renderDoc();});
+
+/* ---------- 4-4 收支對帳 ---------- */
+let ledM=ym(TODAY),ledAdd={cid:'C6',k:'電費',a:''};
+function ledRows(m){const [y,mm]=m.split('-').map(Number);const ev=monthEvents(y,mm-1);const rows=[];
+ ev.forEach(x=>{if(x.c.type==='包租')rows.push({d:fd(x.d),cid:x.c.id,k:x.kind==='in'?'房客租金':'付房東租金',a:x.kind==='in'?x.amt:-x.amt,done:x.done});
+  else if(x.kind==='in')rows.push({d:fd(x.d),cid:x.c.id,k:'代管費收入',a:fee(x.c),done:x.done});});
+ RS.led.filter(l=>l.d.startsWith(m)).forEach(l=>rows.push({d:l.d,cid:l.cid,k:l.k,a:-l.a,done:true,li:RS.led.indexOf(l)}));
+ RS.tk.filter(t=>t.st>=2&&t.cost&&(t.dd||t.d).startsWith(m)).forEach(t=>{const c=cById(t.cid);rows.push({d:t.dd||t.d,cid:t.cid,k:'修繕：'+t.desc,a:c&&c.type==='包租'?-t.cost:0,done:true,note:c&&c.type==='代管'?'代管物件，由房東負擔':''})});
+ return rows.sort((a,b)=>a.d<b.d?-1:1);}
+function renderLed(){const rows=ledRows(ledM);const per={};
+ rows.forEach(r=>{const p=per[r.cid]=per[r.cid]||{i:0,o:0};if(r.a>0)p.i+=r.a;else p.o-=r.a});
+ const ti=rows.filter(r=>r.a>0).reduce((s,r)=>s+r.a,0),to=-rows.filter(r=>r.a<0).reduce((s,r)=>s+r.a,0);
+ const months=[];for(let i=-5;i<=1;i++){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+i,1);months.push(ym(d))}
+ $('#ledger').innerHTML=`<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap">${months.map(m=>`<button class="chip ${m===ledM?'on':''}" data-lm="${m}">${m.slice(5)} 月</button>`).join('')}</div>
+ <table class="lg"><thead><tr><th>日期</th><th>物件</th><th>項目</th><th style="text-align:right">金額</th><th></th></tr></thead><tbody>${rows.map(r=>{const c=cById(r.cid);return `<tr><td>${r.d.slice(5)}</td><td class="n">${c?`<span class="pill ${c.type==='代管'?'d':'b'}">${c.type}</span> `+esc(c.dist.replace('區','')+' '+c.addr):''}</td><td>${esc(r.k)}${r.note?` <span class="small">${esc(r.note)}</span>`:''}${r.done?'':' <span class="pill exp">未收付</span>'}</td><td class="num ${r.a<0?'neg':'pos'}" style="text-align:right">${r.a<0?'−':'+'}${money(Math.abs(r.a))}</td><td>${r.li!=null?`<button class="x" style="font-size:14px" data-del="${r.li}" aria-label="刪除">×</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="5" class="empty">這個月沒有收支</td></tr>'}</tbody></table>`;
+ const mx=Math.max(1,...Object.values(per).map(p=>Math.max(p.i,p.o)));
+ $('#ledside').innerHTML=`<h4>${ledM.replace('-',' 年 ')} 月</h4><div class="calc"><div><span class="num" style="color:var(--ok)">${money(ti)}</span><span>收入</span></div><div><span class="num" style="color:var(--copper)">${money(to)}</span><span>支出</span></div><div><span class="num">${money(ti-to)}</span><span>淨額</span></div></div>
+ <h4>每個物件</h4><div class="bars">${Object.entries(per).map(([id,p])=>{const c=cById(id);return `<div class="br"><span class="n" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c?c.dist.replace('區','')+' '+c.addr:id)}</span><span><span class="tr" style="display:block;margin-bottom:2px"><i style="width:${p.i/mx*100}%"></i></span><span class="tr" style="display:block"><i class="o" style="width:${p.o/mx*100}%"></i></span></span><span class="num" style="text-align:right">${money(p.i-p.o)}</span></div>`}).join('')}</div>
+ <h4 style="margin-top:12px">記一筆支出</h4><div class="fm"><label class="w">物件<select data-la="cid">${RS.cs.map(c=>`<option value="${c.id}" ${ledAdd.cid===c.id?'selected':''}>${esc(c.dist.replace('區','')+' '+c.addr)}</option>`).join('')}</select></label>
+ <label>項目<select data-la="k">${['電費','水費','網路費','瓦斯費','監視器','清潔費','其他'].map(k=>`<option ${ledAdd.k===k?'selected':''}>${k}</option>`).join('')}</select></label><label>金額<input type="number" data-la="a" value="${esc(ledAdd.a)}" placeholder="例如 948"></label></div>
+ <div class="r-acts"><button class="btn solid" data-ladd>加入 ${ledM.slice(5)} 月</button></div><p class="small" style="margin-top:6px">藍條是收入、銅條是支出。修繕完工的費用會從站 4-5 自動帶進來。</p>`;}
+$('#p4-4').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.lm)ledM=d.lm;else if(d.del!==undefined){RS.led.splice(+d.del,1);saveRS()}
+ else if(d.ladd!==undefined){const a=+ledAdd.a;if(!a)return;if(!cById(ledAdd.cid))ledAdd.cid=RS.cs[0].id;const day=ledM===ym(TODAY)?fd(TODAY):ledM+'-28';RS.led.push({d:day,cid:ledAdd.cid,k:ledAdd.k,a});ledAdd.a='';saveRS()}else return;renderLed();});
+$('#p4-4').addEventListener('change',e=>{const k=e.target.dataset.la;if(k){ledAdd[k]=e.target.value}});
+$('#p4-4').addEventListener('input',e=>{const k=e.target.dataset.la;if(k==='a'){ledAdd.a=e.target.value}});
+
+/* ---------- 4-5 修繕派工 ---------- */
+const TST=['報修','已派工','完工','已請款'];
+let tkTab='open',nt=null,tkOpen=null;
+function vendorsFor(c,p){const di=DIST.indexOf(c.dist),pm=PROB[p].m;
+ return R.filter(r=>r[2]===di&&(r[4]&pm)&&(r[5]||r[0]===C.id)).sort((a,b)=>((b[0]===C.id&&C.step===4)-(a[0]===C.id&&C.step===4))||(b[10]-a[10])||((Math.min(yrs(b)??0,30))-(Math.min(yrs(a)??0,30)))).slice(0,5);}
+function renderTk(){let body='';
+ if(nt){const c=nt.cid?cById(nt.cid):null;
+  if(nt.step===0)body=`<span class="eyebrow">新報修 1 / 3</span><h3>哪一間？</h3><div class="vpick">${RS.cs.map(x=>`<button data-ncid="${x.id}"><b>${esc(x.dist.replace('區','')+' '+x.addr)}</b><span class="small">${esc(x.tenant)}</span></button>`).join('')}</div>`;
+  else if(nt.step===1)body=`<span class="eyebrow">新報修 2 / 3</span><h3>什麼問題？</h3><div class="prob">${PROB.slice(0,7).map((p,i)=>`<button data-np="${i}"><svg viewBox="0 0 24 24">${p.i}</svg>${p.n}</button>`).join('')}</div><input type="text" data-ndesc placeholder="補一句描述，例如：浴室天花板滴水" value="${esc(nt.desc||'')}" style="margin-top:8px">`;
+  else {const V=vendorsFor(c,nt.p);body=`<span class="eyebrow">新報修 3 / 3</span><h3>派給誰？</h3><p class="small">${esc(c.dist)}・${PROB[nt.p].n}，從稅籍名單推薦主業做這個的前 5 家</p><div class="vpick">${V.map(r=>`<button data-nv="${r[0]}" class="${nt.vid===r[0]?'on':''}"><b>${esc(r[1])}${r[0]===C.id&&C.step===4?' <span class="badge">已認領・可直接派工</span>':''}</b><span class="small">${yrs(r)??'–'} 年・${esc(r[3])}</span></button>`).join('')||'<p class="small">這區沒有符合的業者，可以先存成「報修」，之後再派。</p>'}</div>
+   ${nt.vid?`<div class="acts"><a href="${gq(R.find(r=>r[0]===nt.vid))}" target="_blank" rel="noopener">查這家電話</a></div>`:''}`}
+  body=`<div class="cl">${body}</div><div style="display:flex;gap:8px;padding:10px 16px 16px"><button class="btn" data-nback>${nt.step?'上一步':'取消'}</button>${nt.step===2?`<button class="btn solid" data-nsave style="flex:1">${nt.vid?'派工':'先存成報修'}</button>`:''}</div>`;
+  $('#tkp').innerHTML=body;return;}
+ const L=RS.tk.filter(t=>tkTab==='open'?t.st<3:tkTab==='done'?t.st===3:true);
+ let list='';
+ if(tkTab==='owner'){const g={};RS.tk.forEach(t=>{(g[t.cid]=g[t.cid]||[]).push(t)});
+  list=Object.entries(g).map(([cid,ts])=>{const c=cById(cid);return `<div class="tk"><div class="h">${esc(c?c.dist.replace('區','')+' '+c.addr:cid)}</div><span class="small">房東 ${esc(c?.landlord||'')}</span>${ts.map(t=>`<div class="small" style="color:var(--ink)">${esc(t.d.slice(5))} ${esc(t.desc)}・${TST[t.st]}${t.cost?'・'+money(t.cost)+' 元':''}${t.vn?'・'+esc(t.vn):''}</div>`).join('')}</div>`}).join('');}
+ else list=L.map(t=>{const c=cById(t.cid),open=tkOpen===t.id;return `<div class="tk"><div class="h">${esc(t.desc)}<span class="pill ${t.st===3?'ok':t.st===0?'ng':'exp'}">${TST[t.st]}</span></div><span class="small">${esc(c?c.dist.replace('區','')+' '+c.addr:'')}・${esc(t.d)}${t.vn?'・'+esc(t.vn):'・還沒派工'}</span>
+  ${open?`<div class="flowst">${TST.map((s,i)=>`<button class="${t.st===i?'on':''}" data-tst="${i}" data-tid="${t.id}">${s}</button>`).join('')}</div><label class="small">費用（元）<input type="number" data-tcost="${t.id}" value="${t.cost||''}" style="width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--ink)"></label>`:`<button class="btn" data-topen="${t.id}" style="align-self:flex-start;padding:4px 10px;font-size:12px">更新狀態</button>`}</div>`}).join('');
+ $('#tkp').innerHTML=`<div class="f-top" style="display:flex;align-items:center"><h3>修繕派工</h3><button class="btn solid" data-new-t style="margin-left:auto">＋ 報修</button></div>
+ <div class="row" style="padding:0 14px 6px">${[['open','進行中'],['done','已結案'],['owner','房東紀錄']].map(([k,l])=>`<button class="chip ${tkTab===k?'on':''}" data-tt="${k}">${l} ${k==='open'?RS.tk.filter(t=>t.st<3).length:k==='done'?RS.tk.filter(t=>t.st===3).length:''}</button>`).join('')}</div>
+ <div class="list">${list||'<div class="empty">沒有資料</div>'}</div>`;}
+$('#tkp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.newT!==undefined)nt={step:0};else if(d.ncid){nt.cid=d.ncid;nt.step=1}else if(d.np!==undefined){nt.p=+d.np;nt.step=2}
+ else if(d.nv)nt.vid=d.nv;else if(d.nback!==undefined){nt=nt.step?{...nt,step:nt.step-1}:null}
+ else if(d.nsave!==undefined){const v=nt.vid?R.find(r=>r[0]===nt.vid):null;RS.tk.unshift({id:'T'+Date.now(),cid:nt.cid,p:nt.p,desc:nt.desc||PROB[nt.p].n,vid:nt.vid||'',vn:v?v[1]:'',cost:0,st:v?1:0,d:fd(TODAY),dd:''});nt=null;tkTab='open';saveRS()}
+ else if(d.tt)tkTab=d.tt;else if(d.topen)tkOpen=d.topen;
+ else if(d.tst){const k=RS.tk.find(x=>x.id===d.tid);k.st=+d.tst;if(k.st>=2&&!k.dd)k.dd=fd(TODAY);saveRS()}else return;renderTk();});
+$('#tkp').addEventListener('input',e=>{const t=e.target;if(t.dataset.ndesc!==undefined)nt.desc=t.value;else if(t.dataset.tcost){const k=RS.tk.find(x=>x.id===t.dataset.tcost);k.cost=+t.value;saveRS()}});
+function renderRent(s){if(s===1){renderCT();renderCF()}if(s===2)renderCal();if(s===3)renderDoc();if(s===4)renderLed();if(s===5)renderTk();}
+
+const ROLES={
+ free:{n:'免費找師傅',s:'房東、租客、一般民眾',c:'#5fe1ff',v:[['find','找師傅','p1']]},
+ pro:{n:'水電師傅',s:'認領店家、留聯絡方式、接派工',c:'#3ddc84',v:[['login','登入','pl'],['card','我的名片','p3'],['jobs','接案單','pj']]},
+ pm:{n:'包租代管業者',s:'租約、收租、合約、對帳、派工',c:'#d98a55',v:[['lease','租約','p4-1'],['rent','收租','p4-2'],['doc','合約','p4-3'],['ledger','對帳','p4-4'],['repair','派工','p4-5']]},
+ admin:{n:'平台管理',s:'陌開名單、資料更新',c:'#ffcf5a',v:[['war','陌開戰情','p2'],['data','資料層','p5']]}};
+let role=store.get('role',''),curView='',cur=0;
+function picker(show){$('#picker').classList.toggle('on',show);if(show)$('#picker .roles').innerHTML=Object.entries(ROLES).filter(([k])=>k!=='admin').map(([k,r])=>`<button data-role="${k}" style="--rc:${r.c}"><b>${r.n}</b><span>${r.s}</span><em>${r.v.map(x=>x[1]).join('・')}</em></button>`).join('');}
+$('#picker').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(b){role=b.dataset.role;store.set('role',role);location.hash='#'+role+'-'+ROLES[role].v[0][0];picker(false);go()}else if(e.target.id==='picker'&&role)picker(false)});
+function go(){const m=location.hash.match(/^#(free|pro|pm|admin)-(\w+)/);
+ if(m){role=m[1];store.set('role',role)}
+ {const q=location.hash.match(/[?&]d=(\d+)(?:&p=(\d+))?/);if(q){F.d=+q[1];if(q[2]!=null)F.p=+q[2];F.tab='find';store.set('find',F)}}
+ if(!role){picker(true);return}
+ if(m)picker(false);
+ const R0=ROLES[role],v=(m&&R0.v.find(x=>x[0]===m[2]))||R0.v[0];curView=v[2];cur=R0.v.indexOf(v);
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===curView));
+ document.body.dataset.role=role;document.documentElement.style.setProperty('--rc',R0.c);
+ $('#tabs').innerHTML=`<button class="rsw" data-pick>${R0.n}<i>切換身分</i></button>`+R0.v.map((x,i)=>`<a href="#${role}-${x[0]}" class="${x===v?'on':''}"><b>${i+1}</b>${x[1]}</a>`).join('')+(role==='pm'?(AUTH?`<span class="who">已登入：${esc(AUTH.name)}・姓名已遮蔽</span><button class="btn" data-pmout>登出</button>`:`<button class="btn solid" data-pmin>業者登入</button><span class="who">目前是示意資料</span>`):'');document.body.dataset.auth=AUTH&&role==='pm'?'1':'';
+ if(curView==='p2')renderWar();if(curView.startsWith('p4-'))renderRent(+curView.slice(3));if(curView==='p5')renderLayers();if(curView==='pl')renderLogin();if(curView==='pj')renderJobs();if(curView==='p3')renderClaim();if(curView==='p1')renderFind();}
+$('#tabs').addEventListener('click',e=>{if(e.target.closest('[data-pick]'))picker(true);if(e.target.closest('[data-pmin]')){$('#pmlogin').classList.add('on');$('#pmu').focus()}if(e.target.closest('[data-pmout]')){pmLogout();go()}});
+$('#pmform').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pmmsg');m.textContent='登入中…';
+ try{await pmLogin($('#pmu').value,$('#pmp').value);$('#pmlogin').classList.remove('on');$('#pmp').value='';m.textContent='';go()}catch(err){m.textContent=err.message}});
+$('#pmlogin').addEventListener('click',e=>{if(e.target.id==='pmlogin'||e.target.closest('[data-pmx]'))$('#pmlogin').classList.remove('on')});
+addEventListener('hashchange',go);
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!role)return;const V=ROLES[role].v;
+ if(e.key==='ArrowRight'&&cur<V.length-1)location.hash='#'+role+'-'+V[cur+1][0];if(e.key==='ArrowLeft'&&cur>0)location.hash='#'+role+'-'+V[cur-1][0];if(e.key==='Escape'){if($('#picker').classList.contains('on')&&role)picker(false);else closePanel()}});
+
+/* ----- 師傅：登入（示意） ----- */
+function renderLogin(){
+ $('#loginp').innerHTML=`<div class="cl"><span class="eyebrow">水電師傅專區</span><h3>用 LINE 認領你的店</h3><p class="small">不用帳號密碼。加「修繕師傅地圖」LINE 好友，傳「我是師傅」，照著問答 1 分鐘完成。</p>
+  <a class="lgbtn line" href="${LINE_ADD}" target="_blank" rel="noopener" style="text-decoration:none"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.9C21.3 14.4 22 12.8 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/></svg>加 LINE 好友：@408igrzd</a>
+  <div class="note glass"><h4>認領步驟</h4><p>1. 傳「我是師傅」<br>2. 輸入統一編號或店名<br>3. 留手機、服務區<br>4. 同意公開 → 網站立即顯示你的電話</p></div>
+  <div class="note glass"><h4>為什麼要認領</h4><p>房東和包租代管業者找師傅時，已認領的店排在最前面，還能直接打電話給你。</p></div></div>`;}
+$('#loginp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lg){store.set('pro_auth',{p:b.dataset.lg,name:b.dataset.lg==='line'?'LINE 用戶（示意）':'Google 用戶（示意）'});renderLogin()}
+ else if(b.dataset.logout!==undefined){store.set('pro_auth',null);renderLogin()}});
+
+/* ----- 師傅：接案單 ----- */
+function renderJobs(){const mine=C.step===4&&C.id;const J=mine?RS.tk.filter(t=>t.vid===C.id):[];
+ $('#jobsp').innerHTML=`<div class="f-top" style="display:flex;align-items:center"><h3>接案單</h3>${mine?'<button class="btn" data-sim style="margin-left:auto">模擬收到派工</button>':''}</div>
+ <div class="list">${!mine?'<div class="empty">先登入並認領你的店，代管業者派工時才會出現在這裡。<br><a class="btn solid" href="#pro-login" style="display:inline-block;margin-top:10px;text-decoration:none">去登入</a></div>'
+ :J.length?J.map(t=>{const c=cById(t.cid);return `<div class="tk"><div class="h">${esc(t.desc)}<span class="pill ${t.st===3?'ok':t.st<=1?'exp':'d'}">${TST[t.st]}</span></div><span class="small">${esc(c?'高雄市'+c.dist+c.addr:'')}・報修 ${esc(t.d)}</span>
+  <div class="flowst">${[['1','接單'],['2','完工'],['3','已請款']].map(([s,l])=>`<button class="${t.st==s?'on':''}" data-js="${s}" data-jid="${t.id}">${l}</button>`).join('')}</div>
+  <label class="small">報價／費用（元）<input type="number" data-jcost="${t.id}" value="${t.cost||''}" style="width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--ink)"></label></div>`}).join('')
+ :'<div class="empty">目前沒有派工。按右上「模擬收到派工」看看長怎樣。</div>'}</div>`;}
+$('#jobsp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.sim!==undefined){const c=RS.cs[Math.floor(Math.random()*RS.cs.length)];RS.tk.unshift({id:'T'+Date.now(),cid:c.id,p:0,desc:'浴室天花板滴水（示意）',vid:C.id,vn:(R.find(x=>x[0]===C.id)||[])[1]||'',cost:0,st:1,d:fd(TODAY),dd:''});saveRS()}
+ else if(b.dataset.js){const t=RS.tk.find(x=>x.id===b.dataset.jid);t.st=+b.dataset.js;if(t.st>=2&&!t.dd)t.dd=fd(TODAY);saveRS()}else return;renderJobs()});
+$('#jobsp').addEventListener('input',e=>{const id=e.target.dataset.jcost;if(id){RS.tk.find(x=>x.id===id).cost=+e.target.value;saveRS()}});
+
+/* ===== particles: rising water beads ===== */
+(function(){const c=$('#fx'),x=c.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let W2,H2,P=[];
+ function rs(){W2=c.width=innerWidth;H2=c.height=innerHeight;P=Array.from({length:Math.round(W2/28)},()=>({x:Math.random()*W2,y:Math.random()*H2,r:Math.random()*1.8+.4,v:Math.random()*.35+.08}))}
+ rs();addEventListener('resize',rs);
+ (function f(){x.clearRect(0,0,W2,H2);x.fillStyle='rgba(95,225,255,.35)';P.forEach(p=>{p.y-=p.v;if(p.y<-5){p.y=H2+5;p.x=Math.random()*W2}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(f)})();})();
+go();
+})();
+</script>
+<script>(function(){try{var S='fixmap',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>

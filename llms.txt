@@ -1,0 +1,7 @@
+# 高雄修繕師傅地圖
+> 高雄 38 區、21,148 家修繕業者（水電、抓漏、冷氣、熱水器、裝修）全名單，資料來自財政部稅籍登記。免費使用。
+
+- [首頁](https://fix-map.github.io/)：選問題、點區域，看那一區有幾家師傅和前三家。
+- [找師傅與工作台](https://fix-map.github.io/app.html)：依區域、問題、年資篩選完整名單；師傅用 LINE 認領自己的店；包租代管業者的免費租約與派工工作台。
+- [隱私說明](https://fix-map.github.io/privacy.html)
+- LINE 報修與師傅認領：https://line.me/R/ti/p/@408igrzd
