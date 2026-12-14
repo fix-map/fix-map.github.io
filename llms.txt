@@ -5,3 +5,4 @@
 - [找師傅與工作台](https://fix-map.github.io/app.html)：依區域、問題、年資篩選完整名單；師傅用 LINE 認領自己的店；包租代管業者的免費租約與派工工作台。
 - [隱私說明](https://fix-map.github.io/privacy.html)
 - LINE 報修與師傅認領：https://line.me/R/ti/p/@408igrzd
+- YouTube 每日影片：https://www.youtube.com/@fixmaptw

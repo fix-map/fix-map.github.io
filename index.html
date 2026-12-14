@@ -18,7 +18,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"高雄修繕師傅地圖","url":"https://fix-map.github.io/","inLanguage":"zh-Hant-TW","description":"高雄 38 區、21,148 家修繕業者全名單，依區域和問題找師傅。"},
-{"@type":"Organization","name":"修繕師傅地圖","url":"https://fix-map.github.io/","sameAs":["https://line.me/R/ti/p/@408igrzd"]}]}
+{"@type":"Organization","name":"修繕師傅地圖","url":"https://fix-map.github.io/","sameAs":["https://line.me/R/ti/p/@408igrzd","https://www.youtube.com/@fixmaptw"]}]}
 </script>
 <style>
 /*
@@ -56,8 +56,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
 .side{min-height:0;display:flex;flex-direction:column;gap:12px;padding-top:4px}
 .top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
 .top b{color:var(--ink);font-weight:900;font-size:15px}
+.top a,.top b{white-space:nowrap}
 .top .sp{flex:1}
 .top a{color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.top a.yt{color:#ff6b6b;border-color:rgba(255,107,107,.45)}
 .top a:hover{color:var(--water);border-color:var(--water)}
 h1{font-size:clamp(30px,3.6vw,52px);line-height:1.12;font-weight:900;letter-spacing:.01em}
 h1 em{font-style:normal;color:var(--water)}
@@ -101,7 +103,7 @@ h1 em{font-style:normal;color:var(--water)}
  .map{grid-row:2;align-items:flex-start}
  .map svg{max-height:100%}
  .card{grid-row:3;flex:none;padding:12px 14px;gap:8px}
- .top{font-size:12px}.top a{padding:4px 10px}
+ .top{font-size:12px;gap:6px}.top a{padding:4px 9px}.top>span:not(.sp){display:none}
  h1{font-size:24px}
  .nums{gap:6px}.nums .n{font-size:22px}.nums small{font-size:11px}.nums div{padding-left:8px}
  .lab{display:none}
@@ -124,7 +126,7 @@ h1 em{font-style:normal;color:var(--water)}
  <div class="map" aria-label="高雄 38 區地圖"><svg id="svg" role="img" aria-label="高雄各區師傅數量地圖"></svg></div>
  <section class="side">
   <div class="head">
-   <div class="top"><b>修繕師傅地圖</b><span>高雄</span><span class="sp"></span><a href="app.html#pro-login">我是師傅</a><a href="app.html#pm-lease">代管工作台</a></div>
+   <div class="top"><b>修繕師傅地圖</b><span>高雄</span><span class="sp"></span><a href="app.html#pro-login">我是師傅</a><a href="app.html#pm-lease">代管工作台</a><a class="yt" href="https://www.youtube.com/@fixmaptw" target="_blank" rel="noopener">▶ 影片</a></div>
    <h1>家裡哪裡壞了？<br><em>高雄師傅</em>都在這張圖上</h1>
    <div class="nums">
     <div><span class="n" data-count="21148">0</span><small>家修繕業者</small></div>
@@ -135,7 +137,7 @@ h1 em{font-style:normal;color:var(--water)}
    <div class="probs" id="probs" role="tablist" aria-label="問題"></div>
   </div>
   <div class="card" id="card" aria-live="polite"></div>
-  <div class="foot"><span id="src"></span><span>依登記行業分類，實際服務請直接問師傅</span><a href="privacy.html">隱私說明</a><a href="app.html#free-find">進階篩選</a></div>
+  <div class="foot"><span id="src"></span><span>依登記行業分類，實際服務請直接問師傅</span><a href="https://www.youtube.com/@fixmaptw" target="_blank" rel="noopener">▶ 每日影片</a><a href="privacy.html">隱私說明</a><a href="app.html#free-find">進階篩選</a></div>
  </section>
 </main>
 <script src="home-data.js"></script>
