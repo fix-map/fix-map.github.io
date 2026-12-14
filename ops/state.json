@@ -1,25 +1,52 @@
 {
- "project":"修繕師傅地圖",
- "site":"https://fix-map.github.io/",
- "repo":"fix-map/fix-map.github.io",
- "channel":{"handle":"@fixmaptw","id":"UCtW_KcBKGARW-NZBinG5TpQ"},
- "visit_counter_site":"fixmap",
- "line":"@408igrzd",
- "goal":{"traffic_gate":"總則第一節：網站與 YT 每天各破 1,000 連續 7 天，或任一支影片破 10,000","project_first":"30 天內（2027-01-14 前）10 位師傅用 LINE 認領、30 筆報修","money":"變現階梯：0 流量 → 1 名單（LINE 好友／認領師傅）→ 2 驗證需求（代管業者付費版意願）→ 3 第一筆收入（媒合費或代管工作台訂閱）→ 4 穩定金流"},
- "ladder":0,
- "topics_done":[{"date":"2026-12-15","district":"鳳山區","problem":"漏水抓漏","short":"https://youtube.com/shorts/MuSOh2MIu0A"}],
- "topics_plan":"每天一個『區×問題』：依首頁 8 種問題輪流，區由師傅數多到少；文章頁放在 /q/<區拼音>-<問題>.html，Shorts 說明欄連到該頁與 app.html#free-find?d=<區索引>&p=<問題索引>",
- "queue":[{"type":"待加音樂","video":"MuSOh2MIu0A","note":"12/15 內建瀏覽器切不到本頻道身分，第一趟先補"}],
- "music_used":[],
- "music_missing":1,
- "metrics":{},
- "gate":{},
- "money":{"status":"未開始","next":"先累積 LINE 好友與認領師傅（第 1 階）"},
- "known_issues":[
+ "project": "修繕師傅地圖",
+ "site": "https://fix-map.github.io/",
+ "repo": "fix-map/fix-map.github.io",
+ "channel": {
+  "handle": "@fixmaptw",
+  "id": "UCtW_KcBKGARW-NZBinG5TpQ"
+ },
+ "visit_counter_site": "fixmap",
+ "line": "@408igrzd",
+ "goal": {
+  "traffic_gate": "總則第一節：網站與 YT 每天各破 1,000 連續 7 天，或任一支影片破 10,000",
+  "project_first": "30 天內（2027-01-14 前）10 位師傅用 LINE 認領、30 筆報修",
+  "money": "變現階梯：0 流量 → 1 名單（LINE 好友／認領師傅）→ 2 驗證需求（代管業者付費版意願）→ 3 第一筆收入（媒合費或代管工作台訂閱）→ 4 穩定金流"
+ },
+ "ladder": 0,
+ "topics_done": [
+  {
+   "date": "2026-12-15",
+   "district": "鳳山區",
+   "problem": "漏水抓漏",
+   "short": "https://youtube.com/shorts/MuSOh2MIu0A"
+  }
+ ],
+ "topics_plan": "每天一個『區×問題』：依首頁 8 種問題輪流，區由師傅數多到少；文章頁放在 /q/<區拼音>-<問題>.html，Shorts 說明欄連到該頁與 app.html#free-find?d=<區索引>&p=<問題索引>",
+ "queue": [],
+ "music_used": [
+  {
+   "date": "2026-12-15",
+   "video": "MuSOh2MIu0A",
+   "track": "Spring In My Step",
+   "style": "輕快 acoustic"
+  }
+ ],
+ "music_missing": 0,
+ "metrics": {},
+ "gate": {},
+ "money": {
+  "status": "未開始",
+  "next": "先累積 LINE 好友與認領師傅（第 1 階）"
+ },
+ "known_issues": [
   "稅籍資料是 2026-12-05 快照：每月第一個週一重抓（財政部 BGMOPEN1.csv，在使用者電腦的瀏覽器裡篩修繕業）並更新 kh.json、home-data.js",
   "認領沒有身分驗證：只有『衝突待確認』與 LINE 更正兩道；是否加名片／招牌照片由創辦人決定",
   "LINE 機器人 v2（防偽造、取代舊認領、刪除與更正）12/15 部署，等創辦人用手機實測"
  ],
- "run":[],
- "log":["2026-12-15 搬到組織 fix-map；首頁蜂巢地圖＋app.html；Search Console＋sitemap；頻道 @fixmaptw 開好並上頭像橫幅簡介連結；第一支 Shorts 公開（音樂待補）"]
+ "run": [],
+ "log": [
+  "2026-12-15 搬到組織 fix-map；首頁蜂巢地圖＋app.html；Search Console＋sitemap；頻道 @fixmaptw 開好並上頭像橫幅簡介連結；第一支 Shorts 公開（音樂待補）",
+  "2026-12-15 第 1 支 Shorts 補上背景音樂 Spring In My Step（Chrome 新分頁 Studio 編輯器；內建瀏覽器試 2 次切不到頻道身分，第 3 次改用 Chrome 成功）"
+ ]
 }
