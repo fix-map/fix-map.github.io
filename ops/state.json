@@ -19,7 +19,8 @@
    "date": "2026-12-15",
    "district": "鳳山區",
    "problem": "漏水抓漏",
-   "short": "https://youtube.com/shorts/MuSOh2MIu0A"
+   "short": "https://youtube.com/shorts/MuSOh2MIu0A",
+   "article": "https://fix-map.github.io/q/fengshan-loushui.html"
   }
  ],
  "topics_plan": "每天一個『區×問題』：依首頁 8 種問題輪流，區由師傅數多到少；文章頁放在 /q/<區拼音>-<問題>.html，Shorts 說明欄連到該頁與 app.html#free-find?d=<區索引>&p=<問題索引>",
@@ -33,8 +34,34 @@
   }
  ],
  "music_missing": 0,
- "metrics": {},
- "gate": {},
+ "metrics": {
+  "2026-12-15": {
+   "asof": "2026-12-15 12:30",
+   "site_visits": 22,
+   "claimed": 0,
+   "yt_views_total": 33,
+   "yt_views_day": 33,
+   "yt_subs": 0,
+   "yt_avg_viewed_pct": 69,
+   "yt_top": {
+    "id": "MuSOh2MIu0A",
+    "views": 33
+   },
+   "sc_impressions": "資料處理中",
+   "sc_clicks": "資料處理中",
+   "sitemap": "無法擷取（12/15 讀取）",
+   "trend": "第一天，無法比較"
+  }
+ },
+ "gate": {
+  "date": "2026-12-15",
+  "site_days_over_1000": 0,
+  "yt_days_over_1000": 0,
+  "site_today": 22,
+  "yt_today": 33,
+  "best_video": 33,
+  "passed": false
+ },
  "money": {
   "status": "未開始",
   "next": "先累積 LINE 好友與認領師傅（第 1 階）"
@@ -42,11 +69,38 @@
  "known_issues": [
   "稅籍資料是 2026-12-05 快照：每月第一個週一重抓（財政部 BGMOPEN1.csv，在使用者電腦的瀏覽器裡篩修繕業）並更新 kh.json、home-data.js",
   "認領沒有身分驗證：只有『衝突待確認』與 LINE 更正兩道；是否加名片／招牌照片由創辦人決定",
-  "LINE 機器人 v2（防偽造、取代舊認領、刪除與更正）12/15 部署，等創辦人用手機實測"
+  "LINE 機器人 v2（防偽造、取代舊認領、刪除與更正）12/15 部署，等創辦人用手機實測",
+  "app.html 還有 10.5–12px 小字（未達 13px），下一趟調整",
+  "稅籍「使用統一發票」欄約 99% 為是，名單的「有開發票」篩選幾乎沒有區別力"
  ],
- "run": [],
+ "run": [
+  {
+   "d": "2026-12-15",
+   "slot": "12:00",
+   "ok": true,
+   "article": "https://fix-map.github.io/q/fengshan-loushui.html",
+   "short": "https://youtube.com/shorts/MuSOh2MIu0A",
+   "music": "Spring In My Step（編輯器確認音訊軌在）",
+   "note": "今天的 Short 凌晨已發布，這趟補上同題文章並把文章網址放進說明欄第一行，沒有再發第二支"
+  }
+ ],
  "log": [
   "2026-12-15 搬到組織 fix-map；首頁蜂巢地圖＋app.html；Search Console＋sitemap；頻道 @fixmaptw 開好並上頭像橫幅簡介連結；第一支 Shorts 公開（音樂待補）",
-  "2026-12-15 第 1 支 Shorts 補上背景音樂 Spring In My Step（Chrome 新分頁 Studio 編輯器；內建瀏覽器試 2 次切不到頻道身分，第 3 次改用 Chrome 成功）"
- ]
+  "2026-12-15 第 1 支 Shorts 補上背景音樂 Spring In My Step（Chrome 新分頁 Studio 編輯器；內建瀏覽器試 2 次切不到頻道身分，第 3 次改用 Chrome 成功）",
+  {
+   "d": "2026-12-15",
+   "done": "第一篇文章「鳳山漏水找誰」、文章目錄 q/、首頁頁尾連結、sitemap／llms 更新；六個檔案線上比對一致；Short 說明欄加文章網址",
+   "stuck": "Search Console 顯示 sitemap 無法擷取、成效資料處理中，明天再看",
+   "next": "三民區水管不通：文章＋Shorts",
+   "fix": "修好首頁點「防水」「空屋整理」進名單頁時兩個對調的錯；首頁小字放大到 13px；看的人建議採用：加拍照角度、不要自己拆的界線、店名旁加查電話。沒採用：預估收費與能否開發票標示（沒有資料）、直接顯示未認領店家電話"
+  }
+ ],
+ "article_template": "ops/article_gen.py（改區、問題與文案後產生 q/ 文章與 q/index.html 目錄；目錄要保留舊文章並加新的一列）",
+ "next_topic": {
+  "district": "三民區",
+  "d": 1,
+  "problem": "水管不通",
+  "p": 1,
+  "file": "q/sanmin-shuiguan.html"
+ }
 }
