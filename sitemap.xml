@@ -2,5 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://fix-map.github.io/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
 <url><loc>https://fix-map.github.io/app.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+<url><loc>https://fix-map.github.io/q/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+<url><loc>https://fix-map.github.io/q/fengshan-loushui.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
 <url><loc>https://fix-map.github.io/privacy.html</loc><lastmod>2026-12-15</lastmod><priority>0.3</priority></url>
 </urlset>

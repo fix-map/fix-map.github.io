@@ -869,7 +869,7 @@ function picker(show){$('#picker').classList.toggle('on',show);if(show)$('#picke
 $('#picker').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(b){role=b.dataset.role;store.set('role',role);location.hash='#'+role+'-'+ROLES[role].v[0][0];picker(false);go()}else if(e.target.id==='picker'&&role)picker(false)});
 function go(){const m=location.hash.match(/^#(free|pro|pm|admin)-(\w+)/);
  if(m){role=m[1];store.set('role',role)}
- {const q=location.hash.match(/[?&]d=(\d+)(?:&p=(\d+))?/);if(q){F.d=+q[1];if(q[2]!=null)F.p=+q[2];F.tab='find';store.set('find',F)}}
+ {const q=location.hash.match(/[?&]d=(\d+)(?:&p=(\d+))?/);if(q){F.d=+q[1];if(q[2]!=null)F.p=[0,1,2,3,4,6,5,7][+q[2]]??7;F.tab='find';store.set('find',F)}}
  if(!role){picker(true);return}
  if(m)picker(false);
  const R0=ROLES[role],v=(m&&R0.v.find(x=>x[0]===m[2]))||R0.v[0];curView=v[2];cur=R0.v.indexOf(v);
