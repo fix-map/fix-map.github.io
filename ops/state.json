@@ -21,6 +21,13 @@
    "problem": "漏水抓漏",
    "short": "https://youtube.com/shorts/MuSOh2MIu0A",
    "article": "https://fix-map.github.io/q/fengshan-loushui.html"
+  },
+  {
+   "date": "2026-12-15",
+   "district": "鳳山區",
+   "problem": "天花板漏水先做 4 步",
+   "short": "https://youtube.com/shorts/ACM1amc9nro",
+   "article": "https://fix-map.github.io/q/fengshan-loushui.html"
   }
  ],
  "topics_plan": "每天一個『區×問題』：依首頁 8 種問題輪流，區由師傅數多到少；文章頁放在 /q/<區拼音>-<問題>.html，Shorts 說明欄連到該頁與 app.html#free-find?d=<區索引>&p=<問題索引>",
@@ -30,6 +37,12 @@
    "date": "2026-12-15",
    "video": "MuSOh2MIu0A",
    "track": "Spring In My Step",
+   "style": "輕快 acoustic"
+  },
+  {
+   "date": "2026-12-15",
+   "video": "ACM1amc9nro",
+   "track": "If I Had a Chicken",
    "style": "輕快 acoustic"
   }
  ],
@@ -82,6 +95,15 @@
    "short": "https://youtube.com/shorts/MuSOh2MIu0A",
    "music": "Spring In My Step（編輯器確認音訊軌在）",
    "note": "今天的 Short 凌晨已發布，這趟補上同題文章並把文章網址放進說明欄第一行，沒有再發第二支"
+  },
+  {
+   "d": "2026-12-15",
+   "slot": "創辦人要求補跑",
+   "ok": true,
+   "article": "https://fix-map.github.io/q/fengshan-loushui.html",
+   "short": "https://youtube.com/shorts/ACM1amc9nro",
+   "music": "If I Had a Chicken（編輯器已儲存，YouTube 處理中；下一趟確認音訊軌）",
+   "note": "中午把凌晨 00:44 發的第 1 支算成當天那支，所以沒有新片；創辦人要求補一支。沒有新文章，接當天的鳳山漏水文章。明天照 next_topic（三民區水管不通）做"
   }
  ],
  "log": [
@@ -93,6 +115,13 @@
    "stuck": "Search Console 顯示 sitemap 無法擷取、成效資料處理中，明天再看",
    "next": "三民區水管不通：文章＋Shorts",
    "fix": "修好首頁點「防水」「空屋整理」進名單頁時兩個對調的錯；首頁小字放大到 13px；看的人建議採用：加拍照角度、不要自己拆的界線、店名旁加查電話。沒採用：預估收費與能否開發票標示（沒有資料）、直接顯示未認領店家電話"
+  },
+  {
+   "d": "2026-12-15",
+   "done": "補發第 2 支 Shorts「天花板漏水第一步做什麼？師傅來之前先做這 4 步」，片尾已用「點頭像，首頁有連結」",
+   "stuck": "",
+   "next": "三民區水管不通：文章＋Shorts；先確認 ACM1amc9nro 的音訊軌",
+   "fix": ""
   }
  ],
  "article_template": "ops/article_gen.py（改區、問題與文案後產生 q/ 文章與 q/index.html 目錄；目錄要保留舊文章並加新的一列）",
