@@ -35,10 +35,23 @@
    "problem": "水管不通",
    "short": "https://youtube.com/shorts/Ouc1mcDyh2c",
    "article": null
+  },
+  {
+   "date": "2026-12-16",
+   "district": "苓雅區",
+   "problem": "跳電插座",
+   "short": "https://youtube.com/shorts/O8AyQT7VsHI",
+   "short_b": "https://youtube.com/shorts/X9Kebyfv-p0",
+   "article": "https://fix-map.github.io/q/lingya-tiaodian.html"
   }
  ],
- "topics_plan": "每天一個『區×問題』：依首頁 8 種問題輪流，區由師傅數多到少；文章頁放在 /q/<區拼音>-<問題>.html，Shorts 說明欄連到該頁與 app.html#free-find?d=<區索引>&p=<問題索引>",
- "queue": [],
+ "topics_plan": "每天一個『區×問題』：依首頁 8 種問題輪流，區由師傅數多到少；文章頁放在 /q/<區拼音>-<問題>.html。注意：home-data.js 與 app.html 的第 5、6 個問題（防水／空屋整理）索引對調，連結前先核對",
+ "queue": [
+  {
+   "do": "20:00 後確認 X9Kebyfv-p0 已公開，再把 12/16 的 run 改成成功",
+   "why": "B 版排定 20:00 公開；兩支音訊軌都已確認"
+  }
+ ],
  "music_used": [
   {
    "date": "2026-12-15",
@@ -57,6 +70,20 @@
    "video": "Ouc1mcDyh2c",
    "track": "If I Had a Chicken",
    "style": "輕快 acoustic"
+  },
+  {
+   "date": "2026-12-16",
+   "video": "O8AyQT7VsHI",
+   "track": "Sunny Travel",
+   "style": "輕快 acoustic",
+   "note": "12:34 重開確認音訊軌在；但這首前 2.4 秒沒有聲音，下次不要用它開頭"
+  },
+  {
+   "date": "2026-12-16",
+   "video": "X9Kebyfv-p0",
+   "track": "Bike Rides",
+   "style": "輕快 acoustic",
+   "note": "12:35 重開確認音訊軌在，從頭就有聲音"
   }
  ],
  "music_missing": 0,
@@ -76,16 +103,38 @@
    "sc_impressions": "資料處理中",
    "sc_clicks": "資料處理中",
    "sitemap": "無法擷取（12/15 讀取）",
-   "trend": "第一天，無法比較"
+   "trend": "第一天，無法比較",
+   "site_visits_final": 31
+  },
+  "2026-12-16": {
+   "asof": "2026-12-16 12:20",
+   "site_visits": "今天還沒有紀錄（12:20 讀取）",
+   "site_visits_yesterday": 31,
+   "claimed": 0,
+   "yt_views_total": 84,
+   "yt_views_total_note": "Studio 影片清單 62+15+7；即時卡 65+15+7=87",
+   "yt_views_day": "Studio 每日數只到 12-14（58）",
+   "yt_subs": 1,
+   "yt_swiped_away_pct": 88.2,
+   "yt_top": {
+    "id": "MuSOh2MIu0A",
+    "views": 62
+   },
+   "sc_impressions": 1,
+   "sc_clicks": 0,
+   "sc_pos": 7,
+   "sc_asof": "2026-12-14",
+   "sitemap": "無法擷取（12/16 已重新提交）",
+   "trend": "網站 22（12/15 中午）→31（12/15 全天）；不足 7 天，還不能比"
   }
  },
  "gate": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "site_days_over_1000": 0,
   "yt_days_over_1000": 0,
-  "site_today": 22,
-  "yt_today": 33,
-  "best_video": 33,
+  "site_yesterday": 31,
+  "yt_total": 84,
+  "best_video": 62,
   "passed": false
  },
  "money": {
@@ -96,8 +145,9 @@
   "稅籍資料是 2026-12-05 快照：每月第一個週一重抓（財政部 BGMOPEN1.csv，在使用者電腦的瀏覽器裡篩修繕業）並更新 kh.json、home-data.js",
   "認領沒有身分驗證：只有『衝突待確認』與 LINE 更正兩道；是否加名片／招牌照片由創辦人決定",
   "LINE 機器人 v2（防偽造、取代舊認領、刪除與更正）12/15 部署，等創辦人用手機實測",
-  "app.html 還有 10.5–12px 小字（未達 13px），下一趟調整",
-  "稅籍「使用統一發票」欄約 99% 為是，名單的「有開發票」篩選幾乎沒有區別力"
+  "稅籍「使用統一發票」欄約 99% 為是，名單的「有開發票」篩選幾乎沒有區別力",
+  "app.html 還有 12px 小字（home 按鈕等），下一趟調整",
+  "YouTube 說明欄外部連結目前不能點：頻道要先由創辦人完成一次性驗證"
  ],
  "run": [
   {
@@ -125,6 +175,15 @@
    "short": "https://youtube.com/shorts/Ouc1mcDyh2c",
    "music": "If I Had a Chicken",
    "note": "創辦人要求補第二支，算 12/15；12/15 中午那趟把凌晨開站的影片當成當天的，所以白天沒新片（總則 V5.5 已改：開站／手動發的不算）"
+  },
+  {
+   "d": "2026-12-16",
+   "slot": "12:00",
+   "ok": "待 20:00 B 版公開後才算成功",
+   "article": "https://fix-map.github.io/q/lingya-tiaodian.html",
+   "short_a": "https://youtube.com/shorts/O8AyQT7VsHI",
+   "short_b": "https://youtube.com/shorts/X9Kebyfv-p0（排定 20:00 公開）",
+   "music": "A Sunny Travel、B Bike Rides，都已儲存並重開確認音訊軌在"
   }
  ],
  "log": [
@@ -150,14 +209,133 @@
    "stuck": "",
    "next": "12/16 12:00 做第三支：照 topics_plan 下一題（不要再做三民水管不通，三民的文章不補），文章與 Shorts 同題，自己新做新發",
    "fix": "總則 V5.5：當天的 Shorts 必須是排程當天自己新發的"
+  },
+  {
+   "d": "2026-12-16",
+   "done": "文章「苓雅跳電找誰」；A 版已公開、B 版排定 20:00；四個網站檔案比對一致；sitemap 重新提交",
+   "stuck": "說明欄連結要創辦人驗證後才能點；內建瀏覽器的 channel_switcher 讀到 0 個項目，但 Studio 直接開就是對的頻道；Chrome 的 channel_switcher 要等 10 秒以上才點得到；Sunny Travel 前 2.4 秒靜音，選歌時要先看波形開頭",
+   "next": "前鎮熱水器；先補 A／B 觀看再決定開頭風格",
+   "fix": "改一件事：影片前 1.5 秒（改前 88.2% 滑走）。看的人採用：檢查費、先報價寫清楚；出租房拍照房東房客各留一份。沒採用：標題改成「先別慌」（不是搜尋用語）。安全順序改成先講焦味離開"
   }
  ],
  "article_template": "ops/article_gen.py（改區、問題與文案後產生 q/ 文章與 q/index.html 目錄；目錄要保留舊文章並加新的一列）",
  "next_topic": {
-  "district": "三民區",
-  "d": 1,
-  "problem": "水管不通",
-  "p": 1,
-  "file": "q/sanmin-shuiguan.html"
- }
+  "district": "前鎮區",
+  "d": 3,
+  "problem": "熱水器",
+  "p": 3,
+  "file": "q/qianzhen-reshuiqi.html"
+ },
+ "videos": [
+  {
+   "d": "2026-12-15",
+   "id": "MuSOh2MIu0A",
+   "topic": "鳳山漏水",
+   "style": "—",
+   "style_note": "問句開頭＋蜂巢地圖（V6 之前）",
+   "views_24h": null,
+   "views_7d": null,
+   "asof": "2026-12-16 12:20，發布約 35 小時",
+   "views_now": 62
+  },
+  {
+   "d": "2026-12-15",
+   "id": "ACM1amc9nro",
+   "topic": "天花板漏水先做 4 步",
+   "style": "—",
+   "style_note": "步驟教學（V6 之前）",
+   "views_24h": null,
+   "views_now": 15,
+   "views_7d": null,
+   "asof": "2026-12-16 12:20"
+  },
+  {
+   "d": "2026-12-15",
+   "id": "Ouc1mcDyh2c",
+   "topic": "三民水管不通",
+   "style": "—",
+   "style_note": "問句開頭＋蜂巢地圖（V6 之前）",
+   "views_24h": null,
+   "views_now": 7,
+   "views_7d": null,
+   "asof": "2026-12-16 12:20，發布約 12 小時"
+  },
+  {
+   "d": "2026-12-16",
+   "id": "O8AyQT7VsHI",
+   "topic": "苓雅跳電",
+   "style": "A",
+   "style_note": "問句開頭＋燈泡啪一聲全暗；1.5 秒後和 B 幾乎一樣。音樂前 2.4 秒是靜音，比較時要算進去",
+   "published": "12:20",
+   "views_24h": null,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-16",
+   "id": "X9Kebyfv-p0",
+   "topic": "苓雅跳電",
+   "style": "B",
+   "style_note": "數字 196 開頭；1.5 秒後和 A 幾乎一樣。發布時間不同（晚上 8 點），比較時要一起看",
+   "published": "排定 20:00",
+   "views_24h": null,
+   "views_7d": null
+  }
+ ],
+ "articles": [
+  {
+   "title": "鳳山漏水找誰？",
+   "url": "https://fix-map.github.io/q/fengshan-loushui.html",
+   "d": "2026-12-15",
+   "kw": "鳳山漏水找誰",
+   "shorts": [
+    "MuSOh2MIu0A",
+    "ACM1amc9nro"
+   ],
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "tag": "⚪",
+   "asof": "2026-12-16（資料到 12-14，發布前）"
+  },
+  {
+   "title": "苓雅跳電找誰？",
+   "url": "https://fix-map.github.io/q/lingya-tiaodian.html",
+   "d": "2026-12-16",
+   "kw": "苓雅跳電找誰",
+   "shorts": [
+    "O8AyQT7VsHI",
+    "X9Kebyfv-p0"
+   ],
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "tag": "⚪",
+   "asof": "2026-12-16（當天發布）"
+  }
+ ],
+ "seo_list": [
+  {
+   "title": "鳳山漏水找誰？",
+   "url": "https://fix-map.github.io/q/fengshan-loushui.html",
+   "d": "2026-12-15",
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "tag": "⚪"
+  },
+  {
+   "title": "苓雅跳電找誰？",
+   "url": "https://fix-map.github.io/q/lingya-tiaodian.html",
+   "d": "2026-12-16",
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "tag": "⚪"
+  }
+ ],
+ "subs": {
+  "2026-12-15": 0,
+  "2026-12-16": 1
+ },
+ "video_template": "ops/short_template.html（window.STYLE='B' 切換 B 版；用 home-data.js 的數字）"
 }
