@@ -25,7 +25,7 @@ a{color:inherit}.wrap{position:relative;height:100dvh;max-width:1500px;margin:au
 .road a{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--mut);font-weight:900;font-size:15px}.road svg{width:44px;height:44px;padding:10px;border-radius:14px;background:#142423;border:1px solid var(--line);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .road a.done svg{border-color:var(--water);color:var(--water)}.road a.on{color:var(--water)}.road a.on svg{background:var(--water);color:#06201f;box-shadow:0 0 26px rgba(95,225,255,.55)}
 h1{font-size:clamp(28px,3.4vw,54px);line-height:1.15;font-weight:900}h1 em{font-style:normal;color:var(--water)}
-.stage{flex:1;min-height:0;position:relative}.s{display:none;height:100%;min-height:0}.s.on{display:flex;gap:28px}.s h2{font-size:clamp(20px,1.9vw,30px);font-weight:900}
+.stage{flex:1;min-height:0;position:relative}.s{display:none;height:100%;min-height:0}.s.on{display:flex;gap:28px}.s h2{font-size:clamp(20px,1.9vw,30px);font-weight:900}.s h2 small{font-size:15px;color:var(--copper);margin-left:14px}
 .ans{flex:1.15;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.4vh,26px)}.ans p.a{font-size:clamp(18px,1vw + 1vh,28px);line-height:1.7}
 .map{flex:.85;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.map svg{width:100%;min-height:0;flex:0 1 auto;max-height:88%}.map p{font-size:14px;color:var(--mut)}
 .h{fill:#17383d;stroke:rgba(95,225,255,.35);stroke-width:1.5}.map a:hover .h,.map a:focus-visible .h{stroke:#fff;stroke-width:3}.me{fill:var(--water);stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 18px rgba(95,225,255,.7))}
@@ -39,7 +39,7 @@ h1{font-size:clamp(28px,3.4vw,54px);line-height:1.15;font-weight:900}h1 em{font-
 .foot{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mut)}.foot .sp{flex:1}.foot button{font:inherit;font-weight:900;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.foot button:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:3px solid var(--water);outline-offset:2px}
 @media (max-width:900px){.wrap{padding:10px 14px calc(8px + env(safe-area-inset-bottom));gap:9px}.top{gap:6px}.top a{padding:8px 11px;font-size:13px}.top b{font-size:15px}
-.road{gap:2px}.road::before{top:19px}.road a{font-size:13px}.road svg{width:40px;height:40px;padding:9px}h1{font-size:25px}.s h2{font-size:18px}
+.road{gap:2px}.road::before{top:19px}.road a{font-size:13px}.road svg{width:40px;height:40px;padding:9px}h1{font-size:25px}.s h2{font-size:18px}.s h2 small{display:block;margin:2px 0 0;font-size:14px}
 .s.on{flex-direction:column;gap:10px}.ans{flex:none;gap:12px}.ans p.a{font-size:17px;line-height:1.65}.btns{gap:8px}.btn{flex:1;min-width:0;white-space:nowrap;padding:8px;font-size:16px}.btns .o{display:none}.map{flex:1;min-height:0;width:100%}.map svg{height:100%;max-height:none}.map p{display:none}
 .names li{padding:0 12px;gap:10px;font-size:15px}.names li{flex-wrap:wrap;align-content:center;gap:0 10px;padding:2px 12px}.names li{position:relative;padding-right:78px}.names b{flex:1 1 100%}.names a{position:absolute;right:0;top:0;bottom:0;padding:0 14px}.names small,.names span,.names em{order:2}.names em{min-width:0}.note{font-size:13px}
 .pk{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px}.pl{flex-direction:row}.pl button{min-height:46px;justify-content:center;padding:4px}.pl span{display:none}.pl i{width:34px;height:34px}.pr p{font-size:18px}.foot span{display:none}.foot button{flex:1}}
@@ -53,6 +53,7 @@ h1{font-size:clamp(28px,3.4vw,54px);line-height:1.15;font-weight:900}h1 em{font-
 <div class="top"><a href="../">← 首頁</a><b>修繕師傅地圖</b><span class="sp"></span></div>
 <h1>家裡壞了，<em>找誰修</em>？</h1>
 <ul class="arts">
+<li><a href="qianzhen-reshuiqi.html"><small>前鎮區・熱水器</small><b>前鎮熱水器壞了找誰修？</b><span>登記以水電或設備安裝為主業的有 297 家。頭暈先出去，瓦斯的一定問證照。</span></a></li>
 <li><a href="lingya-tiaodian.html"><small>苓雅區・跳電插座</small><b>苓雅跳電找誰？</b><span>登記以水電為主業的有 196 家。有焦味先離開，再看怎麼挑。</span></a></li>
 <li><a href="fengshan-loushui.html"><small>鳳山區・漏水抓漏</small><b>鳳山漏水找誰？</b><span>登記做這類工作的有 465 家。怎麼挑、先做哪幾步，一頁看完。</span></a></li>
 </ul>
