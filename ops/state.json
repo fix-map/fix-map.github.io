@@ -43,10 +43,23 @@
    "short": "https://youtube.com/shorts/O8AyQT7VsHI",
    "short_b": "https://youtube.com/shorts/X9Kebyfv-p0",
    "article": "https://fix-map.github.io/q/lingya-tiaodian.html"
+  },
+  {
+   "date": "2026-12-17",
+   "district": "前鎮區",
+   "problem": "熱水器",
+   "short": "https://youtube.com/shorts/zLto_RcO-gQ",
+   "short_b": "https://youtube.com/shorts/CaRiHo2lJCE",
+   "article": "https://fix-map.github.io/q/qianzhen-reshuiqi.html"
   }
  ],
  "topics_plan": "每天一個『區×問題』：依首頁 8 種問題輪流，區由師傅數多到少；文章頁放在 /q/<區拼音>-<問題>.html。注意：home-data.js 與 app.html 的第 5、6 個問題（防水／空屋整理）索引對調，連結前先核對",
- "queue": [],
+ "queue": [
+  {
+   "what": "Search Console 要求建立索引：fengshan-loushui、lingya-tiaodian、qianzhen-reshuiqi",
+   "why": "12/17 中午送鳳山那篇時顯示「超過配額」，隔天再送；審查結果是 Google 還不認得這個網址"
+  }
+ ],
  "music_used": [
   {
    "date": "2026-12-15",
@@ -79,6 +92,20 @@
    "track": "Bike Rides",
    "style": "輕快 acoustic",
    "note": "12:35 重開確認音訊軌在，從頭就有聲音"
+  },
+  {
+   "date": "2026-12-17",
+   "video": "zLto_RcO-gQ",
+   "track": "Summer Smile",
+   "style": "輕快 acoustic",
+   "note": "12:19 重開確認音訊軌在，從頭就有聲音"
+  },
+  {
+   "date": "2026-12-17",
+   "video": "CaRiHo2lJCE",
+   "track": "Rainy Day Games",
+   "style": "輕快、較安靜",
+   "note": "12:21 重開確認音訊軌在，從頭就有聲音"
   }
  ],
  "music_missing": 0,
@@ -124,14 +151,38 @@
    "site_visits_final": 4,
    "yt_views_total_final": 141,
    "final_asof": "2026-12-17 09:15（公開影片頁讀取）"
+  },
+  "2026-12-17": {
+   "asof": "2026-12-17 12:20",
+   "site_visits": 4,
+   "site_visits_yesterday": 4,
+   "claimed": 0,
+   "yt_views_total": 142,
+   "yt_views_total_note": "Studio 影片清單 62+19+6+29+26",
+   "yt_views_48h": 111,
+   "yt_views_day": "Studio 每日數只到 12-15（28 天累計 118）",
+   "yt_subs": 1,
+   "yt_top": {
+    "id": "MuSOh2MIu0A",
+    "views": 62
+   },
+   "yt_comments": 0,
+   "sc_impressions": 2,
+   "sc_clicks": 0,
+   "sc_pos": 26,
+   "sc_asof": "2026-12-15",
+   "sc_pages": "只有首頁有曝光",
+   "sitemap": "無法擷取（12/16 讀取；檔案本身線上正常，回 200）",
+   "indexed_pages": 1,
+   "trend": "網站 31→4→4（12/17 到中午）；不足 7 天，還不能比"
   }
  },
  "gate": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "site_days_over_1000": 0,
   "yt_days_over_1000": 0,
-  "site_yesterday": 31,
-  "yt_total": 84,
+  "site_yesterday": 4,
+  "yt_total": 142,
   "best_video": 62,
   "passed": false
  },
@@ -189,6 +240,16 @@
    "slot": "22:00（實際 12/17 09:10 才執行）",
    "ok": true,
    "note": "只確認，沒有補跑；12/17 的文章與 2 支 Shorts 由 12/17 12:00 那趟做"
+  },
+  {
+   "d": "2026-12-17",
+   "slot": "12:00",
+   "ok": "等 B 版 20:00 公開",
+   "article": "https://fix-map.github.io/q/qianzhen-reshuiqi.html",
+   "short_a": "https://youtube.com/shorts/zLto_RcO-gQ",
+   "short_b": "https://youtube.com/shorts/CaRiHo2lJCE",
+   "music": "A Summer Smile、B Rainy Day Games",
+   "note": "文章、A 版、兩支音樂都做好；B 版已排 12/17 20:00 自動公開。22:00 那趟只要確認 B 版已公開，把 ok 改成 true，不要重做"
   }
  ],
  "log": [
@@ -228,15 +289,22 @@
    "stuck": "",
    "next": "12/17 12:00：前鎮熱水器",
    "fix": "A 29 次（約 21 小時）、B 25 次（約 13 小時），還沒滿 24 小時，先不判輸贏；12/17 12:00 後補 A、20:00 後補 B"
+  },
+  {
+   "d": "2026-12-17",
+   "done": "文章「前鎮熱水器壞了找誰修」上線，四個檔案線上比對一致；A 版公開、B 版排 20:00",
+   "stuck": "Search Console 要求建立索引超過當日配額；內建瀏覽器直接開 /video/ID/editor 會出現系統錯誤，要先開頻道內容頁再點進影片與編輯器才行（12/17 成功，不用 Chrome）",
+   "next": "左營冷氣；先補昨天 B 與今天 A／B 的 24 小時觀看；先送 3 篇文章建立索引",
+   "fix": "昨天 A 滿 24 小時 29 次；B 約 16 小時 26 次，要到 20:00 才滿 24 小時，先不判輸贏。前三名都是「找誰」問句或跳電，今天 A 用問句開頭，B 改成安全步驟放最前面（昨天 A／B 1.5 秒後幾乎一樣，比不出原因）。看的人採用：名單上方寫明有登記不代表會修熱水器；已寫明證照名稱與師傅認領按鈕。沒採用：名單標檢查費（沒有資料）"
   }
  ],
- "article_template": "ops/article_gen.py（改區、問題與文案後產生 q/ 文章與 q/index.html 目錄；目錄要保留舊文章並加新的一列）",
+ "article_template": "ops/article_gen.py（12/17 起區名、標題、日期都集中在最上面改；目錄要保留舊文章並加新的一列）",
  "next_topic": {
-  "district": "前鎮區",
-  "d": 3,
-  "problem": "熱水器",
-  "p": 3,
-  "file": "q/qianzhen-reshuiqi.html"
+  "district": "左營區",
+  "d": 4,
+  "problem": "冷氣",
+  "p": 4,
+  "file": "q/zuoying-lengqi.html"
  },
  "videos": [
   {
@@ -247,7 +315,7 @@
    "style_note": "問句開頭＋蜂巢地圖（V6 之前）",
    "views_24h": null,
    "views_7d": null,
-   "asof": "2026-12-17 09:15（公開影片頁讀取）",
+   "asof": "2026-12-17 12:20（Studio 影片清單）",
    "views_now": 62
   },
   {
@@ -259,7 +327,7 @@
    "views_24h": null,
    "views_now": 19,
    "views_7d": null,
-   "asof": "2026-12-17 09:15（公開影片頁讀取）"
+   "asof": "2026-12-17 12:20（Studio 影片清單）"
   },
   {
    "d": "2026-12-15",
@@ -270,7 +338,7 @@
    "views_24h": null,
    "views_now": 6,
    "views_7d": null,
-   "asof": "2026-12-17 09:15（公開影片頁讀取）"
+   "asof": "2026-12-17 12:20（Studio 影片清單）"
   },
   {
    "d": "2026-12-16",
@@ -279,10 +347,10 @@
    "style": "A",
    "style_note": "問句開頭＋燈泡啪一聲全暗；1.5 秒後和 B 幾乎一樣。音樂前 2.4 秒是靜音，比較時要算進去",
    "published": "12:20",
-   "views_24h": null,
+   "views_24h": 29,
    "views_7d": null,
    "views_now": 29,
-   "asof": "2026-12-17 09:15（公開影片頁讀取），發布約 21 小時"
+   "asof": "2026-12-17 12:20（Studio 影片清單）"
   },
   {
    "d": "2026-12-16",
@@ -293,8 +361,28 @@
    "published": "20:00（已確認公開）",
    "views_24h": null,
    "views_7d": null,
-   "views_now": 25,
-   "asof": "2026-12-17 09:15（公開影片頁讀取），發布約 13 小時"
+   "views_now": 26,
+   "asof": "2026-12-17 12:20（Studio 影片清單）"
+  },
+  {
+   "d": "2026-12-17",
+   "id": "zLto_RcO-gQ",
+   "topic": "前鎮熱水器",
+   "style": "A",
+   "style_note": "問句開頭「熱水器壞了找誰修」＋熱水變冷水，先開地圖，安全放後面",
+   "published": "12:13",
+   "views_24h": null,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-17",
+   "id": "CaRiHo2lJCE",
+   "topic": "前鎮熱水器",
+   "style": "B",
+   "style_note": "「洗澡洗到頭暈」開頭，安全 3 件事放最前面，地圖放後面",
+   "published": "20:00（已排定）",
+   "views_24h": null,
+   "views_7d": null
   }
  ],
  "articles": [
@@ -311,7 +399,8 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-16（資料到 12-14，發布前）"
+   "asof": "2026-12-17（資料到 12-15）",
+   "index": "12/17 審查：未編入索引；要求建立索引時超過配額"
   },
   {
    "title": "苓雅跳電找誰？",
@@ -326,7 +415,22 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-16（當天發布）"
+   "asof": "2026-12-17（資料到 12-15）"
+  },
+  {
+   "title": "前鎮熱水器壞了找誰修？",
+   "url": "https://fix-map.github.io/q/qianzhen-reshuiqi.html",
+   "d": "2026-12-17",
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "tag": "⚪",
+   "kw": "前鎮熱水器壞了找誰修",
+   "shorts": [
+    "zLto_RcO-gQ",
+    "CaRiHo2lJCE"
+   ],
+   "asof": "2026-12-17（當天發布）"
   }
  ],
  "seo_list": [
@@ -347,11 +451,21 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪"
+  },
+  {
+   "title": "前鎮熱水器壞了找誰修？",
+   "url": "https://fix-map.github.io/q/qianzhen-reshuiqi.html",
+   "d": "2026-12-17",
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "tag": "⚪"
   }
  ],
  "subs": {
   "2026-12-15": 0,
-  "2026-12-16": 1
+  "2026-12-16": 1,
+  "2026-12-17": 1
  },
  "video_template": "ops/short_template.html（window.STYLE='B' 切換 B 版；用 home-data.js 的數字）"
 }

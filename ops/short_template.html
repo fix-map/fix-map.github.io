@@ -6,62 +6,72 @@ body::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb
 .hook{left:20px;right:20px;top:80px;text-align:center;font-size:92px;line-height:1.16;-webkit-text-stroke:8px #000;paint-order:stroke fill}
 .cap{left:20px;right:20px;top:985px;text-align:center;font-size:72px;line-height:1.15;-webkit-text-stroke:8px #000;paint-order:stroke fill}
 .src{left:0;right:0;top:1216px;text-align:center;font-size:22px;color:#a9beba;font-weight:700}
-#room,#map,#stat,#safe{left:40px;top:340px;width:640px;height:620px}
+#room,#map,#stat,#safe,#co{left:40px;top:340px;width:640px;height:620px}
 .card{display:flex;align-items:center;gap:24px;height:190px;border-radius:30px;padding:0 34px;font-size:50px;line-height:1.2;margin-bottom:28px}
 .row{margin-bottom:34px}.row div{display:flex;justify-content:space-between;align-items:baseline;font-size:42px}.row b{font-size:84px;color:#5fe1ff;line-height:1}.bar{height:34px;border-radius:17px;background:#5fe1ff;margin-top:8px}
 .ask{left:50px;right:50px;top:1010px;background:#06C755;color:#04210f;border-radius:26px;padding:20px;text-align:center;font-size:42px;line-height:1.3}
-#flash{inset:0;background:#fff}#dark{inset:0;background:#000}
+.row .t{font-size:44px}#flash{inset:0;background:#fff}#dark{inset:0;background:#000}
 </style></head><body>
 <div class="a" id="room"><svg viewBox="0 0 640 620" width="640" height="620">
-<g id="bulb"><circle id="glow" cx="180" cy="250" r="230" fill="#ffd21f" opacity=".3"/><path d="M180 0v130" stroke="#8aa" stroke-width="8"/><rect x="150" y="125" width="60" height="46" rx="8" fill="#8aa"/><circle id="gl" cx="180" cy="250" r="88" fill="#ffd21f" stroke="#fff" stroke-width="6"/><path d="M150 255l18-26 14 26 18-26 14 26" fill="none" stroke="#7a5200" stroke-width="7"/></g>
-<rect x="360" y="90" width="250" height="440" rx="26" fill="#dfe9e7" stroke="#fff" stroke-width="6"/><rect x="415" y="170" width="140" height="280" rx="18" fill="#24393a"/><g id="sw"><rect x="432" y="190" width="106" height="120" rx="14" id="swr" fill="#3ddc84"/></g><text x="485" y="145" text-anchor="middle" font-size="36" fill="#24393a">開</text><text x="485" y="500" text-anchor="middle" font-size="36" fill="#24393a">關</text></svg></div>
+<path d="M60 40h170v60" fill="none" stroke="#9fb5b1" stroke-width="22" stroke-linejoin="round"/><path d="M150 100h160l30 60H120z" fill="#dfe9e7" stroke="#fff" stroke-width="5"/><g id="drops"></g>
+<rect x="395" y="60" width="215" height="330" rx="26" fill="#dfe9e7" stroke="#fff" stroke-width="6"/><rect x="422" y="95" width="161" height="104" rx="14" fill="#10201f"/><text id="deg" x="502" y="172" text-anchor="middle" font-size="76" fill="#ff8a3d">42</text><circle cx="502" cy="285" r="44" fill="none" stroke="#24393a" stroke-width="8"/><path id="flame" d="M502 250c6 18 24 26 24 46a24 24 0 0 1-48 0c0-12 8-16 8-28 8 4 12 8 12 14 6-8 8-18 4-32z" fill="#ff8a3d"/><path d="M455 390v70M550 390v70" stroke="#8aa" stroke-width="16"/></svg></div>
+<div class="a" id="co"><svg viewBox="0 0 640 620" width="640" height="620"><rect x="70" y="20" width="500" height="560" rx="28" fill="#1a2f2e" stroke="#5f7f7a" stroke-width="6"/><g stroke="#33504d" stroke-width="4"><path d="M70 160h500M70 300h500M70 440h500M195 20v560M320 20v560M445 20v560"/></g><g id="haze"></g><g id="man"><circle cx="320" cy="235" r="78" fill="#ffd9b0"/><path d="M242 225c0-110 156-110 156 0-40-34-110-34-156 0z" fill="#3a2a20"/><path d="M286 232l22 18m0-18l-22 18M334 232l22 18m0-18l-22 18" stroke="#201800" stroke-width="8" stroke-linecap="round"/><path d="M296 284q12-14 24 0t24 0" fill="none" stroke="#201800" stroke-width="7" stroke-linecap="round"/><path d="M215 460c0-160 210-160 210 0v120H215z" fill="#5fe1ff"/></g><g id="spin" fill="#ffd21f"></g></svg></div>
 <div class="a" id="map"></div>
-<div class="a" id="num" style="left:0;right:0;top:330px;text-align:center"><span id="nn" style="font-size:300px;line-height:1;color:#5fe1ff;-webkit-text-stroke:10px #000;paint-order:stroke fill">196</span><span style="font-size:90px"> 家</span></div>
-<div class="a" id="stat"><div class="row"><div><span>開業滿 5 年</span><span><b id="s0"></b> 家</span></div><div class="bar" id="b0"></div></div><div class="row"><div><span>開業滿 10 年</span><span><b id="s1"></b> 家</span></div><div class="bar" id="b1"></div></div><div class="row"><div><span>開業滿 20 年</span><span><b id="s2"></b> 家</span></div><div class="bar" id="b2"></div></div></div>
-<div class="a" id="safe" style="padding-top:60px"><div class="card" id="c0" style="background:#5a1616;border:4px solid #ff6b5e"><svg width="110" height="110" viewBox="0 0 24 24" fill="#ff6b5e"><path d="M13 2c1 4 5 6 5 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 2-2 3-5 2-9z"/></svg><span>有焦味就離開<br>打 <em>119</em></span></div><div class="card" id="c1" style="background:#17383d;border:4px solid #5fe1ff"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#5fe1ff" stroke-width="2" stroke-linecap="round"><path d="M8 3v5M16 3v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v4"/></svg><span>先拔掉剛剛<br>在用的電器</span></div></div>
+<div class="a" id="stat"><div class="card" id="q0" style="background:#17383d;border:4px solid #5fe1ff"><b style="font-size:84px;color:#5fe1ff">1</b><span>你們有修<br><em>熱水器</em>嗎？</span></div><div class="card" id="q1" style="background:#17383d;border:4px solid #5fe1ff"><b style="font-size:84px;color:#5fe1ff">2</b><span>瓦斯的，有<br><em>合格證照</em>嗎？</span></div></div>
+<div class="a" id="safe"><div class="card" id="c0" style="background:#5a1616;border:4px solid #ff6b5e"><b style="font-size:84px;color:#ff8a7e">1</b><span>馬上停用<br>熱水器</span></div><div class="card" id="c1" style="background:#5a1616;border:4px solid #ff6b5e"><b style="font-size:84px;color:#ff8a7e">2</b><span>打開門窗</span></div><div class="card" id="c2" style="background:#5a1616;border:4px solid #ff6b5e"><b style="font-size:84px;color:#ff8a7e">3</b><span>到室外<br>打 <em>119</em></span></div></div>
 <div class="a hook" id="hook"></div><div class="a cap" id="cap"></div>
 <div class="a ask" id="ask">免費查<br>點頭像，首頁有連結</div>
-<div class="a src">依財政部稅籍登記的行業別統計</div>
-<div class="a" id="dark"></div><div class="a" id="flash"></div>
+<div class="a src">依財政部稅籍登記的行業別統計（水電、房屋設備安裝）</div>
+<div class="a" id="flash"></div>
 <script>
+// 兩版：A＝問句開頭→地圖→問 2 句→安全；B＝安全步驟開頭→地圖→問 2 句。M/Q/S/E 是各段開始秒數
 const B=/style=B/.test(location.search+location.hash)||window.STYLE==='B';
 const $=i=>document.getElementById(i),cl=k=>Math.max(0,Math.min(1,k)),ez=k=>1-Math.pow(1-cl(k),3);
 const G=[['茄萣',0,0],['湖內',1,0],['路竹',2,0],['阿蓮',3,0],['內門',4,0],['甲仙',5,0],['那瑪夏',6,0],['永安',0,1],['岡山',1,1],['田寮',2,1],['燕巢',3,1],['旗山',4,1],['杉林',5,1],['桃源',6,1],['彌陀',0,2],['梓官',1,2],['橋頭',2,2],['大社',3,2],['美濃',4,2],['六龜',5,2],['茂林',6,2],['楠梓',1,3],['仁武',2,3],['大樹',3,3],['左營',1,4],['三民',2,4],['鳥松',3,4],['鼓山',0,5],['前金',1,5],['新興',2,5],['鳳山',3,5],['鹽埕',0,6],['苓雅',1,6],['前鎮',2,6],['大寮',3,6],['旗津',0,7],['小港',1,7],['林園',2,7]];
-const C=HOME.cnt[2],S=49,W=Math.sqrt(3)*S,mx=Math.max(...C);let g='',LX,LY;
+const C=HOME.cnt[3],S=49,W=Math.sqrt(3)*S,mx=Math.max(...C);let g='',LX,LY;
 const hp=(x,y,s)=>{let d='';for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);d+=(i?'L':'M')+(x+s*Math.cos(a))+','+(y+s*Math.sin(a))}return d+'Z'};
-G.forEach(([n,c,r],k)=>{const v=C[HOME.dists.indexOf(n+'區')],x=W*(c+(r%2?.5:0))+W/2+4,y=S*1.5*r+S+4,l=14+Math.sqrt(v/mx)*50;if(n=='苓雅'){LX=x;LY=y}
+G.forEach(([n,c,r],k)=>{const v=C[HOME.dists.indexOf(n+'區')],x=W*(c+(r%2?.5:0))+W/2+4,y=S*1.5*r+S+4,l=14+Math.sqrt(v/mx)*50;if(n=='前鎮'){LX=x;LY=y}
 g+=`<g class="hx" data-k="${k}"><path d="${hp(x,y,S*.95)}" fill="hsl(190 70% ${l}%)"/><text x="${x}" y="${y-2}" text-anchor="middle" font-size="25" fill="${l>46?'#06201f':'#fff'}">${n}</text><text x="${x}" y="${y+25}" text-anchor="middle" font-size="22" fill="${l>46?'#06201f':'#cfe'}">${v}</text></g>`});
-$('map').innerHTML=`<svg id="ms" viewBox="0 0 650 620" width="640" height="620" style="overflow:visible">${g}<g id="sel"><path d="${hp(LX,LY,S*1.5)}" fill="#ffd21f" stroke="#fff" stroke-width="6"/><text x="${LX}" y="${LY-12}" text-anchor="middle" font-size="36" fill="#201800">苓雅</text><text x="${LX}" y="${LY+38}" text-anchor="middle" font-size="50" fill="#201800" id="sn">196</text></g><circle id="ring" cx="${LX}" cy="${LY}" fill="none" stroke="#fff" stroke-width="8"/></svg>`;
+$('map').innerHTML=`<svg id="ms" viewBox="0 0 650 620" width="640" height="620" style="overflow:visible">${g}<g id="sel"><path d="${hp(LX,LY,S*1.5)}" fill="#ffd21f" stroke="#fff" stroke-width="6"/><text x="${LX}" y="${LY-12}" text-anchor="middle" font-size="36" fill="#201800">前鎮</text><text x="${LX}" y="${LY+38}" text-anchor="middle" font-size="50" fill="#201800" id="sn">297</text></g><circle id="ring" cx="${LX}" cy="${LY}" fill="none" stroke="#fff" stroke-width="8"/></svg>`;
 const HX=[...document.querySelectorAll('.hx')];
 const show=(e,o)=>{e.style.opacity=o;e.style.visibility=o<=0?'hidden':'visible'};
 const win=(t,a,b,f=.25)=>Math.min(cl((t-a)/f),1-cl((t-b+f)/f));
-const HOOK=B?[[0,'苓雅做水電的<br>有這麼多家'],[1.5,'家裡<em>跳電</em>找誰？'],[4.4,'怎麼挑？<br>先看<em>年資</em>'],[7.4,'師傅來之前<br>先做 <em>2 件事</em>'],[10.6,'你住高雄<br><em>哪一區</em>？']]
- :[[0,'家裡又<em>跳電</em>了<br>找誰修？'],[4.4,'怎麼挑？<br>先看<em>年資</em>'],[7.4,'師傅來之前<br>先做 <em>2 件事</em>'],[10.6,'你住高雄<br><em>哪一區</em>？']];
-const CAP=B?[[0,'你認識<em>幾家</em>？'],[1.5,'打開地圖'],[2.5,'點<em>苓雅</em>'],[3.4,'<em>196 家</em>都在這'],[4.4,'越久越好問'],[5.9,'滿 20 年 <em>35 家</em>'],[7.4,'這個<em>最重要</em>'],[9,'沒焦味再拔'],[10.6,'']]
- :[[0,'啪！全暗了'],[1.5,'打開地圖'],[2.5,'點<em>苓雅</em>'],[3.4,'<em>196 家</em>都在這'],[4.4,'越久越好問'],[5.9,'滿 20 年 <em>35 家</em>'],[7.4,'這個<em>最重要</em>'],[9,'沒焦味再拔'],[10.6,'']];
+
+const T=B?{o:0,S:1.4,M:5,Q:8.2,E:11.2}:{o:0,M:1.5,Q:4.5,S:7.5,E:11.2};
+const HOOK=B?[[0,'洗澡洗到<em>頭暈</em>？<br>別再洗了'],[T.S,'先做這<br><em>3 件事</em>'],[T.M,'<em>熱水器</em>要檢查<br>找誰？'],[T.Q,'打電話<br>先問 <em>2 句</em>'],[T.E,'你住高雄<br><em>哪一區</em>？']]
+ :[[0,'<em>熱水器</em>壞了<br>找誰修？'],[T.Q,'打電話<br>先問 <em>2 句</em>'],[T.S,'洗到<em>頭暈</em>？<br>先做 3 件事'],[T.E,'你住高雄<br><em>哪一區</em>？']];
+const MC=[[T.M,'打開地圖'],[T.M+1,'點<em>前鎮</em>'],[T.M+1.9,'<em>297 家</em>登記'],[T.Q,'先問<em>修不修</em>'],[T.Q+1.5,'再問<em>證照</em>']];
+const SC=[[T.S,'先<em>停用</em>'],[T.S+1.1,'再<em>開窗</em>'],[T.S+2.2,'人<em>出去</em>']];
+const CAP=[[0,B?'可能是<em>一氧化碳</em>':'洗到一半變冷水'],...(B?[...SC,...MC]:[...MC,...SC]),[T.E,'']];
+const SE=B?T.M:T.E,ME=T.Q,QE=B?T.E:T.S,OE=B?T.S:T.M;
+let dr='';for(let i=0;i<28;i++)dr+=`<path d="M0 0v34" stroke-width="9" stroke-linecap="round"/>`;$('drops').innerHTML=dr;const DR=[...$('drops').children];
+let hz='';for(let i=0;i<9;i++)hz+=`<ellipse rx="130" ry="46" fill="#c9d4d2"/>`;$('haze').innerHTML=hz;const HZ=[...$('haze').children];
+let sp='';for(let i=0;i<4;i++)sp+='<path d="M0-24L7-7L24 0L7 7L0 24L-7 7L-24 0L-7-7z"/>';$('spin').innerHTML=sp;const SP=[...$('spin').children];
 const at=(L,t)=>{let r=L[0];for(const x of L)if(t>=x[0])r=x;return r};
 window.setT=t=>{
  const h=at(HOOK,t);$('hook').innerHTML=h[1];$('hook').style.transform=`scale(${1+(h[0]?.16*(1-cl((t-h[0])/.22)):0)})`;
  const c=at(CAP,t);$('cap').innerHTML=c[1];$('cap').style.transform=`scale(${1+(c[0]?.2*(1-cl((t-c[0])/.18)):0)})`;
- // 開頭
- const off=t>=.45;show($('room'),B?0:(t<1.5?1:0));
- $('glow').style.opacity=off?0:.3+.1*Math.sin(t*40);$('gl').setAttribute('fill',off?'#33443f':'#ffd21f');
- $('sw').setAttribute('transform',`translate(0,${120*cl((t-.4)/.07)})`);$('swr').setAttribute('fill',off?'#ff5a4d':'#3ddc84');
- $('room').style.transform=!B&&t>.42&&t<.75?`translate(${8*Math.sin(t*90)}px,0)`:'';
- show($('dark'),!B&&off&&t<1.5?.35*(1-cl((t-1.2)/.3)):0);show($('flash'),!B&&t>=.4&&t<.55?1-(t-.4)/.15:0);
- show($('num'),B&&t<1.5?1:0);$('nn').textContent=B?196:196;$('num').style.transform=`scale(${1+.1*Math.sin(t*9)})`;
- if(B&&t<1.5)$('num').style.top='430px';
+ // 開頭 A：熱水變冷水
+ show($('room'),!B&&t<OE?1:0);const k=cl((t-.25)/.8),col=k<.5?'#ff8a3d':'#5fe1ff';
+ $('deg').textContent=Math.round(42-24*k);$('deg').setAttribute('fill',col);$('flame').style.opacity=1-k;
+ DR.forEach((e,i)=>{const y=175+((i*53+t*900)%400),x=140+(i%7)*30+(y-175)*(((i%7)-3)*.05);e.setAttribute('transform',`translate(${x},${y})`);e.setAttribute('stroke',col)});
+ $('room').style.transform=!B&&t>.8&&t<1.15?`translate(${7*Math.sin(t*90)}px,0)`:'';
+ // 開頭 B：頭暈
+ show($('co'),B&&t<OE?1:0);$('man').setAttribute('transform',`rotate(${9*Math.sin(t*5)} 320 560)`);
+ HZ.forEach((e,i)=>{e.setAttribute('cx',120+(i*137)%420+30*Math.sin(t*2+i));e.setAttribute('cy',60+i*62);e.setAttribute('opacity',.1+.22*cl(t/1.2))});
+ SP.forEach((e,i)=>{const a=t*5+i*Math.PI/2;e.setAttribute('transform',`translate(${320+130*Math.cos(a)},${120+30*Math.sin(a)})`)});
+ show($('flash'),Math.abs(t-OE-.04)<.08?.7:0);
  // 地圖
- const m=Math.max(t>=1.5&&t<4.4?1:0,t>=10.6?1:0);show($('map'),m);
- HX.forEach((e,k)=>{const T=t>=10.6?10.6:1.5;e.style.opacity=ez((t-T-k*.008+.08)/.2)});
- const sel=t>=10.6?0:ez((t-2.7)/.25);$('sel').style.opacity=sel;$('sel').style.transformOrigin=LX+'px '+LY+'px';$('sel').style.transform=`scale(${(.4+.6*sel)*(1+.05*Math.sin(t*8))})`;
- $('sn').textContent=Math.round(196*ez((t-2.7)/.6));
- const rk=cl((t-2.45)/.6);$('ring').setAttribute('r',20+110*rk);$('ring').style.opacity=t>2.45&&rk<1?1-rk:0;
- const z=t<4.4?1+.1*ez((t-2.4)/1.5):1;$('ms').style.transformOrigin='25% 75%';$('ms').style.transform=`scale(${z})`;
- if(t>=10.6){const q=Math.floor((t-10.9)*4);HX.forEach((e,k)=>e.querySelector('path').setAttribute('stroke',t>10.9&&k===(q*7)%38?'#ffd21f':'none'));HX.forEach(e=>e.querySelector('path').setAttribute('stroke-width',8))}
- // 年資
- show($('stat'),t>=4.4&&t<7.4?1:0);[97,69,35].forEach((v,i)=>{const k=ez((t-4.5-i*.45)/.6);$('s'+i).textContent=Math.round(v*k);$('b'+i).style.width=(640*v/97*k)+'px';$('b'+i).style.background=i==2?'#ffd21f':'#5fe1ff'});
- show($('safe'),t>=7.4&&t<10.6?1:0);[7.45,8.9].forEach((s,i)=>{const k=ez((t-s)/.3);$('c'+i).style.opacity=k;$('c'+i).style.transform=`translateX(${(1-k)*300}px)`});
- const a=ez((t-11)/.35);show($('ask'),a);$('ask').style.transform=`translateY(${40*(1-a)}px) scale(${1+.02*Math.sin(t*7)})`;
+ const end=t>=T.E,m=(t>=T.M&&t<ME)||end;show($('map'),m?1:0);
+ HX.forEach((e,i)=>{const z=end?T.E:T.M;e.style.opacity=ez((t-z-i*.008+.08)/.2)});
+ const sel=end?0:ez((t-T.M-1.2)/.25);$('sel').style.opacity=sel;$('sel').style.transformOrigin=LX+'px '+LY+'px';$('sel').style.transform=`scale(${(.4+.6*sel)*(1+.05*Math.sin(t*8))})`;
+ $('sn').textContent=Math.round(297*ez((t-T.M-1.2)/.6));
+ const rk=cl((t-T.M-.95)/.6);$('ring').setAttribute('r',20+110*rk);$('ring').style.opacity=!end&&t>T.M+.95&&rk<1?1-rk:0;
+ $('ms').style.transformOrigin='40% 80%';$('ms').style.transform=`scale(${end?1:1+.03*ez((t-T.M-.9)/1.5)})`;
+ HX.forEach((e,i)=>{const p=e.querySelector('path');p.setAttribute('stroke-width',8);p.setAttribute('stroke',t>T.E+.3&&i===(Math.floor((t-T.E-.3)*4)*7)%38?'#ffd21f':'none')});
+ const slide=(id,s)=>{const q=ez((t-s)/.3);$(id).style.opacity=q;$(id).style.transform=`translateX(${(1-q)*300}px)`};
+ show($('stat'),t>=T.Q&&t<QE?1:0);slide('q0',T.Q+.05);slide('q1',T.Q+1.5);
+ show($('safe'),t>=T.S&&t<SE?1:0);slide('c0',T.S+.05);slide('c1',T.S+1.1);slide('c2',T.S+2.2);
+ const a=ez((t-T.E-.4)/.35);show($('ask'),a);$('ask').style.transform=`translateY(${40*(1-a)}px) scale(${1+.02*Math.sin(t*7)})`;
 };setT(0);
 </script></body></html>
