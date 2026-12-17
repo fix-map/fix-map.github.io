@@ -6,6 +6,7 @@
 - [常見問題文章](https://fix-map.github.io/q/)：哪一區、什麼壞了、找誰修。
 - [鳳山漏水找誰？](https://fix-map.github.io/q/fengshan-loushui.html)：鳳山區登記做漏水相關的業者 465 家、怎麼挑、先做哪幾步。
 - [苓雅跳電找誰？](https://fix-map.github.io/q/lingya-tiaodian.html)：苓雅區登記以水電為主業的業者 196 家、怎麼挑、先做哪幾步。
+- [前鎮熱水器壞了找誰修？](https://fix-map.github.io/q/qianzhen-reshuiqi.html)：前鎮區登記以水電或房屋設備安裝為主業的業者 297 家、瓦斯熱水器要問證照、先做哪幾步。
 - [隱私說明](https://fix-map.github.io/privacy.html)
 - LINE 報修與師傅認領：https://line.me/R/ti/p/@408igrzd
 - YouTube 每日影片：https://www.youtube.com/@fixmaptw
