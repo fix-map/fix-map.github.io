@@ -46,12 +46,7 @@
   }
  ],
  "topics_plan": "每天一個『區×問題』：依首頁 8 種問題輪流，區由師傅數多到少；文章頁放在 /q/<區拼音>-<問題>.html。注意：home-data.js 與 app.html 的第 5、6 個問題（防水／空屋整理）索引對調，連結前先核對",
- "queue": [
-  {
-   "do": "20:00 後確認 X9Kebyfv-p0 已公開，再把 12/16 的 run 改成成功",
-   "why": "B 版排定 20:00 公開；兩支音訊軌都已確認"
-  }
- ],
+ "queue": [],
  "music_used": [
   {
    "date": "2026-12-15",
@@ -125,7 +120,10 @@
    "sc_pos": 7,
    "sc_asof": "2026-12-14",
    "sitemap": "無法擷取（12/16 已重新提交）",
-   "trend": "網站 22（12/15 中午）→31（12/15 全天）；不足 7 天，還不能比"
+   "trend": "網站 22（12/15 中午）→31（12/15 全天）；不足 7 天，還不能比",
+   "site_visits_final": 4,
+   "yt_views_total_final": 141,
+   "final_asof": "2026-12-17 09:15（公開影片頁讀取）"
   }
  },
  "gate": {
@@ -179,11 +177,18 @@
   {
    "d": "2026-12-16",
    "slot": "12:00",
-   "ok": "待 20:00 B 版公開後才算成功",
+   "ok": true,
    "article": "https://fix-map.github.io/q/lingya-tiaodian.html",
    "short_a": "https://youtube.com/shorts/O8AyQT7VsHI",
-   "short_b": "https://youtube.com/shorts/X9Kebyfv-p0（排定 20:00 公開）",
-   "music": "A Sunny Travel、B Bike Rides，都已儲存並重開確認音訊軌在"
+   "short_b": "https://youtube.com/shorts/X9Kebyfv-p0",
+   "music": "A Sunny Travel、B Bike Rides，都已儲存並重開確認音訊軌在",
+   "note": "B 版 12/16 20:00 已公開（線上確認），12/16 三件齊，成功"
+  },
+  {
+   "d": "2026-12-16",
+   "slot": "22:00（實際 12/17 09:10 才執行）",
+   "ok": true,
+   "note": "只確認，沒有補跑；12/17 的文章與 2 支 Shorts 由 12/17 12:00 那趟做"
   }
  ],
  "log": [
@@ -216,6 +221,13 @@
    "stuck": "說明欄連結要創辦人驗證後才能點；內建瀏覽器的 channel_switcher 讀到 0 個項目，但 Studio 直接開就是對的頻道；Chrome 的 channel_switcher 要等 10 秒以上才點得到；Sunny Travel 前 2.4 秒靜音，選歌時要先看波形開頭",
    "next": "前鎮熱水器；先補 A／B 觀看再決定開頭風格",
    "fix": "改一件事：影片前 1.5 秒（改前 88.2% 滑走）。看的人採用：檢查費、先報價寫清楚；出租房拍照房東房客各留一份。沒採用：標題改成「先別慌」（不是搜尋用語）。安全順序改成先講焦味離開"
+  },
+  {
+   "d": "2026-12-16",
+   "done": "22:00 那趟（延到 12/17 09:10）確認文章在線、A／B 都公開",
+   "stuck": "",
+   "next": "12/17 12:00：前鎮熱水器",
+   "fix": "A 29 次（約 21 小時）、B 25 次（約 13 小時），還沒滿 24 小時，先不判輸贏；12/17 12:00 後補 A、20:00 後補 B"
   }
  ],
  "article_template": "ops/article_gen.py（改區、問題與文案後產生 q/ 文章與 q/index.html 目錄；目錄要保留舊文章並加新的一列）",
@@ -235,7 +247,7 @@
    "style_note": "問句開頭＋蜂巢地圖（V6 之前）",
    "views_24h": null,
    "views_7d": null,
-   "asof": "2026-12-16 12:20，發布約 35 小時",
+   "asof": "2026-12-17 09:15（公開影片頁讀取）",
    "views_now": 62
   },
   {
@@ -245,9 +257,9 @@
    "style": "—",
    "style_note": "步驟教學（V6 之前）",
    "views_24h": null,
-   "views_now": 15,
+   "views_now": 19,
    "views_7d": null,
-   "asof": "2026-12-16 12:20"
+   "asof": "2026-12-17 09:15（公開影片頁讀取）"
   },
   {
    "d": "2026-12-15",
@@ -256,9 +268,9 @@
    "style": "—",
    "style_note": "問句開頭＋蜂巢地圖（V6 之前）",
    "views_24h": null,
-   "views_now": 7,
+   "views_now": 6,
    "views_7d": null,
-   "asof": "2026-12-16 12:20，發布約 12 小時"
+   "asof": "2026-12-17 09:15（公開影片頁讀取）"
   },
   {
    "d": "2026-12-16",
@@ -268,7 +280,9 @@
    "style_note": "問句開頭＋燈泡啪一聲全暗；1.5 秒後和 B 幾乎一樣。音樂前 2.4 秒是靜音，比較時要算進去",
    "published": "12:20",
    "views_24h": null,
-   "views_7d": null
+   "views_7d": null,
+   "views_now": 29,
+   "asof": "2026-12-17 09:15（公開影片頁讀取），發布約 21 小時"
   },
   {
    "d": "2026-12-16",
@@ -276,9 +290,11 @@
    "topic": "苓雅跳電",
    "style": "B",
    "style_note": "數字 196 開頭；1.5 秒後和 A 幾乎一樣。發布時間不同（晚上 8 點），比較時要一起看",
-   "published": "排定 20:00",
+   "published": "20:00（已確認公開）",
    "views_24h": null,
-   "views_7d": null
+   "views_7d": null,
+   "views_now": 25,
+   "asof": "2026-12-17 09:15（公開影片頁讀取），發布約 13 小時"
   }
  ],
  "articles": [
