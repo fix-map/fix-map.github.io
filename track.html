@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>完整追蹤：社宅、包租代管 25 萬戶進度、22 縣市接住率、高雄修繕｜租屋供給地圖</title>
+<meta name="description" content="社會住宅與包租代管離各 25 萬戶目標還差多少、22 縣市每 100 戶領租補家庭有幾戶住進社宅，以及高雄修繕師傅，每筆附日期與官方來源。">
+<link rel="canonical" href="https://fix-map.github.io/track.html">
+<meta property="og:title" content="完整追蹤｜租屋供給地圖">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"社宅與包租代管進度、22 縣市接住率","description":"直接興辦社宅 126,656 戶、包租代管 116,390 戶（115/8/14），各以 25 萬戶為目標；22 縣市包租代管與社宅入住對照租金補貼戶數。","url":"https://fix-map.github.io/track.html","inLanguage":"zh-TW","spatialCoverage":"Taiwan"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800;900&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
+<script src="data.js"></script>
+<style>
+:root{--bg:#0d1716;--panel:#12201f;--fg:#eef6f4;--muted:#a3b9b5;--ac:#5fe1ff;--ac2:#d98a55;--line:#ffffff14}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:Inter,"Noto Sans TC","Noto Sans CJK TC",sans-serif}
+body{display:grid;grid-template-rows:15fr 70fr 15fr;height:100dvh;gap:8px;padding:8px}
+/* top */
+.top{display:grid;grid-template-columns:1fr 2fr;gap:8px;min-height:0}
+.goal{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 22%,var(--panel)),var(--panel));border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;gap:12px;padding:8px 14px;min-height:0}
+.home{color:var(--fg);text-decoration:none;font-weight:900;font-size:13px;border:1.5px solid var(--ac);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.ring{width:58px;height:58px;flex:none}
+.goal b{font-size:clamp(13px,1.2vw,17px);font-weight:900;display:block;line-height:1.25}
+.goal span{font-size:12px;color:var(--muted)}
+.syl{display:flex;gap:6px;min-height:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;position:relative}
+.col{flex:1;min-width:130px;display:flex;flex-direction:column;gap:4px;position:relative}
+.col h3{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900;padding:4px 8px;border-radius:10px;cursor:pointer}
+.col h3 em{font-style:normal;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#ffffff12;color:var(--ac);font-weight:900}
+.col.on h3{background:color-mix(in srgb,var(--ac) 18%,transparent)}
+.col.on h3 em{background:var(--ac);color:#111;box-shadow:0 0 18px var(--ac)}
+.col:not(:last-child):after{content:"";position:absolute;right:-4px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.pill{font:500 12px Inter,"Noto Sans TC",sans-serif;text-align:left;color:var(--muted);background:none;border:0;padding:3px 10px 3px 30px;border-radius:999px;cursor:pointer;position:relative}
+.pill:before{content:"";position:absolute;left:14px;top:50%;width:6px;height:6px;border-radius:50%;background:#ffffff30;transform:translateY(-50%)}
+.pill.on{background:var(--ac);color:#111;font-weight:900}
+.pill.on:before{background:#111}
+.pill.seen:not(.on):before{background:var(--ac)}
+/* middle */
+.mid{display:grid;grid-template-columns:minmax(260px,1fr) 1.4fr 300px;gap:8px;min-height:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:0;overflow:auto}
+.box h2{font-size:clamp(20px,2vw,30px);font-weight:900;margin-bottom:10px}
+.tl{list-style:none;position:relative;padding-left:18px}
+.tl:before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:linear-gradient(var(--ac),var(--ac2))}
+.tl li{position:relative;padding:10px 12px;margin-bottom:8px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.tl li:before{content:"";position:absolute;left:-18px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ac)}
+.tl li.on{background:#ffffff0a;border-color:var(--ac)}
+.tl li.on:before{background:var(--ac)}
+.tl time{font-size:12px;color:var(--ac);font-weight:800}
+.tl p{font-size:14px;font-weight:800;margin-top:2px}
+.det .q{font-size:clamp(18px,1.8vw,26px);font-weight:900;line-height:1.35}
+.det .d{color:var(--muted);margin-top:12px;line-height:1.7;font-size:15px}
+.det .src{margin-top:14px;font-size:13px}.det .src a{color:var(--ac)}
+.kpi{display:grid;gap:8px;align-content:start}
+.kpi div{background:#ffffff08;border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:clamp(22px,2.2vw,34px);font-weight:900;color:var(--ac);line-height:1.1}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi h4{font-size:12px;color:var(--muted);letter-spacing:.08em}
+/* bottom */
+.bot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-height:0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:0;overflow:auto}
+summary{cursor:pointer;font-weight:900;font-size:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸ ";color:var(--ac)}details[open] summary:before{content:"▾ "}
+summary em{font-style:normal;color:var(--ac);margin-right:6px}
+details li{font-size:13px;color:var(--muted);margin:4px 0 0 18px}
+#alltext{position:fixed;right:18px;top:16px;z-index:5;padding:4px 10px;border-radius:999px;background:#ffffff0d}
+#alltext[open]{border-radius:16px;padding:12px 16px;top:8px;bottom:8px;width:min(520px,90vw);background:var(--panel);border:1.5px solid var(--ac);overflow:auto}
+#alltext summary{font-size:12px;color:var(--muted)}
+#alltext h3{font-size:15px;margin:12px 0 4px}#alltext p{font-size:13px;color:var(--muted);margin:4px 0}
+/* 放大鈕：中間工作區變全螢幕（電腦、手機都有） */
+.mid{position:relative}
+.fsb,.pgb{border:0;cursor:pointer;border-radius:12px;background:var(--ac);color:#111;font:900 15px Inter,sans-serif;display:grid;place-items:center}
+.fsb{position:absolute;right:8px;top:8px;width:40px;height:40px;z-index:3}
+.fsb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.kpi h4{padding-right:44px;min-height:26px}
+body.full .mid{position:fixed;inset:0;z-index:40;background:var(--bg);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+body.full .fsb{right:18px;top:18px}
+body.full #alltext{display:none}
+.sub{display:none;border:0;background:#ffffff12;color:var(--muted);border-radius:999px;font:800 12px Inter,"Noto Sans TC",sans-serif;padding:0 10px;min-height:32px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sub.on{display:inline;background:none;color:inherit;font:inherit;padding:0}
+@media (min-width:821px) and (min-height:561px){body.full .det .q{font-size:40px}body.full .det .d{font-size:22px}body.full .tl p{font-size:18px}body.full .tl time{font-size:15px}}
+.pgs{display:none}.pgoff{display:none!important}
+/* 手機（直式、橫式）：全部區塊同一個畫面，沒有分頁、不上下捲動；內容放不下就左右翻頁 */
+@media (max-width:820px),(max-height:560px){
+#alltext:not([open]){display:none}
+body{gap:5px;padding:max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));grid-template-rows:auto minmax(0,1fr) auto}
+.top{grid-template-columns:minmax(0,1fr);gap:5px}
+.goal{padding:3px 8px;gap:8px;border-radius:12px;min-height:42px}.ring{width:34px;height:34px}.goal div{min-width:0}.goal div>span:first-child{display:none}.goal b,.goal span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-size:12px}
+.home{min-height:36px;display:flex;align-items:center}
+.syl{padding:4px;gap:4px;border-radius:12px;overflow:hidden;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.col{min-width:0;gap:2px}.col h3{font-size:11px;padding:4px 2px;gap:3px;min-height:36px;flex-direction:column;text-align:center;line-height:1.1}.col h3 em{width:18px;height:18px;font-size:11px;border-radius:6px}
+.col .pill{display:none}
+.mid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.25fr) minmax(0,1fr);gap:5px}
+.box{padding:8px 10px;border-radius:12px;overflow:hidden}
+.box h2{font-size:17px;margin-bottom:4px;display:flex;gap:4px}.box h2 .sub,.box h2 .sub.on{display:block;flex:1 1 0;font:800 12px Inter,"Noto Sans TC",sans-serif;padding:0 6px}.box h2 .sub{background:#ffffff12}.box h2 .sub.on{background:var(--ac);color:#111}
+.kpi{order:-1;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px 48px 4px 4px;align-items:center}.kpi h4{display:none}.kpi div{padding:4px 6px;border-radius:8px}.kpi b{font-size:17px}.kpi span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.fsb{right:3px;top:3px}body.full .fsb{right:14px;top:14px}
+.tl li{padding:5px 8px;margin-bottom:3px}.tl p{font-size:13px}.tl time{font-size:11px}
+.det .q{font-size:17px}.det .d{font-size:14px;line-height:1.5;margin-top:6px}.det .src{margin-top:6px}
+.box.paged{display:flex;flex-direction:column}.box.paged .pbody{flex:1 1 0;min-height:0;overflow:hidden}
+.box.paged .pgs{display:flex;align-items:center;justify-content:space-between;flex:none;font-size:12px;font-weight:900}.pgb{width:44px;height:36px}.pgb:disabled{opacity:.25}
+.bot{gap:5px}.bot details{padding:0 6px;border-radius:10px;overflow:hidden}.bot summary{font-size:12px;min-height:44px;display:flex;align-items:center;justify-content:flex-start;gap:2px;white-space:nowrap;overflow:hidden}.bot summary:before{display:none}
+.bot details[open]{position:fixed;inset:0;z-index:45;border-radius:0;padding:14px 18px;font-size:15px}.bot details[open] summary{justify-content:space-between;font-size:17px}.bot details[open] summary:after{content:"✕";color:var(--ac)}.bot details[open] li{font-size:15px;margin:8px 0 0 18px}
+body.full .mid{grid-template-rows:auto minmax(0,1.1fr) minmax(0,1fr)}body.full .det .q{font-size:21px}body.full .det .d{font-size:16px}}
+@media (max-height:560px) and (orientation:landscape){
+body{grid-template-columns:minmax(0,30%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.top{grid-template-rows:auto minmax(0,1fr);grid-column:1}.syl{grid-auto-flow:row;grid-auto-rows:minmax(0,1fr)}.col h3{flex-direction:row;text-align:left;height:100%;padding:2px 8px;font-size:12px}.col:not(:last-child):after{display:none}
+.mid{grid-column:2;grid-row:1/3;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto minmax(0,1fr)}.kpi{grid-column:1/3}
+body.full .mid{grid-template-rows:auto minmax(0,1fr)}
+.bot{grid-column:1}.bot summary{min-height:40px;font-size:11px}.bot summary em{display:none}}
+.src a{display:inline-flex;align-items:center;min-height:28px;padding:0 4px}
+</style>
+</head>
+<body>
+<section class="top">
+  <div class="goal"><a class="home" href="index.html">← 首頁</a><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#ffffff18" stroke-width="4"/><circle id="arc" cx="18" cy="18" r="15.5" fill="none" stroke="var(--ac)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/><text id="pct" x="18" y="21" text-anchor="middle" font-size="9" font-weight="900" fill="var(--fg)"></text></svg><div><span>目標</span><b id="goal"></b><span id="goalSub"></span></div></div>
+  <nav class="syl" id="syl" aria-label="完整目錄"></nav>
+</section>
+<section class="mid">
+  <div class="box"><h2 id="subTitle"></h2><ol class="tl" id="tl"></ol></div>
+  <div class="box det" id="det" aria-live="polite"></div>
+  <div class="box kpi" id="kpi"></div>
+  <button class="fsb" id="fsb" aria-label="放大全螢幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</section>
+<section class="bot" id="bot"></section>
+<script>
+(function(){
+const S=window.SITE,P=S.palette,R=document.documentElement.style;
+R.setProperty('--bg',P.bg);R.setProperty('--panel',P.panel);R.setProperty('--fg',P.fg);R.setProperty('--muted',P.muted);R.setProperty('--ac',P.accent);R.setProperty('--ac2',P.accent2);
+const $=id=>document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const G=S.goal,pc=Math.min(100,Math.round(G.current/G.target*100));
+$('goal').textContent=G.text;$('goalSub').textContent='目前 '+G.current+' / '+G.target+' '+G.unit+(G.deadline?'・期限 '+G.deadline:'');
+$('arc').setAttribute('stroke-dasharray',pc+' 100');$('pct').textContent=pc+'%';
+$('syl').innerHTML=S.sections.map(s=>'<div class="col" data-s="'+s.id+'"><h3 data-go="'+s.subs[0].id+'"><em>'+esc(s.id)+'</em>'+esc(s.title)+'</h3>'+s.subs.map(u=>'<button class="pill" data-go="'+u.id+'">'+esc(u.title)+'</button>').join('')+'</div>').join('');
+$('bot').innerHTML=S.bottom.map((b,i)=>'<details><summary><em>'+(i+1)+'</em>'+esc(b.title)+'</summary><ul>'+b.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join('');
+const seen=new Set(JSON.parse(localStorage.getItem('seen-'+S.action.key)||'[]'));
+let sub,rec;
+function find(id){for(const s of S.sections)for(const u of s.subs)if(u.id===id)return [s,u];return null}
+/* 手機：內容放不下就切成左右翻頁 */
+const PH=matchMedia('(max-width:820px),(max-height:560px)'),PGN={};
+function fit(box,key){const old=box.querySelector('.pbody');if(old){old.querySelectorAll('.pgoff').forEach(x=>x.classList.remove('pgoff'));[...old.childNodes].forEach(n=>box.appendChild(n));old.remove();box.querySelector('.pgs').remove();box.classList.remove('paged')}
+  if(!PH.matches||box.scrollHeight<=box.clientHeight+2)return;
+  const b=document.createElement('div'),n=document.createElement('div');b.className='pbody';n.className='pgs';n.innerHTML='<button class="pgb">←</button><span></span><button class="pgb">→</button>';
+  const hd=box.querySelector(':scope>h2');[...box.childNodes].forEach(x=>x!==hd&&b.appendChild(x));box.append(b,n);box.classList.add('paged');
+  const L=[];[...b.children].forEach(c=>c.tagName==='OL'||c.classList.contains('d')?L.push(...c.children):L.push(c));
+  const show=p=>L.forEach(x=>x.classList.toggle('pgoff',!p.includes(x))),P=[];let on=[];
+  for(const x of L){on.push(x);show(on);if(b.scrollHeight>b.clientHeight+2){if(on.length>1){on.pop();P.push(on);on=[x];show(on)}for(let z=.95;z>=.75&&b.scrollHeight>b.clientHeight+2;z-=.05)x.style.zoom=z}}
+  P.push(on);let i=Math.min(PGN[key]||0,P.length-1);const[l,r]=n.querySelectorAll('button');
+  const draw=()=>{PGN[key]=i;show(P[i]);n.querySelector('span').textContent=(i+1)+' / '+P.length;l.disabled=!i;r.disabled=i===P.length-1};
+  l.onclick=e=>{e.stopPropagation();i--;draw()};r.onclick=e=>{e.stopPropagation();i++;draw()};draw()}
+function fitAll(){fit($('tl').closest('.box'),'t'+(sub?sub.id:''));fit($('det'),'d'+(sub?sub.id:'')+rec)}
+let full=false;function setFull(v){full=v;document.body.classList.toggle('full',v);$('fsb').setAttribute('aria-label',v?'縮小':'放大全螢幕');const e=document.documentElement;try{if(v&&e.requestFullscreen)e.requestFullscreen().catch(()=>{});else if(!v&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(x){}fitAll()}
+$('fsb').addEventListener('click',()=>setFull(!full));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&full)setFull(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&full)setFull(false)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fitAll,150)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>sub&&fitAll());
+function detail(i){rec=i;const r=sub.records[i];document.querySelectorAll('.tl li').forEach((li,k)=>li.classList.toggle('on',k===i));
+  $('det').innerHTML='<div class="q">'+esc(r.text)+'</div><div class="d">'+(String(r.detail||'').match(/[^。！？]+[。！？]?/g)||[]).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div class="src">'+(r.date?esc(r.date)+'・':'')+(r.url?'<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.source||'來源')+'</a>':esc(r.source))+'</div>';$('det').classList.remove('paged');fit($('det'),'d'+sub.id+i)}
+function go(id){const f=find(id)||find(S.sections[0].subs[0].id);const [s,u]=f;sub=u;seen.add(u.id);localStorage.setItem('seen-'+S.action.key,JSON.stringify([...seen]));
+  document.querySelectorAll('.col').forEach(c=>c.classList.toggle('on',c.dataset.s===s.id));
+  document.querySelectorAll('.pill').forEach(p=>{p.classList.toggle('on',p.dataset.go===u.id);p.classList.toggle('seen',seen.has(p.dataset.go))});
+  $('subTitle').innerHTML=s.subs.length>1?s.subs.map(x=>'<button class="sub'+(x.id===u.id?' on':'')+'" data-go="'+x.id+'">'+esc(x.title)+'</button>').join(''):esc(u.title);
+  $('tl').innerHTML=u.records.map(r=>'<li tabindex="0"><time>'+esc(r.date)+'</time><p>'+esc(r.text)+'</p></li>').join('');
+  $('kpi').innerHTML='<h4>重點儀表板</h4>'+u.kpis.map(k=>'<div><b>'+esc(k.value)+'</b><span>'+esc(k.label)+'</span></div>').join('');
+  detail(0);fitAll();
+  const h='#p'+u.id;if(location.hash!==h)history.replaceState(null,'',h)}
+$('syl').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+$('tl').closest('.box').addEventListener('click',e=>{const b=e.target.closest('.sub');if(b)go(b.dataset.go)});
+$('tl').addEventListener('click',e=>{const li=e.target.closest('li');if(li)detail([...li.parentNode.children].indexOf(li))});
+addEventListener('hashchange',()=>go(location.hash.replace('#p','')));
+addEventListener('keydown',e=>{if(!sub)return;if(e.key==='ArrowDown'&&rec<sub.records.length-1)detail(rec+1);if(e.key==='ArrowUp'&&rec>0)detail(rec-1)});
+go(location.hash.replace('#p',''));
+})();
+</script>
+<!--ALLTEXT-START-->
+<details id="alltext"><summary>全部紀錄文字版</summary>
+<h3 id="t1-1">縣市接住率・全國進度</h3>
+<p>2026-08-17 多元興辦社宅 126,656 戶、包租代管 116,390 戶，兩者各以 25 萬戶為目標。本站試算：合計 243,046 戶，距 50 萬戶還差 256,954 戶。 <a href="https://www.cna.com.tw/news/aipl/202608170098.aspx" rel="noopener">內政部</a></p>
+<p>2026-03-09 百萬戶租屋家庭支持計畫：121 年直接興辦社宅與包租代管共 50 萬戶、租金補貼 50 萬戶。包租代管以每年增加 2 萬到 3.5 萬戶為目標。 <a href="https://money.udn.com/money/story/7307/9376601" rel="noopener">內政部國土署</a></p>
+<h3 id="t1-2">縣市接住率・縣市排行</h3>
+<p>2026-12-19 連江縣：每 100 戶領租補有 35.7 戶（代管 0＋社宅入住 20 ÷ 租補 56）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 桃園市：每 100 戶領租補有 29.6 戶（代管 30,201＋社宅入住 4,403 ÷ 租補 116,990）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 新北市：每 100 戶領租補有 23.5 戶（代管 27,073＋社宅入住 7,844 ÷ 租補 148,625）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 基隆市：每 100 戶領租補有 20.7 戶（代管 2,509＋社宅入住 0 ÷ 租補 12,102）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 台北市：每 100 戶領租補有 20.7 戶（代管 8,990＋社宅入住 11,229 ÷ 租補 97,792）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 高雄市：每 100 戶領租補有 10.9 戶（代管 11,102＋社宅入住 1,406 ÷ 租補 114,666）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 宜蘭縣：每 100 戶領租補有 9.4 戶（代管 1,050＋社宅入住 0 ÷ 租補 11,190）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 台南市：每 100 戶領租補有 8.9 戶（代管 7,457＋社宅入住 217 ÷ 租補 86,164）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 台中市：每 100 戶領租補有 8.5 戶（代管 15,340＋社宅入住 2,883 ÷ 租補 214,181）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 嘉義市：每 100 戶領租補有 8.2 戶（代管 945＋社宅入住 0 ÷ 租補 11,466）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 苗栗縣：每 100 戶領租補有 7.0 戶（代管 608＋社宅入住 185 ÷ 租補 11,380）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 新竹縣：每 100 戶領租補有 6.1 戶（代管 562＋社宅入住 0 ÷ 租補 9,139）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 彰化縣：每 100 戶領租補有 5.9 戶（代管 1,087＋社宅入住 0 ÷ 租補 18,481）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 新竹市：每 100 戶領租補有 4.5 戶（代管 727＋社宅入住 6 ÷ 租補 16,363）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 南投縣：每 100 戶領租補有 3.8 戶（代管 371＋社宅入住 0 ÷ 租補 9,872）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 台東縣：每 100 戶領租補有 3.5 戶（代管 188＋社宅入住 26 ÷ 租補 6,092）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 屏東縣：每 100 戶領租補有 2.6 戶（代管 524＋社宅入住 40 ÷ 租補 21,894）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 雲林縣：每 100 戶領租補有 2.1 戶（代管 229＋社宅入住 198 ÷ 租補 20,732）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 花蓮縣：每 100 戶領租補有 1.8 戶（代管 249＋社宅入住 0 ÷ 租補 13,732）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 嘉義縣：每 100 戶領租補有 1.6 戶（代管 248＋社宅入住 0 ÷ 租補 15,058）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 金門縣：每 100 戶領租補有 0.0 戶（代管 0＋社宅入住 0 ÷ 租補 2,852）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<p>2026-12-19 澎湖縣：每 100 戶領租補有 0.0 戶（代管 0＋社宅入住 0 ÷ 租補 1,899）。包租代管有效契約、直接興建入住戶數皆為 115/3/31，租補為 114 年核定；租補與包租代管有部分重疊。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">本站試算</a></p>
+<h3 id="t2-1">社會住宅・直接興辦</h3>
+<p>2026-08-12 截至 115 年 7 月底直接興辦逾 12.7 萬戶（中央 70,369、地方 56,297）。興辦戶數包含規劃、興建中與已完工。 <a href="https://www.storm.mg/article/11155795" rel="noopener">內政部書面報告</a></p>
+<p>2026-01-10 13 萬戶加碼計畫：先與新北、台中、台北、桃園再推 6 萬戶。民間團體認為進度落後，內政部回應 13 萬戶目標未變。 <a href="https://news.ltn.com.tw/news/politics/breakingnews/5305501" rel="noopener">內政部</a></p>
+<h3 id="t2-2">社會住宅・已入住</h3>
+<p>2026-03-31 直接興建社宅入住 28,457 戶：台北 11,229、新北 7,844、桃園 4,403、台中 2,883、高雄 1,406。這張表的入住數遠少於興辦數，可能只含部分案件，本站持續查證。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">行政院統計表</a></p>
+<h3 id="t3-1">包租代管・有效契約</h3>
+<p>2026-03-31 包租代管有效契約 109,460 戶（114/3/7 為 86,722 戶）。桃園 30,201、新北 27,073、台中 15,340、高雄 11,102。 <a href="https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C" rel="noopener">行政院統計表</a></p>
+<p>2026-01-10 六都屋齡 50 年以下 37.5 萬戶低度使用住宅，規劃輔導轉為包租代管。空屋數據可看「台灣住得起嗎」的縣市地圖。 <a href="https://wantrich.chinatimes.com/news/20260110900233-420501" rel="noopener">內政部</a></p>
+<h3 id="t3-2">包租代管・業者與風險</h3>
+<p>2026-08-12 大型包租代管業者財務危機，約 6,600 戶由 6 大租服公會轉銜，房東房客權益不變。內政部表示會檢討單一業者集中的問題。 <a href="https://www.storm.mg/article/11155795" rel="noopener">內政部</a></p>
+<h3 id="t4-1">修繕師傅・高雄全名單</h3>
+<p>2026-12-15 高雄 38 區 21,148 家水電、抓漏、冷氣等修繕業者，依財政部稅籍登記。選問題、點區域找附近師傅，也可用 LINE 報修；師傅可以自己認領資料。 <a href="https://fix-map.github.io/repair.html" rel="noopener">本站整理</a></p>
+<h3 id="t4-2">修繕師傅・修繕文章</h3>
+<p>2026-12-18 鳳山漏水、苓雅跳電、前鎮熱水器、左營冷氣。每篇有該區登記家數與先做的安全步驟。 <a href="https://fix-map.github.io/q/" rel="noopener">本站文章</a></p>
+</details>
+<!--ALLTEXT-END-->
+</body>
+</html>
