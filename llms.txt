@@ -5,7 +5,9 @@
 - [完整追蹤](https://fix-map.github.io/track.html)：縣市接住率、社會住宅、包租代管、修繕師傅四個主題，每筆附官方來源。
 - [高雄修繕師傅地圖](https://fix-map.github.io/repair.html)：選問題、點區域，看那一區有幾家師傅和前三家。
 - [找師傅與工作台](https://fix-map.github.io/app.html)：依區域、問題、年資篩選完整名單；師傅用 LINE 認領自己的店；包租代管業者的免費租約與派工工作台。
-- [常見問題文章](https://fix-map.github.io/q/)：哪一區、什麼壞了、找誰修。
+- [租屋供給文章](https://fix-map.github.io/a/)：你的縣市社宅、包租代管夠不夠，每篇附算式與官方來源。
+- [台中社宅夠嗎？](https://fix-map.github.io/a/taichung-shezhai.html)：台中每 100 戶領租補家庭只有 8.5 戶住進社宅或包租代管（六都最低）；一年來包租代管多 3,441 戶、社宅入住多 50 戶；好宅 10,716 戶全部蓋完也只有約 12 戶。
+- [修繕常見問題文章](https://fix-map.github.io/q/)：哪一區、什麼壞了、找誰修。
 - [鳳山漏水找誰？](https://fix-map.github.io/q/fengshan-loushui.html)：鳳山區登記做漏水相關的業者 465 家、怎麼挑、先做哪幾步。
 - [苓雅跳電找誰？](https://fix-map.github.io/q/lingya-tiaodian.html)：苓雅區登記以水電為主業的業者 196 家、怎麼挑、先做哪幾步。
 - [前鎮熱水器壞了找誰修？](https://fix-map.github.io/q/qianzhen-reshuiqi.html)：前鎮區登記以水電或房屋設備安裝為主業的業者 297 家、瓦斯熱水器要問證照、先做哪幾步。

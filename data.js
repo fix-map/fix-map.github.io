@@ -171,6 +171,8 @@ window.SITE = {
    {
     "id": "台中市",
     "name": "台中市",
+    "article": "a/taichung-shezhai.html",
+    "articleTitle": "台中社宅夠嗎",
     "bz": 15340,
     "live": 2883,
     "sub": 214181,
@@ -326,6 +328,13 @@ window.SITE = {
       }
      ],
      "records": [
+      {
+       "date": "2026-12-19",
+       "text": "文章：台中社宅夠嗎？每 100 戶只接住 8.5 戶，一年來包租代管多 3,441 戶、社宅入住多 50 戶",
+       "source": "本站文章",
+       "url": "https://fix-map.github.io/a/taichung-shezhai.html",
+       "detail": "好宅 10,716 戶全部蓋完住滿，規模也只到每 100 戶約 12 戶（試算）。"
+      },
       {
        "date": "2026-12-19",
        "text": "連江縣：每 100 戶領租補有 35.7 戶（代管 0＋社宅入住 20 ÷ 租補 56）",

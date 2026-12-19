@@ -117,7 +117,7 @@ footer{display:none}}
       <div class="card" id="card" aria-live="polite"></div></div>
   </section>
 </main>
-<footer><span>資料：內政部（115/8/14）、行政院統計表（115/3/31）、114 年租金補貼核定戶數</span><span><a href="track.html">追蹤頁</a> · <a href="repair.html">修繕師傅</a> · <a href="https://line.me/R/ti/p/@408igrzd">LINE 報修</a> · <a href="privacy.html">隱私說明</a> · <a href="https://www.youtube.com/@fixmaptw">YouTube</a></span></footer>
+<footer><span>資料：內政部（115/8/14）、行政院統計表（115/3/31）、114 年租金補貼核定戶數</span><span><a href="track.html">追蹤頁</a> · <a href="a/">租屋文章</a> · <a href="repair.html">修繕師傅</a> · <a href="https://line.me/R/ti/p/@408igrzd">LINE 報修</a> · <a href="privacy.html">隱私說明</a> · <a href="https://www.youtube.com/@fixmaptw">YouTube</a></span></footer>
 <script>
 (function(){
 const S=window.SITE,M=window.TWMAP,$=id=>document.getElementById(id);
@@ -138,7 +138,7 @@ h+='<path class="hit" d="M2 8h58v88H2z" data-n="連江縣"/><path class="hit" d=
 svg.innerHTML=h;
 function show(n){const x=it[n];if(!x)return;svg.querySelectorAll('path').forEach(p=>p.classList.toggle('on',p.dataset.n===n));
   $('card').style.setProperty('--cc',col(x.rate));
-  $('card').innerHTML='<div class="t"><b>'+esc(n)+'</b><em>'+x.rate+'<small> 戶</small></em></div><div class="row"><div><b>'+fmt(x.bz)+'</b><span>包租代管</span></div><div><b>'+fmt(x.live)+'</b><span>社宅入住</span></div><div><b>'+fmt(x.sub)+'</b><span>領租補</span></div></div><div><a href="track.html#p1-2">看全部縣市 →</a>'+(n==='高雄市'?'<a class="cu" href="repair.html">找修繕師傅 →</a>':'')+'</div>'}
+  $('card').innerHTML='<div class="t"><b>'+esc(n)+'</b><em>'+x.rate+'<small> 戶</small></em></div><div class="row"><div><b>'+fmt(x.bz)+'</b><span>包租代管</span></div><div><b>'+fmt(x.live)+'</b><span>社宅入住</span></div><div><b>'+fmt(x.sub)+'</b><span>領租補</span></div></div><div><a href="track.html#p1-2">看全部縣市 →</a>'+(x.article?'<a class="cu" href="'+esc(x.article)+'">'+esc(x.articleTitle||'讀文章')+' →</a>':'')+(n==='高雄市'?'<a class="cu" href="repair.html">找修繕師傅 →</a>':'')+'</div>'}
 svg.addEventListener('click',e=>{const p=e.target.closest('path');if(p)show(p.dataset.n)});
 show('台中市');
 })();
