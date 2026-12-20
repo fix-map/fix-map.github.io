@@ -71,14 +71,26 @@
    "problem": "漏水抓漏（先問誰該付）",
    "short": "https://youtube.com/shorts/Xi91U4CXGjQ",
    "article": "https://fix-map.github.io/q/renwu-loushui.html"
+  },
+  {
+   "date": "2026-12-21",
+   "county": "台南市",
+   "topic": "縣市接住率 8.9（社宅 0.3／包租代管 8.7）",
+   "short": "https://youtube.com/shorts/SkwM3IaKQKk",
+   "article": "https://fix-map.github.io/a/tainan-shezhai.html"
   }
  ],
  "topics_plan": "題目輪流：縣市接住率（a/<縣市>-*.html）、社宅與包租代管進度（a/）、高雄修繕「區×問題」（q/）。下一題見 next_topic",
  "queue": [
   {
    "kind": "確認音樂",
-   "video": "Xi91U4CXGjQ",
-   "track": "Sugar Zone"
+   "video": "SkwM3IaKQKk",
+   "track": "Blue Skies"
+  },
+  {
+   "kind": "要求建立索引",
+   "url": "https://fix-map.github.io/a/tainan-shezhai.html",
+   "why": "12/21 01:52 超過配額"
   }
  ],
  "music_used": [
@@ -141,7 +153,15 @@
    "video": "Xi91U4CXGjQ",
    "track": "Sugar Zone",
    "style": "輕快",
-   "note": "12:40 儲存並看到處理中；下一趟重開編輯器確認歌名",
+   "note": "12:40 儲存並看到處理中；下一趟重開編輯器確認歌名；12/21 01:45 重開編輯器音訊軌有完整波形",
+   "confirmed": true
+  },
+  {
+   "date": "2026-12-21",
+   "video": "SkwM3IaKQKk",
+   "track": "Blue Skies",
+   "style": "輕快",
+   "note": "01:55 儲存並看到「編輯的影片正在處理中」；下一趟重開確認",
    "confirmed": false
   }
  ],
@@ -273,14 +293,35 @@
    "sc_pos": 14,
    "sc_range": "28 天（資料到 2026-12-18）",
    "sc_pages": "只有首頁有曝光（6 次）；文章 0",
-   "trend": "網站 31→4→13→9→4（12/15–12/19）；不足 7 天，還不能比"
+   "trend": "網站 31→4→13→9→4（12/15–12/19）；不足 7 天，還不能比",
+   "site_visits_final": 9
+  },
+  "2026-12-21": {
+   "asof": "2026-12-21 01:50",
+   "site_visits": "今天還沒有紀錄（01:40 讀取）",
+   "site_visits_yesterday": 9,
+   "claimed": 0,
+   "yt_views_total": 409,
+   "yt_views_note": "Studio 影片清單 0+4+244+1+25+28+6+39+62",
+   "yt_subs": 1,
+   "yt_comments": 0,
+   "yt_top": {
+    "id": "CaRiHo2lJCE",
+    "views": 244
+   },
+   "sc_impressions": 6,
+   "sc_clicks": 0,
+   "sc_pos": 14,
+   "sc_range": "28 天（資料到 2026-12-18，與昨天相同）",
+   "sc_pages": "只有首頁有曝光（6 次）；文章 0",
+   "trend": "網站 31→4→13→9→4→9（12/15–12/20）；不足 7 天＋7 天，還不能比"
   }
  },
  "gate": {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "rule": "網站每天 ≥1,000 連續 7 天，或 YT 網站各 ≥1,000 連續 7 天，或單片 ≥10,000",
   "site_days_over_1000": 0,
-  "site_yesterday": 4,
+  "site_yesterday": 9,
   "yt_top_single": 244,
   "passed": false
  },
@@ -372,6 +413,15 @@
    "short": "https://youtube.com/shorts/Xi91U4CXGjQ",
    "music": "Sugar Zone（已送出處理中，22:00 或明天重開確認）",
    "note": "三件齊；音樂待重開確認"
+  },
+  {
+   "d": "2026-12-21",
+   "slot": "12:00（排程延到 01:34 才執行）",
+   "ok": true,
+   "article": "https://fix-map.github.io/a/tainan-shezhai.html",
+   "short": "https://youtube.com/shorts/SkwM3IaKQKk",
+   "music": "Blue Skies（已送出處理中，下一趟重開確認）",
+   "note": "三件齊；Xi91U4CXGjQ 的 Sugar Zone 已確認（音訊軌完整波形）"
   }
  ],
  "log": [
@@ -439,16 +489,22 @@
    "stuck": "內建瀏覽器從 Studio 編輯器直接跳 Search Console 第一次被拒，第二次才成功；search-console/inspect?id= 網址格式 404，要從概述頁的檢查框輸入",
    "next": "確認 Xi91U4CXGjQ 音訊軌；12/21 回縣市接住率（台南 8.9 或高雄 10.9，高雄房東角度），背景輪測 12/21 起用 B 深色地圖、12/22 用 A 照片；12/22 鳳山文章滿 7 天，0 曝光就換主題；舊 q/ 文章橫式手機會被切掉，套用仁武篇的 CSS 修正",
    "fix": "改一件事：12/19 首頁改版後 index.html、track.html 沒有造訪計數（改前 12/19 只記到 4 人，全來自文章與 repair.html），12/20 補上，明天看首頁有沒有開始算到。文章 5 站在 9 種螢幕都過一個畫面（加了橫式矮螢幕規則）。看的人採用：其他縣市也一樣嗎（上班族）、房東不修先書面催告留紀錄（房東）；沒採用：影片加卡片（片長已 15.6 秒）。前三名：洗澡洗到頭暈 244、鳳山漏水 62、天花板漏水 4 步 34（安全或「先做什麼」開頭最好，今天照用）"
+  },
+  {
+   "d": "2026-12-21",
+   "done": "三方辯論 2 輪定案；文章「台南社宅夠嗎？」上線＋a/ 目錄、sitemap、llms、data.js（首頁地圖點台南出現文章）；追蹤頁 1-2 台中、台南列加文章連結；6 個檔 git blob SHA 線上比對一致；Shorts SkwM3IaKQKk 公開（背景 B）＋Blue Skies",
+   "stuck": "Search Console 要求建立索引超過配額（帳號當天配額已被其他項目用完）；內建瀏覽器 channel_switcher 背景分頁讀到 0 個，要先把分頁切到前面才點得到；Grok Fast 模式回答只顯示一半；舊環境的 check_site.py／check_phone.py 不在這次工作區，臨時寫了 6 種螢幕的檢查",
+   "next": "確認 SkwM3IaKQKk 音訊軌；送台南文章索引；12/22 高雄（10.9）房東角度，背景輪測 A 照片；12/22 鳳山文章滿 7 天，0 曝光就換主題",
+   "fix": "改一件事：追蹤頁 1-2 縣市排行的台中、台南兩列原本沒有文章連結（改前 0 個），加上「讀文章 →」。看的人採用：宜居小東從申請到入住約 5 個半月（上班族）；沒採用：房東好處、租金保證（沒有查證來源，留給明天高雄房東篇）、台中對照表（已有台中文章連結）。前三名：洗澡洗到頭暈 244、鳳山漏水 62、天花板漏水 4 步 39；Xi91U4CXGjQ 13 小時 0 次、台中 OFD0 4 次，租屋政策題目前觀看低於修繕安全題"
   }
  ],
  "article_template": "ops/article_gen.py（12/17 起區名、標題、日期都集中在最上面改；目錄要保留舊文章並加新的一列）",
  "next_topic": {
-  "file": "a/<縣市>-*.html",
-  "note": "12/21 回縣市接住率（候選：台南 8.9、高雄 10.9，高雄房東角度）；Shorts 背景照 RULES 第二十三節：單日 B 深色地圖、雙日 A 照片",
+  "file": "a/kaohsiung-*.html",
+  "note": "12/22 高雄 10.9，高雄房東角度（包租代管對房東的條件要查官方來源）；背景輪測雙日 A 照片；12/22 鳳山滿 7 天看曝光",
   "prev": {
-   "district": "仁武區",
-   "problem": "漏水抓漏",
-   "file": "q/renwu-loushui.html"
+   "county": "台南市",
+   "file": "a/tainan-shezhai.html"
   }
  },
  "videos": [
@@ -470,9 +526,9 @@
    "style": "—",
    "style_note": "步驟教學（V6 之前）",
    "views_24h": null,
-   "views_now": 34,
+   "views_now": 39,
    "views_7d": null,
-   "asof": "2026-12-20 12:05（Studio 影片清單）"
+   "asof": "2026-12-21 01:45"
   },
   {
    "d": "2026-12-15",
@@ -574,7 +630,7 @@
    "views_24h": 4,
    "views_7d": null,
    "views_now": 4,
-   "asof": "2026-12-20 12:05（Studio 影片清單）"
+   "asof": "2026-12-21 01:45"
   },
   {
    "d": "2026-12-20",
@@ -592,7 +648,7 @@
     "預售屋保固"
    ],
    "category": "DIY 教學與生活風格（頻道預設）",
-   "music": "Sugar Zone（已儲存，看到「編輯的影片正在處理中」；下一趟重開確認）",
+   "music": "Sugar Zone（12/21 01:45 重開編輯器：音訊軌有完整波形；歌名在編輯器讀不到，以 12/20 儲存紀錄為準）",
    "check7": {
     "ok": [
      1,
@@ -612,6 +668,49 @@
      }
     ]
    },
+   "views_24h": 0,
+   "views_7d": null,
+   "views_now": 0,
+   "asof": "2026-12-21 01:45（Studio 影片清單，約 13 小時）"
+  },
+  {
+   "d": "2026-12-21",
+   "id": "SkwM3IaKQKk",
+   "url": "https://youtube.com/shorts/SkwM3IaKQKk",
+   "topic": "台南社宅 0.3／包租代管 8.7",
+   "style_note": "背景輪測 B 深色地圖：第 0 秒大數字 0.3（紅）＋台灣地圖台南發紅光＋「台南社宅夠嗎？」；100 格（8.7 藍＋0.3 紅）、宜居小東 8 人抽 1、六都長條、片尾點頭像；16.5 秒",
+   "bg": "B",
+   "published": "約 01:50",
+   "title": "台南社宅夠嗎？每 100 戶領租補，只有 0.3 戶住進社宅",
+   "tags": [
+    "台南社宅",
+    "社會住宅",
+    "包租代管",
+    "租金補貼",
+    "台南租屋"
+   ],
+   "category": "DIY 教學與生活風格（頻道預設）",
+   "music": "Blue Skies（已儲存，看到處理中）",
+   "check7": {
+    "ok": [
+     1,
+     2,
+     3,
+     5,
+     6
+    ],
+    "miss": [
+     {
+      "n": 4,
+      "why": "頻道還沒手機驗證（要創辦人的號碼）"
+     },
+     {
+      "n": 7,
+      "why": "頻道自己影片 0 留言；對外留言留給創辦人"
+     }
+    ],
+    "note": "上傳時看到「檢查完畢，未發現任何問題」與「影片已發布」"
+   },
    "views_24h": null,
    "views_7d": null
   }
@@ -630,7 +729,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-20（Search Console 資料到 12-18：文章仍 0 曝光）",
+   "asof": "2026-12-21（Search Console 資料到 12-18，與昨天相同：文章仍 0 曝光）",
    "index": "12/18 已要求建立索引（送出成功）"
   },
   {
@@ -646,7 +745,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-20（Search Console 資料到 12-18：文章仍 0 曝光）",
+   "asof": "2026-12-21（Search Console 資料到 12-18，與昨天相同：文章仍 0 曝光）",
    "index": "12/18 已要求建立索引（送出成功）"
   },
   {
@@ -662,7 +761,7 @@
     "zLto_RcO-gQ",
     "CaRiHo2lJCE"
    ],
-   "asof": "2026-12-20（Search Console 資料到 12-18：文章仍 0 曝光）",
+   "asof": "2026-12-21（Search Console 資料到 12-18，與昨天相同：文章仍 0 曝光）",
    "index": "12/18 已要求建立索引（送出成功）"
   },
   {
@@ -675,7 +774,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-20（Search Console 資料到 12-18：文章仍 0 曝光）",
+   "asof": "2026-12-21（Search Console 資料到 12-18，與昨天相同：文章仍 0 曝光）",
    "debate": {
     "d": "2026-12-18",
     "ais": [
@@ -738,7 +837,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-20（Search Console 資料到 12-18：文章仍 0 曝光）",
+   "asof": "2026-12-21（Search Console 資料到 12-18，與昨天相同：文章仍 0 曝光）",
    "debate": {
     "d": "2026-12-19",
     "ais": [
@@ -795,7 +894,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-20（當天發布）",
+   "asof": "2026-12-21（Search Console 資料到 12-18，與昨天相同：文章仍 0 曝光）",
    "index": "12/20 已要求建立索引",
    "debate": {
     "d": "2026-12-20",
@@ -846,6 +945,70 @@
      "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/210/RelFile/13423/63722/86e33081-b0e3-40d1-8537-b18c43bc68a7.pdf"
     ]
    }
+  },
+  {
+   "title": "台南社宅夠嗎？",
+   "url": "https://fix-map.github.io/a/tainan-shezhai.html",
+   "d": "2026-12-21",
+   "kw": "台南社宅夠嗎",
+   "shorts": [
+    "SkwM3IaKQKk"
+   ],
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "tag": "⚪",
+   "asof": "2026-12-21（當天發布）",
+   "index": "12/21 01:52 要求建立索引：超過配額，下一趟再送",
+   "debate": {
+    "d": "2026-12-21",
+    "ais": [
+     "ChatGPT",
+     "Gemini",
+     "Grok"
+    ],
+    "rounds": 2,
+    "missing": "Grok 兩輪回答都只顯示一半（Fast 模式），第 2 輪沒給分數",
+    "idea": "台南被接住的 7,674 戶裡 97% 是包租代管：每 100 戶租補家庭社宅只有 0.3 戶、包租代管 8.7 戶；約 13 個月包租代管 +1,767、社宅入住 +183；市府 1,184 戶是招租口徑不等於入住，全算也只到約 10；12,045 戶全蓋完住滿規模約 22.6；宜居小東合格 2,944 抽 376，約 8 人抽 1",
+    "killed": [
+     {
+      "idea": "補貼撐住了市場／高補貼依賴（Gemini、Grok 第 1 輪）",
+      "why": "沒有因果證據"
+     },
+     {
+      "idea": "標題把包租代管說成『住得進去的社宅』",
+      "why": "Grok 第 2 輪指出包租代管是民間住宅；標題改成社宅與包租代管分開寫"
+     },
+     {
+      "idea": "『一年變化』",
+      "why": "ChatGPT 指出 114/3/7→115/3/31 是約 13 個月，改寫"
+     },
+     {
+      "idea": "用 1,184 戶算入住",
+      "why": "ChatGPT、Gemini：那是招租口徑；兩個數字並列並說明"
+     }
+    ],
+    "score": {
+     "ChatGPT": {
+      "原創": 9,
+      "可查證": 8,
+      "有人搜": 9,
+      "能追蹤": 9
+     },
+     "Gemini": {
+      "原創": 7,
+      "可查證": 7,
+      "有人搜": 6,
+      "能追蹤": 8
+     }
+    },
+    "sources": [
+     "https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C",
+     "https://wantrich.chinatimes.com/news/20260114900081-420501",
+     "https://udn.com/news/story/7241/9571766",
+     "https://news.ltn.com.tw/news/life/breakingnews/5475392"
+    ]
+   }
   }
  ],
  "seo_list": [
@@ -857,7 +1020,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-20（Search Console 資料到 12-18：文章仍 0 曝光）"
+   "asof": "2026-12-21（Search Console 資料到 12-18，與昨天相同：文章仍 0 曝光）"
   },
   {
    "title": "苓雅跳電找誰？",
@@ -867,7 +1030,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-20（Search Console 資料到 12-18：文章仍 0 曝光）"
+   "asof": "2026-12-21（Search Console 資料到 12-18，與昨天相同：文章仍 0 曝光）"
   },
   {
    "title": "前鎮熱水器壞了找誰修？",
@@ -877,7 +1040,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-20（Search Console 資料到 12-18：文章仍 0 曝光）"
+   "asof": "2026-12-21（Search Console 資料到 12-18，與昨天相同：文章仍 0 曝光）"
   },
   {
    "title": "左營冷氣壞了找誰修？",
@@ -887,7 +1050,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-20（Search Console 資料到 12-18：文章仍 0 曝光）"
+   "asof": "2026-12-21（Search Console 資料到 12-18，與昨天相同：文章仍 0 曝光）"
   },
   {
    "title": "台中社宅夠嗎？",
@@ -897,12 +1060,22 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-20（Search Console 資料到 12-18：文章仍 0 曝光）"
+   "asof": "2026-12-21（Search Console 資料到 12-18，與昨天相同：文章仍 0 曝光）"
   },
   {
    "title": "仁武漏水找誰修？",
    "url": "https://fix-map.github.io/q/renwu-loushui.html",
    "d": "2026-12-20",
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "tag": "⚪",
+   "asof": "2026-12-21（Search Console 資料到 12-18，與昨天相同：文章仍 0 曝光）"
+  },
+  {
+   "title": "台南社宅夠嗎？",
+   "url": "https://fix-map.github.io/a/tainan-shezhai.html",
+   "d": "2026-12-21",
    "impr": 0,
    "clicks": 0,
    "pos": null,
@@ -914,7 +1087,8 @@
   "2026-12-16": 1,
   "2026-12-17": 1,
   "2026-12-19": 1,
-  "2026-12-20": 1
+  "2026-12-20": 1,
+  "2026-12-21": 1
  },
  "video_template": "ops/short_template.html（window.STYLE='B' 切換 B 版；用 home-data.js 的數字）",
  "project_prev": "修繕師傅地圖（2026-12-19 升級，修繕降為子項目 repair.html）",
