@@ -12,6 +12,7 @@
 - [苓雅跳電找誰？](https://fix-map.github.io/q/lingya-tiaodian.html)：苓雅區登記以水電為主業的業者 196 家、怎麼挑、先做哪幾步。
 - [前鎮熱水器壞了找誰修？](https://fix-map.github.io/q/qianzhen-reshuiqi.html)：前鎮區登記以水電或房屋設備安裝為主業的業者 297 家、瓦斯熱水器要問證照、先做哪幾步。
 - [左營冷氣壞了找誰修？](https://fix-map.github.io/q/zuoying-lengqi.html)：左營區主業登記冷凍空調的業者 228 家、家用冷氣不需要業者登記證、要問師傅本人的證照、先做哪幾步。
+- [仁武漏水找誰修？](https://fix-map.github.io/q/renwu-loushui.html)：先問誰該付——租屋找房東（民法 429 條）、預售屋交屋 1 年內門窗地磚漏水與 15 年內結構漏水找建商、公共管線找管委會；都不是才從仁武 208 家主業登記水電或防水抓漏的業者裡挑。
 - [隱私說明](https://fix-map.github.io/privacy.html)
 - LINE 報修與師傅認領：https://line.me/R/ti/p/@408igrzd
 - YouTube 每日影片：https://www.youtube.com/@fixmaptw
