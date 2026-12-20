@@ -183,6 +183,8 @@ window.SITE = {
    {
     "id": "台南市",
     "name": "台南市",
+    "article": "a/tainan-shezhai.html",
+    "articleTitle": "台南社宅夠嗎",
     "bz": 7457,
     "live": 217,
     "sub": 86164,
