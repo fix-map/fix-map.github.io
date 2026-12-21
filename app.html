@@ -348,6 +348,10 @@ main{padding-top:12px}
 .tabs .btn{padding:6px 12px}
 body[data-auth="1"] .sample{display:none}
 .brand .home{color:var(--water);text-decoration:none;font-weight:700;margin-right:10px;white-space:nowrap}.brand .home:hover{text-decoration:underline}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.flt select{width:auto;flex:0 1 auto;padding:7px 10px;font-size:13px}.flt select.act{border-color:var(--water);color:var(--water)}.flt select option,.ws select option{color:#111;background:#fff}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.io button{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;font-weight:700}.io button.on{background:var(--copper);color:#1b0f06}.io button.on.in{background:var(--ok);color:#06210f}
+#docside details{border-top:1px solid var(--line);padding:8px 0}#docside summary{cursor:pointer;font-weight:700;font-size:14px;margin-bottom:8px}#docside textarea{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit;font-size:14px;width:100%}
+.doc .sign{display:grid;grid-template-columns:1fr 1fr;gap:16px}.doc .dt{text-align:center;margin-top:14px}.dtabs{flex-wrap:wrap}@media (max-width:820px){.doc .sign{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-g="1">
@@ -436,7 +440,7 @@ body[data-auth="1"] .sample{display:none}
    <div class="phone"><div class="scr" id="calp"></div></div>
    <div class="side-notes">
     <div class="note glass"><h4>日期從租約算出來</h4><p>收租日、匯款日都是從站 4-1 的租約推算的，不用再手打一次，也就不會打成 1902 年。</p></div>
-    <div class="note glass"><h4>代管：收到後 5 日內匯房東</h4><p>照委託管理書第四條，「匯給房東」排在繳租日後第 5 天，金額已經先扣掉代管費。</p></div>
+    <div class="note glass"><h4>代管：收到後 5 日內匯房東</h4><p>照委託管理書第四條，「匯給房東」預設排在繳租日後第 5 天，也可以在租約裡自己設定日期；金額已經先扣掉代管費。</p></div>
     <div class="note glass"><h4>包租：付房東的租金另外排</h4><p>包租物件依照和房東約定的日子提醒付款，收支會自動帶到站 4-4 的對帳。</p></div>
    </div>
   </div>
@@ -446,7 +450,7 @@ body[data-auth="1"] .sample{display:none}
    <div class="lead"><div><span class="eyebrow">站 4-3 ・ 一鍵合約</span><h1>選一筆租約，兩份合約一起出來</h1>
     <p class="wf">租賃契約和委託管理書的<mark>地址、租期、租金、房東</mark>都從同一筆租約帶入；藍底是自動填的，紅底是還沒填的。</p></div>
     <span class="devtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>電腦優先</span>
-    <span class="sample">示意：只列出要填的重點條文</span></div>
+    <span class="sample">條文為範本，簽約前請自行確認</span></div>
    <div class="glass box" id="docbox"></div>
    <div class="glass box" id="docside"></div>
   </div>
@@ -469,7 +473,7 @@ body[data-auth="1"] .sample{display:none}
     <span class="sample">示意資料</span></div>
    <div class="phone"><div class="scr" id="tkp"></div></div>
    <div class="side-notes">
-    <div class="note glass"><h4>師傅從全量名單挑</h4><p>依物件所在的區和問題類型，從稅籍母體推薦 5 家；用久了就變成 Caren 自己的常用師傅。</p></div>
+    <div class="note glass"><h4>師傅從全量名單挑</h4><p>依物件所在的區和問題類型，從稅籍名單推薦 5 家；用久了就變成你自己的常用師傅。</p></div>
     <div class="note glass"><h4>四個狀態</h4><p>報修、已派工、完工、已請款。每一步都記下日期，和房東對帳時有憑有據。</p></div>
     <div class="note glass"><h4>給房東看</h4><p>「房東紀錄」分頁依物件列出每一筆修繕，之後可以做成房東專用的唯讀連結。</p></div>
    </div>
@@ -494,6 +498,7 @@ body[data-auth="1"] .sample{display:none}
 </main>
 
 <div id="loading" style="position:fixed;inset:0;display:grid;place-items:center;z-index:50;background:#0d1716;color:#9fb5b1">載入 21,148 家業者資料…</div>
+<script src="contract.js"></script>
 <script>
 (async()=>{
 let D;try{const res=await fetch('kh.json');D=await res.json();}catch(e){document.getElementById('loading').textContent='資料載入失敗，請重新整理';return}
@@ -686,7 +691,7 @@ let AUTH=store.get('pm_auth',null);
 const RKEY=()=>AUTH?'rent_real':'rent_v1';
 const saveRS=()=>store.set(RKEY(),RS);
 const cById=id=>RS.cs.find(c=>c.id===id);
-const fee=c=>c.type!=='代管'?0:(c.feeMode==='fixed'?+c.fixed:Math.round(c.rent*c.rate/100));
+const fee=c=>c.type!=='代管'||c.feeMode==='once'?0:(c.feeMode==='fixed'?+c.fixed:Math.round(c.rent*c.rate/100));
 const toLandlord=c=>c.type==='代管'?c.rent-fee(c):c.lrent;
 const daysLeft=c=>{const e=pd(c.end);return e?Math.round((e-TODAY)/864e5):null};
 const badDate=s=>{const d=pd(s);return !d||d.getFullYear()<2015||d.getFullYear()>2040};
@@ -697,7 +702,10 @@ function monthEvents(y,m){const ev=[],last=new Date(y,m+1,0).getDate(),key=y+'-'
   const mk=(day,kind,amt,label)=>{const d=new Date(y,m,Math.min(day,last));if(d<new Date(s.getFullYear(),s.getMonth(),1)||d>e)return;
    const k=c.id+'|'+key+'|'+kind;ev.push({d,c,kind,amt,label,k,done:!!RS.paid[k]})};
   mk(c.payDay,'in',c.rent,'收房客租金');
-  if(c.type==='代管')mk(c.payDay+5,'out',toLandlord(c),'匯給房東（已扣代管費）');
+  if(c.type==='代管'){const ld=+c.lday||0;
+   if(!ld||ld>=c.payDay)mk(ld||c.payDay+5,'out',toLandlord(c),'匯給房東（已扣代管費）');
+   else{const pl=new Date(y,m,0).getDate(),pin=new Date(y,m-1,Math.min(c.payDay,pl));
+    if(pin>=new Date(s.getFullYear(),s.getMonth(),1)&&pin<=e){const k=c.id+'|'+key+'|out';ev.push({d:new Date(y,m,Math.min(ld,last)),c,kind:'out',amt:toLandlord(c),label:'匯給房東（上月租金，已扣代管費）',k,done:!!RS.paid[k]})}}}
   else mk(c.lday,'out',c.lrent,'付房東租金');});
  return ev.sort((a,b)=>a.d-b.d);}
 
@@ -715,30 +723,43 @@ async function pmLogin(u,pw){if(u.trim().toLowerCase()!=='caren')throw new Error
 function pmLogout(){AUTH=null;store.set('pm_auth',null);RS=store.get('rent_v1',null)||seed();selC=RS.cs[0].id;docC=RS.cs[0].id;ledAdd.cid=RS.cs[RS.cs.length-1].id;}
 /* ---------- 4-1 租約總表 ---------- */
 let selC='C1',draft=null,swapDate='';
-function renderCT(){
- $('#ctable').innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><h4 style="margin:0">${RS.cs.length} 筆租約</h4><button class="btn" data-new style="margin-left:auto">＋ 新增租約</button>${AUTH?'':'<button class="btn" data-reseed title="清掉修改，回到示意資料">重置示意資料</button>'}</div>
- <table><thead><tr><th>類型</th><th>物件</th><th>房客</th><th>月租</th><th>繳租日</th><th>代管費／付房東</th><th>實付房東</th><th>到期</th></tr></thead><tbody>
- ${RS.cs.map(c=>{const dl=daysLeft(c);return `<tr data-c="${c.id}" class="${selC===c.id?'sel':''}"><td><span class="pill ${c.type==='代管'?'d':'b'}">${c.type}</span></td><td class="n">${esc(c.dist.replace('區',''))} ${esc(c.addr)}</td><td class="n" style="max-width:120px">${esc(c.tenant)}</td><td class="num">${money(c.rent)}</td><td>每月 ${c.payDay} 日</td><td class="num">${c.type==='代管'?money(fee(c)):money(c.lrent)}</td><td class="num">${money(toLandlord(c))}</td><td>${dl===null?'':dl<0?'<span class="pill ng">已到期</span>':dl<=60?`<span class="pill exp">剩 ${dl} 天</span>`:esc(c.end)}</td></tr>`}).join('')}</tbody></table>
- <p class="small" style="margin-top:8px">點一列在右邊編輯。到期前 60 天會變黃色，提醒你續約或招租。</p>`;}
+const FL={dist:'',type:'',due:'',sort:'',...store.get('rent_fl',{})};
+function nextEv(c,kind){for(let i=-1;i<=2;i++){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+i,1);const x=monthEvents(d.getFullYear(),d.getMonth()).find(x=>x.c.id===c.id&&x.kind===kind&&!x.done);if(x)return x}return null}
+const dd=x=>x?Math.round((x.d-TODAY)/864e5):null;
+function duePill(x){if(!x)return '<span class="small">—</span>';const n=dd(x),t=(x.d.getMonth()+1)+'/'+x.d.getDate();return n<0?`<span class="pill ng">${t} 逾期 ${-n} 天</span>`:n<=7?`<span class="pill exp">${t}・${n===0?'今天':n+' 天後'}</span>`:t}
+function ctRows(){let L=RS.cs.map(c=>({c,i:nextEv(c,'in'),o:nextEv(c,'out')}));
+ if(FL.dist)L=L.filter(x=>x.c.dist===FL.dist);if(FL.type)L=L.filter(x=>x.c.type===FL.type);
+ const near=(x,n)=>x&&dd(x)<=n;
+ if(FL.due==='late')L=L.filter(x=>near(x.i,-1)||near(x.o,-1));if(FL.due==='in7')L=L.filter(x=>near(x.i,7));if(FL.due==='out7')L=L.filter(x=>near(x.o,7));if(FL.due==='exp')L=L.filter(x=>{const n=daysLeft(x.c);return n!==null&&n<=60});
+ const by=f=>L.sort((a,b)=>f(a)-f(b)),inf=x=>x?+x.d:Infinity;
+ if(FL.sort==='in')by(x=>inf(x.i));if(FL.sort==='out')by(x=>inf(x.o));if(FL.sort==='end')by(x=>+(pd(x.c.end)||8e15));return L}
+function renderCT(){const L=ctRows(),ds=[...new Set(RS.cs.map(c=>c.dist))];
+ const sel=(k,l,o)=>`<select data-fl="${k}" aria-label="${l}" class="${FL[k]?'act':''}">${o.map(([v,t])=>`<option value="${esc(v)}" ${FL[k]===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+ $('#ctable').innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap"><h4 style="margin:0">${L.length===RS.cs.length?L.length:L.length+'／'+RS.cs.length} 筆租約</h4><button class="btn" data-new style="margin-left:auto">＋ 新增租約</button>${AUTH?'':'<button class="btn" data-reseed title="清掉修改，回到示意資料">重置示意資料</button>'}</div>
+ <div class="flt">${sel('dist','區域',[['','全部區域'],...ds.map(d=>[d,d+'（'+RS.cs.filter(c=>c.dist===d).length+'）'])])}${sel('type','類型',[['','代管＋包租'],['代管','只看代管'],['包租','只看包租']])}${sel('due','篩選',[['','全部狀態'],['late','逾期未收付'],['in7','7 天內要收租'],['out7','7 天內要匯房東'],['exp','60 天內到期']])}${sel('sort','排序',[['','依建立順序'],['in','收租日：近的先'],['out','匯房東日：近的先'],['end','到期日：近的先']])}${FL.dist||FL.type||FL.due||FL.sort?'<button class="btn" data-flx>清除</button>':''}</div>
+ <table><thead><tr><th>類型</th><th>物件</th><th>房客</th><th>月租</th><th>下次收租</th><th>下次匯房東</th><th>代管費／付房東</th><th>實付房東</th><th>到期</th></tr></thead><tbody>
+ ${L.map(({c,i,o})=>{const dl=daysLeft(c);return `<tr data-c="${c.id}" class="${!draft&&selC===c.id?'sel':''}"><td><span class="pill ${c.type==='代管'?'d':'b'}">${c.type}</span></td><td class="n">${esc(c.dist.replace('區',''))} ${esc(c.addr)}</td><td class="n" style="max-width:120px">${esc(c.tenant)}</td><td class="num">${money(c.rent)}</td><td>${duePill(i)}</td><td>${duePill(o)}</td><td class="num">${c.type==='代管'?(c.feeMode==='once'?'<span class="small">一次性</span>':money(fee(c))):money(c.lrent)}</td><td class="num">${money(toLandlord(c))}</td><td>${dl===null?'':dl<0?'<span class="pill ng">已到期</span>':dl<=60?`<span class="pill exp">剩 ${dl} 天</span>`:esc(c.end)}</td></tr>`}).join('')||'<tr><td colspan="9" class="empty">沒有符合的租約</td></tr>'}</tbody></table>
+ <p class="small" style="margin-top:8px">點一列在右邊編輯。紅色是逾期、黃色是 7 天內；在「2 收租」打勾後，就會換成下一期。</p>`;}
+$('#ctable').addEventListener('change',e=>{const k=e.target.dataset.fl;if(!k)return;FL[k]=e.target.value;store.set('rent_fl',FL);renderCT()});
 function calcHTML(c){const f=fee(c);return `<div><span class="num">${money(c.rent)}</span><span>房客月租</span></div><div><span class="num">${money(c.type==='代管'?f:c.rent-c.lrent)}</span><span>${c.type==='代管'?'代管費（自動）':'每月價差'}</span></div><div><span class="num">${money(toLandlord(c))}</span><span>${c.type==='代管'?'實付房東':'付房東'}</span></div>`}
-const NUMK=['rent','dep','payDay','rate','fixed','lrent','lday'],TXTK=['addr','landlord','tenant'];
+const OPTK=['lday','once'],NUMK=['rent','dep','payDay','rate','fixed','lrent','lday','once'],TXTK=['addr','landlord','tenant'];
 const toNum=v=>{const x=String(v).replace(/[,，\s]/g,'').replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt(0)-65248)).replace(/[^0-9.]/g,'');return x===''?0:+x};
 function renderCF(){if(!cById(selC)&&RS.cs[0])selC=RS.cs[0].id;const c=draft||cById(selC);if(!c){$('#cform').innerHTML='';return}
  const f=fee(c),bs=badDate(c.start),be=badDate(c.end),order=!bs&&!be&&pd(c.end)<=pd(c.start);
- const inp=(k,l,t='text',w='')=>{const num=t==='number';return `<label class="${w}">${l}<input type="${num?'text':t}" ${num?`inputmode="${k==='rate'?'decimal':'numeric'}" autocomplete="off" data-num`:''} data-f="${k}" value="${esc(c[k]??'')}" class="${(k==='start'&&bs)||(k==='end'&&(be||order))?'bad':''}"></label>`};
- $('#cform').innerHTML=`<h4>${draft?'新增租約':'編輯租約'}</h4>
+ const inp=(k,l,t='text',w='')=>{const num=t==='number';return `<label class="${w}">${l}<input type="${num?'text':t}" ${num?`inputmode="${k==='rate'?'decimal':'numeric'}" autocomplete="off" data-num`:''} data-f="${k}" value="${esc(OPTK.includes(k)&&!c[k]?'':c[k]??'')}" placeholder="${k==='lday'&&c.type==='代管'?'空白＝收租後 5 天':''}" class="${(k==='start'&&bs)||(k==='end'&&(be||order))?'bad':''}"></label>`};
+ $('#cform').innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><h4 style="margin:0">${draft?(draft._copy?'複製成新約：填房客和日期':'新增租約'):'編輯租約'}</h4>${draft?'':'<button class="btn" data-dup style="margin-left:auto">複製成新約</button>'}</div>
  <div class="fm">
  <label>類型<select data-f="type"><option ${c.type==='代管'?'selected':''}>代管</option><option ${c.type==='包租'?'selected':''}>包租</option></select></label>
  <label>區<select data-f="dist">${(DIST.includes(c.dist)?DIST:[c.dist,...DIST]).map(d=>`<option ${c.dist===d?'selected':''}>${d}</option>`).join('')}</select></label>
  ${inp('addr','地址（區以後）','text','w')}${inp('landlord','房東')}${inp('tenant','房客')}
  ${inp('rent','月租金','number')}${inp('dep','押金（月）','number')}
  ${inp('start','起租日','date')}${inp('end','到期日','date')}
- ${inp('payDay','每月繳租日','number')}
- ${c.type==='代管'?`<label>代管費算法<select data-f="feeMode"><option value="rate" ${c.feeMode!=='fixed'?'selected':''}>租金 %</option><option value="fixed" ${c.feeMode==='fixed'?'selected':''}>固定金額</option></select></label>${c.feeMode==='fixed'?inp('fixed','代管費（元）','number'):inp('rate','代管費 %（8–10）','number')}`:`${inp('lrent','付房東租金','number')}${inp('lday','每月付房東日','number')}`}
+ ${inp('payDay','房客每月繳租日','number')}${c.type==='代管'?inp('lday','每月匯房東日','number'):''}
+ ${c.type==='代管'?`<label>代管費算法<select data-f="feeMode"><option value="rate" ${c.feeMode!=='fixed'?'selected':''}>租金 %</option><option value="fixed" ${c.feeMode==='fixed'?'selected':''}>固定金額</option><option value="once" ${c.feeMode==='once'?'selected':''}>只收一次性</option></select></label>${c.feeMode==='fixed'?inp('fixed','代管費（元）','number'):c.feeMode==='once'?'<span></span>':inp('rate','代管費 %（8–10）','number')}${inp('once','一次性收費（元）','number')}${inp('onceDate','一次性收費日','date')}`:`${inp('lrent','付房東租金','number')}${inp('lday','每月付房東日','number')}`}
  </div>
  ${bs||be?`<p class="warn" style="margin-top:8px">日期看起來打錯了（年份不在 2015–2040 之間），例如 1902 年。</p>`:''}${order?'<p class="warn" style="margin-top:8px">到期日比起租日還早。</p>':''}
  <div class="calc" id="cfcalc">${calcHTML(c)}</div>
- ${c.note?`<p class="small">備註：${esc(c.note)}</p>`:''}
+ ${c.once?`<p class="small">一次性收費 ${money(c.once)} 元，只算進 ${esc((c.onceDate||c.start||'').slice(0,7))} 當月收入，不從匯給房東的金額扣。</p>`:''}${c.type==='代管'&&c.lday&&(c.lday<c.payDay||c.lday>c.payDay+5)?'<p class="small" style="color:#ffd27a">提醒：匯房東日超過收租後 5 天，和委託管理書第四條「5 日內」不同。</p>':''}${c.note?`<p class="small">備註：${esc(c.note)}</p>`:''}
  <div class="r-acts">${draft?'<button class="btn solid" data-save>建立租約</button><button class="btn" data-cancel>取消</button>':`<span class="small">修改會自動存</span>`}</div>
  ${draft?'':`<div class="glass" style="padding:10px;margin-top:10px;border-radius:12px"><h4>提早解約、重新簽約</h4><p class="small">輸入新起租日：舊約在前一天結束，新約從這天起算一年，繳租日改成新起租日那天。</p><div style="display:flex;gap:6px;margin-top:6px"><input type="date" data-swap value="${esc(swapDate)}"><button class="btn" data-doswap>換約</button></div></div>`}`;}
 function cfInput(e){const t=e.target,k=t.dataset.f;if(!k)return;if(e.isComposing||t._ime)return;const c=draft||cById(selC);
@@ -754,16 +775,20 @@ $('#cform').addEventListener('compositionstart',e=>{e.target._ime=1});
 $('#cform').addEventListener('compositionend',e=>{e.target._ime=0;cfInput({target:e.target,type:'input'})});
 document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('input[data-num]')){t._sel=1;setTimeout(()=>{try{t.select()}catch(_){}},0)}});
 document.addEventListener('mouseup',e=>{const t=e.target;if(t._sel){t._sel=0;e.preventDefault();try{t.select()}catch(_){}}});
-document.addEventListener('focusout',e=>{const t=e.target;if(t.matches&&t.matches('#cform input[data-num]')){const c=draft||cById(selC);if(c&&t.dataset.f)t.value=c[t.dataset.f]??''}});$('#cform').addEventListener('change',e=>{if(e.target.tagName==='SELECT')cfInput(e);if(e.target.dataset.swap!==undefined)swapDate=e.target.value});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.matches&&t.matches('#cform input[data-num]')){const c=draft||cById(selC);if(c&&t.dataset.f)t.value=OPTK.includes(t.dataset.f)&&!c[t.dataset.f]?'':c[t.dataset.f]??''}});$('#cform').addEventListener('change',e=>{if(e.target.tagName==='SELECT')cfInput(e);if(e.target.dataset.swap!==undefined)swapDate=e.target.value});
 $('#p4-1').addEventListener('click',e=>{const t=e.target.closest('button,tr[data-c]');if(!t)return;const d=t.dataset;
  if(d.c){selC=d.c;draft=null}
  else if(d.new!==undefined){draft={id:'C'+Date.now(),type:'代管',dist:DIST[0],addr:'',landlord:'',tenant:'',rent:0,dep:2,start:fd(TODAY),end:fd(new Date(TODAY.getFullYear()+1,TODAY.getMonth(),TODAY.getDate()-1)),payDay:TODAY.getDate(),feeMode:'rate',rate:10,fixed:0,elec:'依台電帳單',water:'房東負擔',bank:''}}
- else if(d.save!==undefined){if(badDate(draft.start)||badDate(draft.end))return;RS.cs.push(draft);selC=draft.id;draft=null;saveRS()}
+ else if(d.flx!==undefined){Object.assign(FL,{dist:'',type:'',due:'',sort:''});store.set('rent_fl',FL)}
+ else if(d.dup!==undefined){const c=cById(selC);if(!c)return;const oe=pd(c.end),ns=oe&&oe>=TODAY?new Date(oe.getFullYear(),oe.getMonth(),oe.getDate()+1):new Date(TODAY);
+  draft={...c,id:'C'+Date.now(),tenant:'',tTel:'',tAddr:'',emg:'',note:'',once:0,onceDate:'',start:fd(ns),end:fd(new Date(ns.getFullYear()+1,ns.getMonth(),ns.getDate()-1)),payDay:ns.getDate(),_copy:1};
+  renderCT();renderCF();$('#cform [data-f="tenant"]').focus();return}
+ else if(d.save!==undefined){if(badDate(draft.start)||badDate(draft.end))return;delete draft._copy;RS.cs.push(draft);Object.assign(FL,{dist:'',type:'',due:''});store.set('rent_fl',FL);selC=draft.id;draft=null;saveRS()}
  else if(d.cancel!==undefined)draft=null;
  else if(d.reseed!==undefined){RS=seed();saveRS();selC='C1';draft=null}
  else if(d.doswap!==undefined){const c=cById(selC),ns=pd(swapDate);if(!c||!ns||badDate(swapDate))return;
   const oldEnd=new Date(ns);oldEnd.setDate(oldEnd.getDate()-1);c.end=fd(oldEnd);c.note='已提早解約，換新約';
-  const n={...c,id:'C'+Date.now(),start:fd(ns),end:fd(new Date(ns.getFullYear()+1,ns.getMonth(),ns.getDate()-1)),payDay:ns.getDate(),note:'由舊約換約，繳租日改每月 '+ns.getDate()+' 日'};RS.cs.push(n);selC=n.id;swapDate='';saveRS()}
+  const n={...c,once:0,onceDate:'',id:'C'+Date.now(),start:fd(ns),end:fd(new Date(ns.getFullYear()+1,ns.getMonth(),ns.getDate()-1)),payDay:ns.getDate(),note:'由舊約換約，繳租日改每月 '+ns.getDate()+' 日'};RS.cs.push(n);selC=n.id;swapDate='';saveRS()}
  else return;renderCT();renderCF();});
 
 /* ---------- 4-2 收租提醒 ---------- */
@@ -786,44 +811,47 @@ $('#calp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
 
 /* ---------- 4-3 一鍵合約 ---------- */
 let docC='C1',docT=0;
-function renderDoc(){const c=cById(docC)||RS.cs[0];if(!c)return;docC=c.id;
- const v=x=>x===''||x==null||x===0?'<mark class="empty">待填</mark>':`<mark>${esc(x)}</mark>`;
- const full='高雄市'+c.dist+c.addr;
- const lease=`<h2>住宅租賃契約書</h2>
- <h5>二、租賃標的</h5><p>門牌：${v(full)}</p>
- <h5>三、租賃期間</h5><p>自 ${v(roc(c.start))} 起至 ${v(roc(c.end))} 止。</p>
- <h5>四、租金約定及支付</h5><p>承租人每月租金為新臺幣 ${v(money(c.rent))} 元整，每期繳納 1 個月租金，於每月 ${v(c.payDay)} 日前支付。</p>
- <h5>五、押金約定及返還</h5><p>押金為 ${v(c.dep)} 個月租金，金額為 ${v(money(c.rent*c.dep))} 元整。</p>
- <h5>六、相關費用</h5><p>水費：${v(c.water)}；電費：${v(c.elec)}。</p>
- <h5>立契約書人</h5><p>出租人：${v(c.landlord)}　承租人：${v(c.tenant)}</p>`;
- const mandate=c.type==='代管'?`<h2>委託管理契約書</h2>
- <p>委託人：${v(c.landlord)}　受託人：${v(RS.company||'（貴公司名稱）')}</p>
- <h5>第一條 租賃標的</h5><p>房屋座落：${v(full)}，使用目的：住家。</p>
- <h5>第二條 委託期間</h5><p>自 ${v(roc(c.start))} 起至 ${v(roc(c.end))} 止。</p>
- <h5>第三條 報酬約定</h5><p>委託人每月支付受託人代管費新臺幣 ${v(money(fee(c)))} 元整${c.feeMode==='fixed'?'':'（租金 '+esc(c.rate)+'%）'}。</p>
- <h5>第四條 委託管理項目</h5><p>代為收取租金，於收取後 5 日內轉帳至委託人帳戶：${v(c.bank)}；每月實付 ${v(money(toLandlord(c)))} 元。</p>`:`<h2>委託管理契約書</h2><p style="color:#6b7471">這筆是<b>包租</b>（二房東轉租），不需要委託管理書；改用「包租契約」，其中付房東租金每月 ${v(money(c.lrent))} 元、每月 ${v(c.lday)} 日支付。</p>`;
- const missing=[c.addr,c.landlord,c.tenant,c.rent,c.start,c.end,c.bank||c.type==='包租'].filter(x=>x===''||x===0||x==null).length;
- $('#docbox').innerHTML=`<div class="dtabs"><button class="chip ${docT===0?'on':''}" data-dt="0">租賃契約</button><button class="chip ${docT===1?'on':''}" data-dt="1">委託管理書</button><button class="btn" data-copy style="margin-left:auto">複製這份內容</button></div><div class="doc" id="doctext">${docT===0?lease:mandate}</div>`;
- $('#docside').innerHTML=`<h4>選租約</h4><div class="vpick">${RS.cs.map(x=>`<button class="${x.id===docC?'on':''}" data-dc="${x.id}"><b>${esc(x.dist.replace('區',''))} ${esc(x.addr)}</b><span class="small">${x.type}・${esc(x.tenant)}</span></button>`).join('')}</div>
- <div class="calc" style="grid-template-columns:1fr 1fr"><div><span class="num">${docT===0?7:5}</span><span>自動帶入欄位</span></div><div><span class="num" style="color:${missing?'var(--ng)':'var(--ok)'}">${missing}</span><span>還沒填</span></div></div>
- <p class="small" id="copymsg">紅底的欄位回到站 4-1 補上。正式版會直接輸出成 Word 或 PDF，用你們原本的合約格式。</p>`;}
+const DX=[['water','水費'],['elec','電費'],['mgmt','管理費（空白＝無）'],['gas','瓦斯費（空白＝無）'],['net','網路費（空白＝無）'],['park','車位（空白＝無）'],['bank','房東收款帳戶'],['lTel','房東電話'],['lAddr','房東通訊地址'],['tTel','房客電話'],['tAddr','房客通訊地址'],['emg','緊急聯絡人／電話']];
+const CX=[['name','公司名稱'],['tax','統一編號'],['reg','登記證字號'],['boss','負責人'],['addr','營業地址'],['tel','聯絡電話'],['mgr','管理人員／證書字號'],['bank','收租銀行'],['acctName','收租戶名'],['acct','收租帳號']];
+const coOf=()=>{RS.co=RS.co||{name:RS.company||''};return RS.co};
+function docHTML(){const c=cById(docC),co=coOf();
+ const v=x=>x===''||x==null||x===0||x==='0'?'<mark class="empty">待填</mark>':`<mark>${esc(x)}</mark>`;
+ const once=c.once?`一次性收費新臺幣 ${v(money(c.once))} 元整`:'';
+ const feeText=c.feeMode==='once'?`委託人應支付受託人${once||'一次性收費新臺幣 '+v('')+' 元整'}，不另收每月代管費。`:`受託人於租賃關係成立時，委託人應支付每月代管費新臺幣 ${v(money(fee(c)))} 元整${c.feeMode==='fixed'?'':'（租金之 '+esc(c.rate)+'%）'}${once?'；另支付'+once:''}。`;
+ const f={full:c.addr?'高雄市'+(c.dist==='待確認'?'':c.dist)+c.addr:'',start:roc(c.start),end:roc(c.end),rent:money(c.rent),depAmt:money(c.rent*c.dep),pay:money(toLandlord(c)),payDay:c.lday?`，每月 ${v(c.lday)} 日匯款`:'',feeText};
+ return docT===0?CONTRACT.lease(c,co,v,f):c.type==='代管'?CONTRACT.mandate(c,co,v,f):`<h2>委託管理契約書</h2><p style="color:#6b7471">這筆是<b>包租</b>（二房東轉租），不需要委託管理書。付房東租金每月 ${v(money(c.lrent))} 元、每月 ${v(c.lday)} 日支付。</p>`}
+function renderDocBox(){const html=docHTML(),n=(html.match(/class="empty"/g)||[]).length;
+ $('#docbox').innerHTML=`<div class="dtabs"><button class="chip ${docT===0?'on':''}" data-dt="0">租賃契約</button><button class="chip ${docT===1?'on':''}" data-dt="1">委託管理書</button><span class="small" style="align-self:center">${n?`還有 ${n} 格空白，列印時會留底線手寫`:'全部帶入完成'}</span><button class="btn" data-copy style="margin-left:auto">複製文字</button><button class="btn solid" data-print>列印／存 PDF</button></div><div class="doc" id="doctext">${html}</div>`}
+function renderDoc(){const c=cById(docC)||RS.cs[0];if(!c)return;docC=c.id;const co=coOf();renderDocBox();
+ $('#docside').innerHTML=`<h4>選租約</h4><select data-dsel aria-label="選租約">${RS.cs.map(x=>`<option value="${x.id}" ${x.id===docC?'selected':''}>${esc(x.dist.replace('區',''))} ${esc(x.addr)}・${x.type}・${esc(x.tenant||'未填房客')}</option>`).join('')}</select>
+ <p class="small" id="copymsg" style="margin:6px 0">地址、租期、租金、押金從「1 租約」自動帶入。下面填一次就存起來，複製新約時會跟著帶。</p>
+ <details open><summary>這份合約的其他內容</summary><div class="fm">${DX.map(([k,l])=>`<label>${l}<input type="text" data-dx="${k}" value="${esc(c[k]||'')}"></label>`).join('')}
+ <label>期滿前任意終止<select data-dx="early"><option ${c.early!=='得'?'selected':''}>不得</option><option ${c.early==='得'?'selected':''}>得</option></select></label><label>公證<select data-dx="notary"><option ${c.notary!=='同意'?'selected':''}>不同意</option><option ${c.notary==='同意'?'selected':''}>同意</option></select></label>
+ <label class="w">其他約定<textarea data-dx="other" rows="3" placeholder="例如：租賃期間不得養寵物">${esc(c.other||'')}</textarea></label></div></details>
+ <details ${co.name?'':'open'}><summary>公司資料（填一次，每份合約都帶入）</summary><div class="fm">${CX.map(([k,l])=>`<label>${l}<input type="text" data-co="${k}" value="${esc(co[k]||'')}"></label>`).join('')}</div></details>`;}
+function docIn(e){const t=e.target;if(e.isComposing||t._ime)return;if(t.dataset.dsel!==undefined){docC=t.value;renderDoc();return}
+ if(t.dataset.dx)cById(docC)[t.dataset.dx]=t.value;else if(t.dataset.co)coOf()[t.dataset.co]=t.value;else return;saveRS();const y=$('#doctext')?.scrollTop||0,by=$('#docbox').scrollTop;renderDocBox();$('#doctext').scrollTop=y;$('#docbox').scrollTop=by}
+$('#docside').addEventListener('input',docIn);$('#docside').addEventListener('compositionstart',e=>{e.target._ime=1});$('#docside').addEventListener('compositionend',e=>{e.target._ime=0;docIn({target:e.target})});
+function printDoc(){const o=document.getElementById('prf');if(o)o.remove();const f=document.createElement('iframe');f.id='prf';f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';document.body.appendChild(f);
+ const c=cById(docC),d=f.contentDocument;d.open();d.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>${docT===0?'租賃契約':'委託管理書'}_${esc(c.addr)}_${esc(c.tenant)}</title><style>@page{size:A4;margin:18mm 17mm}body{font:12pt/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:#000}h2{text-align:center;font-size:18pt;letter-spacing:.2em;margin:0 0 10pt}h5{font-size:12pt;margin:10pt 0 2pt;break-after:avoid}p{margin:0 0 3pt;text-align:justify;orphans:2;widows:2}mark{background:none;font-weight:700}mark.empty{color:transparent;border-bottom:1px solid #000;padding:0 28pt 0 0}.sign{display:grid;grid-template-columns:1fr 1fr;gap:18pt;break-inside:avoid;margin-top:6pt}.sign p{text-align:left;margin-bottom:9pt}.sign mark.empty{display:inline-block;min-width:42mm;height:1.3em;vertical-align:bottom;overflow:hidden}.dt{text-align:center;margin-top:18pt}</style></head><body>${docHTML()}</body></html>`);d.close();
+ setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print()},300)}
 $('#p4-3').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.dt)docT=+d.dt;else if(d.dc)docC=d.dc;
- else if(d.copy!==undefined){navigator.clipboard.writeText($('#doctext').innerText).then(()=>{$('#copymsg').textContent='已複製，可以貼到 Word 或 LINE。'}).catch(()=>{$('#copymsg').textContent='瀏覽器不允許複製。'});return}else return;renderDoc();});
+ if(d.dt){docT=+d.dt;renderDocBox()}else if(d.print!==undefined)printDoc();
+ else if(d.copy!==undefined)navigator.clipboard.writeText($('#doctext').innerText).then(()=>{$('#copymsg').textContent='已複製，可以貼到 Word 或 LINE。'}).catch(()=>{$('#copymsg').textContent='瀏覽器不允許複製。'})});
 
 /* ---------- 4-4 收支對帳 ---------- */
-let ledM=ym(TODAY),ledAdd={cid:'C6',k:'電費',a:''},ledView='m';
+let ledM=ym(TODAY),ledAdd={cid:'C6',k:'電費',a:'',io:'out',d:'',memo:''},ledView='m';
 function ledMonths(){const st=RS.cs.map(c=>pd(c.start)).filter(Boolean).sort((x,y)=>x-y)[0];const a=[];for(let i=-11;i<=0;i++){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+i,1);if(st&&d<new Date(st.getFullYear(),st.getMonth(),1))continue;a.push(ym(d))}return a.length?a:[ym(TODAY)]}
-function monthSum(m){const [y,mm]=m.split('-').map(Number);const ev=monthEvents(y,mm-1);const o={rent:0,fee:0,toLL:0,llRent:0,exp:0};
+function monthSum(m){const [y,mm]=m.split('-').map(Number);const ev=monthEvents(y,mm-1);const o={rent:0,fee:0,once:0,inc:0,toLL:0,llRent:0,exp:0};
  ev.forEach(x=>{if(x.kind==='in'){o.rent+=x.amt;if(x.c.type==='代管')o.fee+=fee(x.c)}else{if(x.c.type==='代管')o.toLL+=x.amt;else o.llRent+=x.amt}});
- ledRows(m).forEach(r=>{if(r.a<0&&!/租金/.test(r.k))o.exp+=-r.a});
- o.spread=ev.filter(x=>x.c.type==='包租').reduce((s,x)=>s+(x.kind==='in'?x.amt:-x.amt),0);o.net=o.fee+o.spread-o.exp;return o}
+ ledRows(m).forEach(r=>{if(r.once)o.once+=r.a;else if(r.li!=null&&r.a>0)o.inc+=r.a;else if(r.a<0&&r.k!=='付房東租金')o.exp+=-r.a});
+ o.spread=ev.filter(x=>x.c.type==='包租').reduce((s,x)=>s+(x.kind==='in'?x.amt:-x.amt),0);o.net=o.fee+o.once+o.spread+o.inc-o.exp;return o}
 function cName(c){return c?(c.dist.replace('區','')+' '+c.addr):''}
 function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,ng)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=ok;sc.onerror=ng;document.head.appendChild(sc)})}
 async function exportXLSX(){try{await loadXLSX()}catch(e){alert('Excel 元件載入失敗，請確認網路後再試');return}
  const ms=ledMonths(),wb=XLSX.utils.book_new();
- const s1=[['月份','房客租金合計','代管費合計','匯給房東合計（代管）','付房東租金（包租）','包租價差','其他支出','淨收入（代管費＋價差－支出）']].concat(ms.map(m=>{const o=monthSum(m);return [m,o.rent,o.fee,o.toLL,o.llRent,o.spread,o.exp,o.net]}));
- const tot=['合計'];for(let i=1;i<8;i++)tot.push(s1.slice(1).reduce((s,r)=>s+r[i],0));s1.push(tot);
+ const s1=[['月份','房客租金合計','每月代管費合計','一次性收費','匯給房東合計（代管）','付房東租金（包租）','包租價差','其他收入','其他支出','淨收入']].concat(ms.map(m=>{const o=monthSum(m);return [m,o.rent,o.fee,o.once,o.toLL,o.llRent,o.spread,o.inc,o.exp,o.net]}));
+ const tot=['合計'];for(let i=1;i<10;i++)tot.push(s1.slice(1).reduce((s,r)=>s+r[i],0));s1.push(tot);
  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(s1),'每月總表');
  const grid=(fn)=>[['類型','物件','房東','房客'].concat(ms)].concat(RS.cs.map(c=>[c.type,cName(c),c.landlord||'',c.tenant||''].concat(ms.map(m=>{const [y,mm]=m.split('-').map(Number);const ev=monthEvents(y,mm-1).filter(x=>x.c.id===c.id);return fn(c,ev)}))));
  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(grid((c,ev)=>ev.filter(x=>x.kind==='in').reduce((s,x)=>s+x.amt,0))),'各物件租金');
@@ -833,11 +861,12 @@ async function exportXLSX(){try{await loadXLSX()}catch(e){alert('Excel 元件載
  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(det),'收支明細');
  const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'}),url=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=url;a.download='租金代管對帳_'+ms[0]+'至'+ms[ms.length-1]+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1500)}
 function renderSum(){const ms=ledMonths();const rows=ms.map(m=>[m,monthSum(m)]);const T=k=>rows.reduce((s,r)=>s+r[1][k],0);
- return `<div class="tblwrap" style="overflow:auto"><table class="lg"><thead><tr><th>月份</th><th style="text-align:right">房客租金</th><th style="text-align:right">代管費</th><th style="text-align:right">匯給房東</th><th style="text-align:right">付房東（包租）</th><th style="text-align:right">支出</th><th style="text-align:right">淨收入</th></tr></thead><tbody>${rows.map(([m,o])=>`<tr><td>${m}</td><td class="num" style="text-align:right">${money(o.rent)}</td><td class="num pos" style="text-align:right">${money(o.fee)}</td><td class="num" style="text-align:right">${money(o.toLL)}</td><td class="num" style="text-align:right">${money(o.llRent)}</td><td class="num neg" style="text-align:right">${money(o.exp)}</td><td class="num" style="text-align:right">${money(o.net)}</td></tr>`).join('')}<tr style="font-weight:900"><td>合計</td><td class="num" style="text-align:right">${money(T('rent'))}</td><td class="num pos" style="text-align:right">${money(T('fee'))}</td><td class="num" style="text-align:right">${money(T('toLL'))}</td><td class="num" style="text-align:right">${money(T('llRent'))}</td><td class="num neg" style="text-align:right">${money(T('exp'))}</td><td class="num" style="text-align:right">${money(T('net'))}</td></tr></tbody></table></div><p class="small" style="margin-top:6px">淨收入＝代管費＋包租價差－其他支出（修繕、水電等）。</p>`}
+ return `<div class="tblwrap" style="overflow:auto"><table class="lg"><thead><tr><th>月份</th><th style="text-align:right">房客租金</th><th style="text-align:right">代管費</th><th style="text-align:right">一次性</th><th style="text-align:right">匯給房東</th><th style="text-align:right">付房東（包租）</th><th style="text-align:right">其他收入</th><th style="text-align:right">支出</th><th style="text-align:right">淨收入</th></tr></thead><tbody>${rows.map(([m,o])=>`<tr><td>${m}</td><td class="num" style="text-align:right">${money(o.rent)}</td><td class="num pos" style="text-align:right">${money(o.fee)}</td><td class="num pos" style="text-align:right">${money(o.once)}</td><td class="num" style="text-align:right">${money(o.toLL)}</td><td class="num" style="text-align:right">${money(o.llRent)}</td><td class="num pos" style="text-align:right">${money(o.inc)}</td><td class="num neg" style="text-align:right">${money(o.exp)}</td><td class="num" style="text-align:right">${money(o.net)}</td></tr>`).join('')}<tr style="font-weight:900"><td>合計</td><td class="num" style="text-align:right">${money(T('rent'))}</td><td class="num pos" style="text-align:right">${money(T('fee'))}</td><td class="num pos" style="text-align:right">${money(T('once'))}</td><td class="num" style="text-align:right">${money(T('toLL'))}</td><td class="num" style="text-align:right">${money(T('llRent'))}</td><td class="num pos" style="text-align:right">${money(T('inc'))}</td><td class="num neg" style="text-align:right">${money(T('exp'))}</td><td class="num" style="text-align:right">${money(T('net'))}</td></tr></tbody></table></div><p class="small" style="margin-top:6px">淨收入＝代管費＋一次性收費＋包租價差＋其他收入－支出。</p>`}
 function ledRows(m){const [y,mm]=m.split('-').map(Number);const ev=monthEvents(y,mm-1);const rows=[];
  ev.forEach(x=>{if(x.c.type==='包租')rows.push({d:fd(x.d),cid:x.c.id,k:x.kind==='in'?'房客租金':'付房東租金',a:x.kind==='in'?x.amt:-x.amt,done:x.done});
-  else if(x.kind==='in')rows.push({d:fd(x.d),cid:x.c.id,k:'代管費收入',a:fee(x.c),done:x.done});});
- RS.led.filter(l=>l.d.startsWith(m)).forEach(l=>rows.push({d:l.d,cid:l.cid,k:l.k,a:-l.a,done:true,li:RS.led.indexOf(l)}));
+  else if(x.kind==='in'&&fee(x.c))rows.push({d:fd(x.d),cid:x.c.id,k:'代管費收入',a:fee(x.c),done:x.done});});
+ RS.cs.forEach(c=>{const od=c.onceDate||c.start||'';if(c.type==='代管'&&c.once&&od.startsWith(m))rows.push({d:od,cid:c.id,k:'一次性收費',a:+c.once,once:1,done:pd(od)<=TODAY})});
+ RS.led.filter(l=>l.d.startsWith(m)).forEach(l=>rows.push({d:l.d,cid:l.cid,k:l.k,a:l.io==='in'?l.a:-l.a,done:true,li:RS.led.indexOf(l),note:l.memo||''}));
  RS.tk.filter(t=>t.st>=2&&t.cost&&(t.dd||t.d).startsWith(m)).forEach(t=>{const c=cById(t.cid);rows.push({d:t.dd||t.d,cid:t.cid,k:'修繕：'+t.desc,a:c&&c.type==='包租'?-t.cost:0,done:true,note:c&&c.type==='代管'?'代管物件，由房東負擔':''})});
  return rows.sort((a,b)=>a.d<b.d?-1:1);}
 function renderLed(){const rows=ledRows(ledM);const per={};
@@ -849,14 +878,14 @@ function renderLed(){const rows=ledRows(ledM);const per={};
  const mx=Math.max(1,...Object.values(per).map(p=>Math.max(p.i,p.o)));
  $('#ledside').innerHTML=`<h4>${ledM.replace('-',' 年 ')} 月</h4><div class="calc"><div><span class="num" style="color:var(--ok)">${money(ti)}</span><span>收入</span></div><div><span class="num" style="color:var(--copper)">${money(to)}</span><span>支出</span></div><div><span class="num">${money(ti-to)}</span><span>淨額</span></div></div>
  <h4>每個物件</h4><div class="bars">${Object.entries(per).map(([id,p])=>{const c=cById(id);return `<div class="br"><span class="n" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c?c.dist.replace('區','')+' '+c.addr:id)}</span><span><span class="tr" style="display:block;margin-bottom:2px"><i style="width:${p.i/mx*100}%"></i></span><span class="tr" style="display:block"><i class="o" style="width:${p.o/mx*100}%"></i></span></span><span class="num" style="text-align:right">${money(p.i-p.o)}</span></div>`}).join('')}</div>
- <h4 style="margin-top:12px">記一筆支出</h4><div class="fm"><label class="w">物件<select data-la="cid">${RS.cs.map(c=>`<option value="${c.id}" ${ledAdd.cid===c.id?'selected':''}>${esc(c.dist.replace('區','')+' '+c.addr)}</option>`).join('')}</select></label>
- <label>項目<select data-la="k">${['電費','水費','網路費','瓦斯費','監視器','清潔費','其他'].map(k=>`<option ${ledAdd.k===k?'selected':''}>${k}</option>`).join('')}</select></label><label>金額<input type="text" inputmode="numeric" autocomplete="off" data-num data-la="a" value="${esc(ledAdd.a)}" placeholder="例如 948"></label></div>
- <div class="r-acts"><button class="btn solid" data-ladd>加入 ${ledM.slice(5)} 月</button></div><p class="small" style="margin-top:6px">藍條是收入、銅條是支出。修繕完工的費用會從站 4-5 自動帶進來。</p>`;}
+ <h4 style="margin-top:12px">記一筆</h4><div class="io"><button class="${ledAdd.io==='in'?'on in':''}" data-io="in">收入</button><button class="${ledAdd.io!=='in'?'on':''}" data-io="out">支出</button></div><div class="fm"><label class="w">物件<select data-la="cid">${RS.cs.map(c=>`<option value="${c.id}" ${ledAdd.cid===c.id?'selected':''}>${esc(c.dist.replace('區','')+' '+c.addr)}</option>`).join('')}</select></label>
+ <label>項目<select data-la="k">${['電費','水費','網路費','瓦斯費','管理費','修繕','承攬業務費用','監視器','清潔費','其他'].map(k=>`<option ${ledAdd.k===k?'selected':''}>${k}</option>`).join('')}</select></label><label>金額<input type="text" inputmode="numeric" autocomplete="off" data-num data-la="a" value="${esc(ledAdd.a)}" placeholder="例如 948"></label><label>日期<input type="date" data-la="d" value="${esc(ledAdd.d||(ledM===ym(TODAY)?fd(TODAY):ledM+'-01'))}"></label><label>備註<input type="text" data-la="memo" value="${esc(ledAdd.memo)}" placeholder="可不填"></label></div>
+ <div class="r-acts"><button class="btn solid" data-ladd>加入這筆${ledAdd.io==='in'?'收入':'支出'}</button></div><p class="small" style="margin-top:6px">藍條是收入、銅條是支出。修繕完工的費用會從站 4-5 自動帶進來。</p>`;}
 $('#p4-4').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.xlsx!==undefined){exportXLSX();return}if(d.lv){ledView='s'}else if(d.lm){ledM=d.lm;ledView='m'}else if(d.del!==undefined){RS.led.splice(+d.del,1);saveRS()}
- else if(d.ladd!==undefined){const a=toNum(ledAdd.a);if(!a)return;if(!cById(ledAdd.cid))ledAdd.cid=RS.cs[0].id;const day=ledM===ym(TODAY)?fd(TODAY):ledM+'-28';RS.led.push({d:day,cid:ledAdd.cid,k:ledAdd.k,a});ledAdd.a='';saveRS()}else return;renderLed();});
+ if(d.xlsx!==undefined){exportXLSX();return}if(d.io){ledAdd.io=d.io;renderLed();return}if(d.lv){ledView='s'}else if(d.lm){ledM=d.lm;ledView='m';ledAdd.d=''}else if(d.del!==undefined){RS.led.splice(+d.del,1);saveRS()}
+ else if(d.ladd!==undefined){const a=toNum(ledAdd.a);if(!a)return;if(!cById(ledAdd.cid))ledAdd.cid=RS.cs[0].id;const day=pd(ledAdd.d)?ledAdd.d:ledM===ym(TODAY)?fd(TODAY):ledM+'-01';RS.led.push({d:day,cid:ledAdd.cid,k:ledAdd.k,a,io:ledAdd.io,memo:ledAdd.memo});ledM=day.slice(0,7);ledView='m';ledAdd.d='';ledAdd.memo='';ledAdd.a='';saveRS()}else return;renderLed();});
 $('#p4-4').addEventListener('change',e=>{const k=e.target.dataset.la;if(k){ledAdd[k]=e.target.value}});
-$('#p4-4').addEventListener('input',e=>{const k=e.target.dataset.la;if(k==='a'){ledAdd.a=e.target.value}});
+$('#p4-4').addEventListener('input',e=>{const k=e.target.dataset.la;if(k){ledAdd[k]=e.target.value}});
 
 /* ---------- 4-5 修繕派工 ---------- */
 const TST=['報修','已派工','完工','已請款'];
