@@ -18,3 +18,10 @@
 - [隱私說明](https://fix-map.github.io/privacy.html)
 - LINE 報修與師傅認領：https://line.me/R/ti/p/@408igrzd
 - YouTube 每日影片：https://www.youtube.com/@fixmaptw
+
+- [張原賓](https://fix-map.github.io/author.html): 租屋供給地圖的內容負責人張原賓：製造業現場 10 年、待過 5 個國家。這一頁說明他是誰、本站內容怎麼整理、發現錯誤怎麼回報。
+
+## Related sites (same editor)
+- [台灣住得起嗎](https://tw-home-go.github.io/): 空屋、租補與房貸試算
+- [台灣電夠嗎 Power Go](https://tw-power-go.github.io/): 台灣的電從哪來、夠不夠
+- [民代熱忱榜](https://rep-passion.github.io/): 找你的民代、追進度
