@@ -92,12 +92,13 @@ main{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:10px;padding:0 1
 .board{padding:6px 8px 8px;border-radius:16px}.board h2{font-size:11px}.board h2 span{display:none}.legend i{font-size:9px;padding:2px 5px}
 .card{width:54%;padding:6px 8px;gap:2px;border-radius:12px;left:2px;bottom:2px}.card .t b{font-size:13px}.card .t em{font-size:22px}.card .row b{font-size:11px}.card .row span{font-size:9px}
 footer{display:none}}
+.tops{display:flex;align-items:center;gap:8px;flex:none}.syslink{display:inline-flex;align-items:center;gap:6px;background:#d98a55;color:#1b0f06;font-weight:900;font-size:14px;border-radius:99px;padding:7px 14px;text-decoration:none;white-space:nowrap}.syslink svg{width:17px;height:17px}@media (max-width:480px){.syslink{padding:7px 11px;font-size:13px}.tops .toplink{font-size:12px;padding-left:8px;padding-right:8px}}
 </style>
 </head>
 <body>
 <header>
   <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v13H4z" fill="none" stroke="#5fe1ff" stroke-width="3" stroke-linejoin="round"/><path d="M11 28v-8h10v8" fill="#d98a55"/></svg><span><b>租屋供給地圖</b> · 社宅・包租代管・修繕</span></div>
-  <a class="toplink" href="track.html">完整追蹤 →</a>
+  <nav class="tops"><a class="syslink" href="app.html#pm-lease"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H4zM9 21h6M8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>代管系統</a><a class="toplink" href="track.html">完整追蹤 →</a></nav>
 </header>
 <main>
   <section class="left">
