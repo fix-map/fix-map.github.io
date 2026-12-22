@@ -78,10 +78,27 @@
    "topic": "縣市接住率 8.9（社宅 0.3／包租代管 8.7）",
    "short": "https://youtube.com/shorts/SkwM3IaKQKk",
    "article": "https://fix-map.github.io/a/tainan-shezhai.html"
+  },
+  {
+   "date": "2026-12-22",
+   "county": "高雄市",
+   "topic": "房東加入包租代管划算嗎（稅 82,080→0、補助、代價）",
+   "short": "https://youtube.com/shorts/-IyGkJxZizg",
+   "article": "https://fix-map.github.io/a/kaohsiung-baozu.html"
   }
  ],
  "topics_plan": "題目輪流：縣市接住率（a/<縣市>-*.html）、社宅與包租代管進度（a/）、高雄修繕「區×問題」（q/）。下一題見 next_topic",
- "queue": [],
+ "queue": [
+  {
+   "what": "確認 -IyGkJxZizg 的 Jazz In Paris 音訊軌（重開編輯器）"
+  },
+  {
+   "what": "a/kaohsiung-baozu.html 要求建立索引（12/22 配額滿）"
+  },
+  {
+   "what": "結論補寫 q/qianzhen-reshuiqi.html、q/zuoying-lengqi.html（第二十六節，12/22 沒做）"
+  }
+ ],
  "music_used": [
   {
    "date": "2026-12-15",
@@ -152,6 +169,13 @@
    "style": "輕快",
    "note": "01:55 儲存並看到「編輯的影片正在處理中」；下一趟重開確認；12/21 12:15 重開編輯器：音訊軌有完整波形（歌名在編輯器讀不到，以 01:55 儲存紀錄為準）",
    "confirmed": true
+  },
+  {
+   "date": "2026-12-22",
+   "video": "-IyGkJxZizg",
+   "track": "Jazz In Paris",
+   "style": "輕快",
+   "note": "14:20 儲存並看到「編輯的影片正在處理中」；下一趟重開確認"
   }
  ],
  "music_missing": 0,
@@ -307,15 +331,40 @@
    "yt_views_28d": 409,
    "yt_watch_hours_28d": 0.5,
    "line_sheet": "認領、需求、訊息紀錄都只有標題列（0 筆）",
-   "api_claims": 0
+   "api_claims": 0,
+   "site_visits_final": 11
+  },
+  "2026-12-22": {
+   "asof": "2026-12-22 14:00",
+   "site_visits": "3（13:55 讀取，當天還沒結束）",
+   "site_visits_yesterday": 11,
+   "claimed": 0,
+   "api_claims": 0,
+   "yt_views_total": 947,
+   "yt_views_note": "Studio 影片清單 475+59+6+244+1+25+28+6+41+62",
+   "yt_subs": 1,
+   "yt_comments": 0,
+   "yt_top": {
+    "id": "SkwM3IaKQKk",
+    "views": 475,
+    "avg_viewed_pct": 65.3
+   },
+   "yt_views_28d": 411,
+   "yt_watch_hours_28d": 0.5,
+   "sc_impressions": 14,
+   "sc_clicks": 0,
+   "sc_pos": 9.6,
+   "sc_range": "28 天，資料到 2026-12-20",
+   "sc_pages": "只有首頁有曝光（14）；文章 0；Google 已編入 4 頁",
+   "trend": "網站 31→4→13→9→4→9→11→(3 進行中)（12/15–12/22）；還不滿 7＋7 天；YT 單日看 SkwM3IaKQKk 1 支就 475"
   }
  },
  "gate": {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "rule": "網站每天 ≥1,000 連續 7 天，或 YT 網站各 ≥1,000 連續 7 天，或單片 ≥10,000",
   "site_days_over_1000": 0,
-  "site_yesterday": 9,
-  "yt_top_single": 244,
+  "site_yesterday": 11,
+  "yt_top_single": 475,
   "passed": false
  },
  "money": {
@@ -421,6 +470,15 @@
    "slot": "12:00（第二趟，準時 12:02）",
    "ok": true,
    "note": "今天的文章（台南社宅夠嗎）與 Shorts SkwM3IaKQKk 已由 01:34 那趟完成並算 12/21，這趟不重複發；清 queue（音樂確認、台南索引）、收互動、讀數字、改一件事"
+  },
+  {
+   "d": "2026-12-22",
+   "slot": "12:00（排程延到 13:55 才執行）",
+   "ok": true,
+   "article": "https://fix-map.github.io/a/kaohsiung-baozu.html",
+   "short": "https://youtube.com/shorts/-IyGkJxZizg",
+   "music": "Jazz In Paris（已送出處理中，下一趟重開確認）",
+   "note": "三件齊"
   }
  ],
  "log": [
@@ -503,15 +561,23 @@
    "next": "12/22 高雄 10.9 房東角度、背景 A 照片；鳳山滿 7 天仍 0 曝光（Google 只認得首頁）→ 照第十七節換主題前先看是否被收錄；結論再補前鎮、左營 2 篇並套橫式修正",
    "fix": "改一件事：舊文章（鳳山、苓雅）在 667×375 橫式手機第 3–5 站內容被切掉（改前 10 處、改後 0 處），結尾加一句結論；並第一次把全站 10 個網址送 IndexNow（改前 Bing 0 個網址被通知）。影片：Xi91 仁武漏水 24 小時 0 次、台中 OFD0 4 次；前三名仍是洗澡頭暈 244、鳳山漏水 62、天花板 4 步 40——安全痛點題遠勝政策題，明天高雄篇開頭要放房東或房客會痛的一句，不只放數字",
    "reviewers": "看的人：上班族 A1 標明名單限高雄、A2 加租屋前問清楚誰修；房東 B1 結論要有房東的角色（看租約修繕條款）、B2 包租代管由業者找師傅。採用：無（文章標題已寫鳳山、苓雅；B1、B2 要查官方來源，留給 12/22 高雄房東篇）"
+  },
+  {
+   "d": "2026-12-22",
+   "done": "互動 0（YT 留言 0、API 認領 0）；三方辯論 2 輪定案；文章「高雄房東加入包租代管划算嗎？」上線＋a/ 目錄、sitemap、llms、data.js（首頁地圖點高雄出現文章）、追蹤頁高雄列加文章連結、3-2 加押金信託紀錄；7 個檔 git blob SHA 線上比對一致；Shorts -IyGkJxZizg 公開＋Jazz In Paris；IndexNow 1 個",
+   "stuck": "Search Console 要求建立索引超過配額；Gemini 第 2 輪回答只出一半；背景輪測今天輪到 A 照片，但照片要從電腦 Downloads 取、這趟沒有連接資料夾，改用 B；check_site.py／check_phone.py 不在工作區，臨時用 6 種螢幕檢查",
+   "next": "確認音樂；送高雄文章索引；12/23 修繕題（避開鳳山漏水）",
+   "fix": "改一件事：高雄在首頁地圖卡、追蹤頁 1-2 原本沒有文章連結（改前有文章的縣市 2 個、改後 3 個），追蹤頁 3-2 業者與風險加高雄押金信託（改前 1 筆紀錄、改後 2 筆）。影片：台南 SkwM3IaKQKk 約 1 天 475 次、平均觀看 65.3%，第一次贏過安全題（洗澡頭暈 244）——大數字紅字＋地圖 B 開頭有效，今天高雄沿用『82,080 劃掉→0』大數字開頭。鳳山漏水文章滿 7 天 0 曝光標 🔴（Google 只收首頁等 4 頁）",
+   "reviewers": "看的人：上班族 A1 加租客角度、A2 補台中或全國對照與查房源管道；房東 B1 開頭『看你要的是什麼』太抽象、要直接給判斷、B2 用例子算實際多留多少並列申請步驟。採用：B1（第一段改成直接結論）。沒採用：A1、A2（這篇是房東篇，租客角度留給下一篇）、B2（實際收益要知道受理上限與業者費用，查不到官方數字）"
   }
  ],
  "article_template": "ops/article_gen.py（12/17 起區名、標題、日期都集中在最上面改；目錄要保留舊文章並加新的一列）",
  "next_topic": {
-  "file": "a/kaohsiung-*.html",
-  "note": "12/22 高雄 10.9，高雄房東角度（包租代管對房東的條件要查官方來源）；背景輪測雙日 A 照片；12/22 鳳山滿 7 天看曝光",
+  "file": "q/ 修繕或 a/ 縣市",
+  "note": "12/23 照輪流做高雄修繕「區×問題」，但不要鳳山漏水（🔴）；可做『租屋東西壞了誰付』接房東篇。台南 SkwM3IaKQKk 1 天 475 次、平均觀看 65%：大數字 0.3 紅字＋地圖 B 有效，下一支縣市題（新北 23.5 或桃園 29.6）照這個開頭",
   "prev": {
-   "county": "台南市",
-   "file": "a/tainan-shezhai.html"
+   "county": "高雄市",
+   "file": "a/kaohsiung-baozu.html"
   }
  },
  "videos": [
@@ -523,7 +589,7 @@
    "style_note": "問句開頭＋蜂巢地圖（V6 之前）",
    "views_24h": null,
    "views_7d": null,
-   "asof": "2026-12-21 12:10（Studio 影片清單）",
+   "asof": "2026-12-22 14:00（Studio 影片清單）",
    "views_now": 62
   },
   {
@@ -533,9 +599,9 @@
    "style": "—",
    "style_note": "步驟教學（V6 之前）",
    "views_24h": null,
-   "views_now": 40,
+   "views_now": 41,
    "views_7d": null,
-   "asof": "2026-12-21 12:10（Studio 影片清單）"
+   "asof": "2026-12-22 14:00（Studio 影片清單）"
   },
   {
    "d": "2026-12-15",
@@ -546,7 +612,7 @@
    "views_24h": null,
    "views_now": 6,
    "views_7d": null,
-   "asof": "2026-12-21 12:10（Studio 影片清單）"
+   "asof": "2026-12-22 14:00（Studio 影片清單）"
   },
   {
    "d": "2026-12-16",
@@ -558,7 +624,7 @@
    "views_24h": 29,
    "views_7d": null,
    "views_now": 28,
-   "asof": "2026-12-21 12:10（Studio 影片清單）"
+   "asof": "2026-12-22 14:00（Studio 影片清單）"
   },
   {
    "d": "2026-12-16",
@@ -570,7 +636,7 @@
    "views_24h": null,
    "views_7d": null,
    "views_now": 25,
-   "asof": "2026-12-21 12:10（Studio 影片清單）"
+   "asof": "2026-12-22 14:00（Studio 影片清單）"
   },
   {
    "d": "2026-12-17",
@@ -582,7 +648,7 @@
    "views_24h": null,
    "views_7d": null,
    "views_now": 1,
-   "asof": "2026-12-21 12:10（Studio 影片清單）"
+   "asof": "2026-12-22 14:00（Studio 影片清單）"
   },
   {
    "d": "2026-12-17",
@@ -594,7 +660,7 @@
    "views_24h": null,
    "views_7d": null,
    "views_now": 244,
-   "asof": "2026-12-21 12:10（Studio 影片清單）",
+   "asof": "2026-12-22 14:00（Studio 影片清單）",
    "views_48h_approx": 243
   },
   {
@@ -636,8 +702,8 @@
    },
    "views_24h": 4,
    "views_7d": null,
-   "views_now": 4,
-   "asof": "2026-12-21 12:10（Studio 影片清單）"
+   "views_now": 6,
+   "asof": "2026-12-22 14:00（Studio 影片清單）"
   },
   {
    "d": "2026-12-20",
@@ -677,8 +743,8 @@
    },
    "views_24h": 0,
    "views_7d": null,
-   "views_now": 0,
-   "asof": "2026-12-21 12:10（Studio 影片清單）"
+   "views_now": 59,
+   "asof": "2026-12-22 14:00（Studio 影片清單）"
   },
   {
    "d": "2026-12-21",
@@ -718,10 +784,50 @@
     ],
     "note": "上傳時看到「檢查完畢，未發現任何問題」與「影片已發布」"
    },
+   "views_24h": 475,
+   "views_7d": null,
+   "views_now": 475,
+   "asof": "2026-12-22 14:00（Studio 影片清單）",
+   "avg_viewed_pct": 65.3
+  },
+  {
+   "d": "2026-12-22",
+   "id": "-IyGkJxZizg",
+   "url": "https://youtube.com/shorts/-IyGkJxZizg",
+   "topic": "高雄房東加入包租代管划算嗎",
+   "style_note": "背景 B 深色地圖（輪測排雙日 A 照片，但照片要從使用者電腦 Downloads 取、這趟沒有連接資料夾，改用 B）：第 0 秒「高雄房東：這筆稅可以是 0」＋台灣地圖高雄發紅光＋82,080 劃掉→0；三種租法卡、補助清單、代價、100 格 10.9、片尾點頭像；16.5 秒",
+   "bg": "B",
+   "published": "約 14:15",
+   "title": "高雄房東加入包租代管划算嗎？月租 1.2 萬，這筆稅從 82,080 變 0",
+   "tags": [
+    "高雄房東",
+    "包租代管",
+    "公益出租人",
+    "高雄租屋",
+    "社會住宅"
+   ],
+   "category": "DIY 教學與生活風格（頻道預設）",
+   "music": "Jazz In Paris（14:20 儲存並看到「編輯的影片正在處理中」；下一趟重開確認）",
+   "check7": {
+    "ok": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "miss": [
+     {
+      "n": 7,
+      "why": "頻道自己影片 0 留言；回留言由「YT 留言自動回覆」排程做"
+     }
+    ],
+    "note": "上傳看到「檢查完畢，未發現任何問題」與「影片已發布」；第 4 點依 V7.8 只看居住國家與語言"
+   },
    "views_24h": null,
    "views_7d": null,
-   "views_now": 0,
-   "asof": "2026-12-21 12:10（Studio 影片清單）"
+   "views_now": 0
   }
  ],
  "articles": [
@@ -737,11 +843,12 @@
    "impr": 0,
    "clicks": 0,
    "pos": null,
-   "tag": "⚪",
+   "tag": "🔴",
    "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
    "index": "12/18 已要求建立索引（送出成功）",
    "conclusion": "2026-12-21 加文章結尾結論（總則第二十六節）",
-   "indexnow": "2026-12-21"
+   "indexnow": "2026-12-21",
+   "red": "2026-12-22 滿 7 天 0 曝光（Search Console 只有首頁有曝光、已編入 4 頁）；照第十七節：鳳山漏水不再往下寫，文章保留"
   },
   {
    "title": "苓雅跳電找誰？",
@@ -756,7 +863,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
    "index": "12/18 已要求建立索引（送出成功）",
    "conclusion": "2026-12-21 加文章結尾結論（總則第二十六節）",
    "indexnow": "2026-12-21"
@@ -774,7 +881,7 @@
     "zLto_RcO-gQ",
     "CaRiHo2lJCE"
    ],
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
    "index": "12/18 已要求建立索引（送出成功）",
    "indexnow": "2026-12-21"
   },
@@ -788,7 +895,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
    "debate": {
     "d": "2026-12-18",
     "ais": [
@@ -852,7 +959,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
    "debate": {
     "d": "2026-12-19",
     "ais": [
@@ -910,7 +1017,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
    "index": "12/20 已要求建立索引",
    "debate": {
     "d": "2026-12-20",
@@ -975,7 +1082,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
    "index": "12/21 12:14 已要求建立索引（已加入優先檢索佇列）；網址審查：未編入（Google 還不知道這個網址）",
    "debate": {
     "d": "2026-12-21",
@@ -1027,6 +1134,73 @@
     ]
    },
    "indexnow": "2026-12-21"
+  },
+  {
+   "title": "高雄房東加入包租代管划算嗎？",
+   "url": "https://fix-map.github.io/a/kaohsiung-baozu.html",
+   "d": "2026-12-22",
+   "kw": "高雄房東 包租代管 划算嗎",
+   "shorts": [
+    "-IyGkJxZizg"
+   ],
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "tag": "⚪",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁）",
+   "index": "12/22 網址審查：不在 Google；要求建立索引超過配額（12/23 再送）",
+   "indexnow": "2026-12-22",
+   "debate": {
+    "d": "2026-12-22",
+    "ais": [
+     "ChatGPT",
+     "Gemini",
+     "Grok"
+    ],
+    "rounds": 2,
+    "missing": "Gemini 第 2 輪回答只出一半（只看到『忽略租金上限』），沒給分數",
+    "idea": "月租 1.5 萬以下，光看稅，公益出租人和社宅包租代管一樣每屋每月 15,000 免稅（月租 1.2 萬：一般出租 82,080 → 0）；包租代管多的是修繕（代管一般戶 1 萬、包租一般戶 1.5 萬，每案最多 3 次）、保險 3,500／年、公證 3,000 與業者代管；代價是租金受理上限與計畫租期",
+    "killed": [
+     {
+      "idea": "少繳稅＋修繕補助，所以中小房東最划算（我原本的版本）",
+      "why": "ChatGPT：公益出租人也有 15,000 免稅，節稅不能全算給包租代管；Grok：稅率是累進，小房東可能本來就 0%；Gemini：補助要先支出、不是純利"
+     },
+     {
+      "idea": "中小房東加入等於搶占九成需求池（Grok）",
+      "why": "沒有房東端收益證據"
+     },
+     {
+      "idea": "仁武安居 340 戶 677 件申請（ChatGPT）",
+      "why": "沒查到原始來源，不用"
+     },
+     {
+      "idea": "量化租金上限損失（Grok 第 2 輪）",
+      "why": "查不到高雄受理上限的官方數字，改寫成提醒先問業者"
+     }
+    ],
+    "score": {
+     "ChatGPT": {
+      "原創": 9,
+      "可查證": 9,
+      "有人搜": 9,
+      "能追蹤": 9
+     },
+     "Grok": {
+      "原創": 6,
+      "可查證": 9,
+      "有人搜": 8,
+      "能追蹤": 7
+     }
+    },
+    "sources": [
+     "https://www.cna.com.tw/news/aipl/202604300082.aspx",
+     "https://leasing-and-management.udd.gov.taipei/attachments/百萬戶租屋家庭支持計畫包租代管內容_行政院114年4月16日院臺建字第1141006421號函核定.pdf",
+     "https://www.ey.gov.tw/File/15AFD1A06DDCBA2E?A=C",
+     "https://ec.ltn.com.tw/article/breakingnews/5599993",
+     "https://www.moi.gov.tw/News_Content.aspx?n=10&s=340279"
+    ]
+   },
+   "conclusion": "記住一件事：只想省稅租給領租補房客就夠；想要有人修、收租才選包租代管"
   }
  ],
  "seo_list": [
@@ -1037,10 +1211,11 @@
    "impr": 0,
    "clicks": 0,
    "pos": null,
-   "tag": "⚪",
+   "tag": "🔴",
    "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
    "conclusion": "2026-12-21 加文章結尾結論（總則第二十六節）",
-   "indexnow": "2026-12-21"
+   "indexnow": "2026-12-21",
+   "red": "2026-12-22 滿 7 天 0 曝光（Search Console 只有首頁有曝光、已編入 4 頁）；照第十七節：鳳山漏水不再往下寫，文章保留"
   },
   {
    "title": "苓雅跳電找誰？",
@@ -1050,7 +1225,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
    "conclusion": "2026-12-21 加文章結尾結論（總則第二十六節）",
    "indexnow": "2026-12-21"
   },
@@ -1062,7 +1237,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
    "indexnow": "2026-12-21"
   },
   {
@@ -1073,7 +1248,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
    "indexnow": "2026-12-21"
   },
   {
@@ -1084,7 +1259,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
    "indexnow": "2026-12-21"
   },
   {
@@ -1095,7 +1270,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
    "indexnow": "2026-12-21"
   },
   {
@@ -1106,9 +1281,20 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
    "index": "12/21 12:14 已要求建立索引（已加入優先檢索佇列）；網址審查：未編入（Google 還不知道這個網址）",
    "indexnow": "2026-12-21"
+  },
+  {
+   "title": "高雄房東加入包租代管划算嗎？",
+   "url": "https://fix-map.github.io/a/kaohsiung-baozu.html",
+   "d": "2026-12-22",
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "tag": "⚪",
+   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁）",
+   "indexnow": "2026-12-22"
   }
  ],
  "subs": {
@@ -1117,7 +1303,8 @@
   "2026-12-17": 1,
   "2026-12-19": 1,
   "2026-12-20": 1,
-  "2026-12-21": 1
+  "2026-12-21": 1,
+  "2026-12-22": 1
  },
  "video_template": "ops/short_template.html（window.STYLE='B' 切換 B 版；用 home-data.js 的數字）",
  "project_prev": "修繕師傅地圖（2026-12-19 升級，修繕降為子項目 repair.html）",
@@ -1142,6 +1329,12 @@
    "n": 10,
    "urls": "首頁、track、repair、a/ 2 篇、q/ 5 篇",
    "check": "直接開鳳山通知網址＝空白頁（已收下）"
+  },
+  {
+   "d": "2026-12-22",
+   "n": 1,
+   "urls": "a/kaohsiung-baozu.html",
+   "check": "直接開通知網址＝空白頁（已收下）"
   }
  ]
 }
