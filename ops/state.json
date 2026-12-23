@@ -85,18 +85,24 @@
    "topic": "房東加入包租代管划算嗎（稅 82,080→0、補助、代價）",
    "short": "https://youtube.com/shorts/-IyGkJxZizg",
    "article": "https://fix-map.github.io/a/kaohsiung-baozu.html"
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "房東不修，可以自己修再扣租金嗎（民法 430／租賃條例 8、11、16／北簡 464 判決 166,200）",
+   "short": null,
+   "short_status": "做好未上傳（每日上傳上限）",
+   "article": "https://fix-map.github.io/q/zixiu-kouzu.html"
   }
  ],
  "topics_plan": "題目輪流：縣市接住率（a/<縣市>-*.html）、社宅與包租代管進度（a/）、高雄修繕「區×問題」（q/）。下一題見 next_topic",
  "queue": [
   {
-   "what": "確認 -IyGkJxZizg 的 Jazz In Paris 音訊軌（重開編輯器）"
+   "what": "上傳 Shorts：ops/fixmap_short_zixiu_kouzu.mp4（12/23 遇到 YouTube「已達每日上傳數量上限」，24 小時後再傳；標題、說明、標籤寫在 videos 最後一筆 pending）；上傳後加背景音樂、7 點檢查",
+   "since": "2026-12-23"
   },
   {
-   "what": "a/kaohsiung-baozu.html 要求建立索引（12/22 配額滿）"
-  },
-  {
-   "what": "結論補寫 q/qianzhen-reshuiqi.html、q/zuoying-lengqi.html（第二十六節，12/22 沒做）"
+   "what": "12/23 那趟 Studio 上傳視窗關掉時可能留下一個草稿，先到 Studio「影片」分頁看有沒有 fixmap_short_zixiu_kouzu 的草稿，有就接著用它發布，不要重複上傳",
+   "since": "2026-12-23"
   }
  ],
  "music_used": [
@@ -175,7 +181,8 @@
    "video": "-IyGkJxZizg",
    "track": "Jazz In Paris",
    "style": "輕快",
-   "note": "14:20 儲存並看到「編輯的影片正在處理中」；下一趟重開確認"
+   "note": "14:20 儲存並看到「編輯的影片正在處理中」；下一趟重開確認；12/23 12:10 重開編輯器音訊軌有完整波形",
+   "confirmed": true
   }
  ],
  "music_missing": 0,
@@ -357,14 +364,37 @@
    "sc_range": "28 天，資料到 2026-12-20",
    "sc_pages": "只有首頁有曝光（14）；文章 0；Google 已編入 4 頁",
    "trend": "網站 31→4→13→9→4→9→11→(3 進行中)（12/15–12/22）；還不滿 7＋7 天；YT 單日看 SkwM3IaKQKk 1 支就 475"
+  },
+  "2026-12-23": {
+   "asof": "2026-12-23 12:10",
+   "site_visits": "4（12:05 讀取，當天還沒結束）",
+   "site_visits_yesterday": 8,
+   "claimed": 0,
+   "api_claims": 0,
+   "yt_views_total": 982,
+   "yt_views_note": "Studio 影片清單 31+478+57+6+244+3+25+28+6+42+62",
+   "yt_views_28d": 970,
+   "yt_watch_hours_28d": 1.1,
+   "yt_subs": 1,
+   "yt_comments": 0,
+   "yt_top": {
+    "id": "SkwM3IaKQKk",
+    "views": 478
+   },
+   "sc_impressions": 16,
+   "sc_clicks": 0,
+   "sc_pos": 9.3,
+   "sc_range": "28 天，資料到 2026-12-21",
+   "sc_pages": "只有首頁有曝光（16）；文章 0",
+   "trend": "網站 31→4→13→9→4→9→11→8（12/15–12/22）；12/16–12/22 七天合計 58，前面不滿 7 天還不能比 → ；YT 1 支台南題撐起大部分觀看"
   }
  },
  "gate": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "rule": "網站每天 ≥1,000 連續 7 天，或 YT 網站各 ≥1,000 連續 7 天，或單片 ≥10,000",
   "site_days_over_1000": 0,
-  "site_yesterday": 11,
-  "yt_top_single": 475,
+  "site_yesterday": 8,
+  "yt_top_single": 478,
   "passed": false
  },
  "money": {
@@ -479,6 +509,15 @@
    "short": "https://youtube.com/shorts/-IyGkJxZizg",
    "music": "Jazz In Paris（已送出處理中，下一趟重開確認）",
    "note": "三件齊"
+  },
+  {
+   "d": "2026-12-23",
+   "slot": "12:00（12:02 開始）",
+   "ok": false,
+   "article": "https://fix-map.github.io/q/zixiu-kouzu.html",
+   "short": null,
+   "music": null,
+   "note": "沒成功：缺 Shorts 與音樂。文章已上線；Shorts 做好（ops/fixmap_short_zixiu_kouzu.mp4），上傳時 YouTube 顯示『已達每日上傳數量上限』，照技能立刻停、不重試；24 小時後（12/24 12:00 那趟）先傳。15:00 那趟不要重試上傳"
   }
  ],
  "log": [
@@ -569,15 +608,23 @@
    "next": "確認音樂；送高雄文章索引；12/23 修繕題（避開鳳山漏水）",
    "fix": "改一件事：高雄在首頁地圖卡、追蹤頁 1-2 原本沒有文章連結（改前有文章的縣市 2 個、改後 3 個），追蹤頁 3-2 業者與風險加高雄押金信託（改前 1 筆紀錄、改後 2 筆）。影片：台南 SkwM3IaKQKk 約 1 天 475 次、平均觀看 65.3%，第一次贏過安全題（洗澡頭暈 244）——大數字紅字＋地圖 B 開頭有效，今天高雄沿用『82,080 劃掉→0』大數字開頭。鳳山漏水文章滿 7 天 0 曝光標 🔴（Google 只收首頁等 4 頁）",
    "reviewers": "看的人：上班族 A1 加租客角度、A2 補台中或全國對照與查房源管道；房東 B1 開頭『看你要的是什麼』太抽象、要直接給判斷、B2 用例子算實際多留多少並列申請步驟。採用：B1（第一段改成直接結論）。沒採用：A1、A2（這篇是房東篇，租客角度留給下一篇）、B2（實際收益要知道受理上限與業者費用，查不到官方數字）"
+  },
+  {
+   "d": "2026-12-23",
+   "done": "清 queue：-IyGkJxZizg 音訊軌確認、高雄文章顯示已要求索引、前鎮與左營補結論＋橫式修正；互動 0（YT 留言 0、API 認領 0）；三方辯論 2 輪；新文章 q/zixiu-kouzu.html 上線＋q/ 目錄、sitemap、llms、首頁常見問題加『全部文章』；7 個檔 git blob SHA 線上比對一致；新文章要求建立索引成功；IndexNow 5 個網址；Shorts 做好但未上傳",
+   "stuck": "YouTube『已達每日上傳數量上限』（這個帳號今天已傳太多支）；Grok 第 2 輪免費額度用完；check_site.py／check_phone.py 不在 repo，照舊用 6 種螢幕自寫檢查",
+   "next": "12/24 12:00 先上傳 zixiu Shorts＋音樂；12/24 題目照輪流是縣市接住率（新北 23.5 或桃園 29.6，照台南 0.3 紅字＋地圖開頭）",
+   "fix": "改一件事：首頁 HTML 裡連到文章的純連結原本 0 個（文章連結只在地圖程式裡畫出來，Google 只編入首頁等 4 頁），首頁常見問題視窗加『全部文章』9 篇純連結（改後 9 個）。7 天後看文章是否開始有曝光。影片：高雄房東 -IyGkJxZizg 約 22 小時 31 次，遠低於台南 478——『縣市大數字』贏『房東算稅』，明天回縣市題",
+   "reviewers": "看的人：上班族 A1 期限要給參考天數、A2 高雄名單對台中人沒用；房東 B1 範本太直接、要留房東自己派人的選項、B2 也問期限天數。採用：B1（範本加『您要自己安排師傅的話，請告訴我可以來的時間』）、A2（加 FAQ『台中、台北也一樣嗎』）。沒採用：A1／B2 具體天數（法律沒寫、查不到官方數字，維持『看損壞多急』）"
   }
  ],
  "article_template": "ops/article_gen.py（12/17 起區名、標題、日期都集中在最上面改；目錄要保留舊文章並加新的一列）",
  "next_topic": {
-  "file": "q/ 修繕或 a/ 縣市",
-  "note": "12/23 照輪流做高雄修繕「區×問題」，但不要鳳山漏水（🔴）；可做『租屋東西壞了誰付』接房東篇。台南 SkwM3IaKQKk 1 天 475 次、平均觀看 65%：大數字 0.3 紅字＋地圖 B 有效，下一支縣市題（新北 23.5 或桃園 29.6）照這個開頭",
+  "file": "a/ 縣市",
+  "note": "12/24 縣市接住率：新北 23.5 或桃園 29.6，照台南『大數字紅字＋地圖 B』開頭（台南 478 次）；高雄房東題 31 次、修繕題多在 60 以下。先上傳 12/23 的 zixiu Shorts",
   "prev": {
-   "county": "高雄市",
-   "file": "a/kaohsiung-baozu.html"
+   "topic": "房東不修自己修扣租",
+   "file": "q/zixiu-kouzu.html"
   }
  },
  "videos": [
@@ -589,7 +636,7 @@
    "style_note": "問句開頭＋蜂巢地圖（V6 之前）",
    "views_24h": null,
    "views_7d": null,
-   "asof": "2026-12-22 14:00（Studio 影片清單）",
+   "asof": "2026-12-23 12:10（Studio 影片清單）",
    "views_now": 62
   },
   {
@@ -599,9 +646,9 @@
    "style": "—",
    "style_note": "步驟教學（V6 之前）",
    "views_24h": null,
-   "views_now": 41,
+   "views_now": 42,
    "views_7d": null,
-   "asof": "2026-12-22 14:00（Studio 影片清單）"
+   "asof": "2026-12-23 12:10（Studio 影片清單）"
   },
   {
    "d": "2026-12-15",
@@ -612,7 +659,7 @@
    "views_24h": null,
    "views_now": 6,
    "views_7d": null,
-   "asof": "2026-12-22 14:00（Studio 影片清單）"
+   "asof": "2026-12-23 12:10（Studio 影片清單）"
   },
   {
    "d": "2026-12-16",
@@ -624,7 +671,7 @@
    "views_24h": 29,
    "views_7d": null,
    "views_now": 28,
-   "asof": "2026-12-22 14:00（Studio 影片清單）"
+   "asof": "2026-12-23 12:10（Studio 影片清單）"
   },
   {
    "d": "2026-12-16",
@@ -636,7 +683,7 @@
    "views_24h": null,
    "views_7d": null,
    "views_now": 25,
-   "asof": "2026-12-22 14:00（Studio 影片清單）"
+   "asof": "2026-12-23 12:10（Studio 影片清單）"
   },
   {
    "d": "2026-12-17",
@@ -647,8 +694,8 @@
    "published": "12:13",
    "views_24h": null,
    "views_7d": null,
-   "views_now": 1,
-   "asof": "2026-12-22 14:00（Studio 影片清單）"
+   "views_now": 3,
+   "asof": "2026-12-23 12:10（Studio 影片清單）"
   },
   {
    "d": "2026-12-17",
@@ -660,7 +707,7 @@
    "views_24h": null,
    "views_7d": null,
    "views_now": 244,
-   "asof": "2026-12-22 14:00（Studio 影片清單）",
+   "asof": "2026-12-23 12:10（Studio 影片清單）",
    "views_48h_approx": 243
   },
   {
@@ -703,7 +750,7 @@
    "views_24h": 4,
    "views_7d": null,
    "views_now": 6,
-   "asof": "2026-12-22 14:00（Studio 影片清單）"
+   "asof": "2026-12-23 12:10（Studio 影片清單）"
   },
   {
    "d": "2026-12-20",
@@ -743,8 +790,8 @@
    },
    "views_24h": 0,
    "views_7d": null,
-   "views_now": 59,
-   "asof": "2026-12-22 14:00（Studio 影片清單）"
+   "views_now": 57,
+   "asof": "2026-12-23 12:10（Studio 影片清單）"
   },
   {
    "d": "2026-12-21",
@@ -786,8 +833,8 @@
    },
    "views_24h": 475,
    "views_7d": null,
-   "views_now": 475,
-   "asof": "2026-12-22 14:00（Studio 影片清單）",
+   "views_now": 478,
+   "asof": "2026-12-23 12:10（Studio 影片清單）",
    "avg_viewed_pct": 65.3
   },
   {
@@ -807,7 +854,7 @@
     "社會住宅"
    ],
    "category": "DIY 教學與生活風格（頻道預設）",
-   "music": "Jazz In Paris（14:20 儲存並看到「編輯的影片正在處理中」；下一趟重開確認）",
+   "music": "Jazz In Paris（12/23 12:10 重開編輯器：音訊軌有完整波形，確認已加）",
    "check7": {
     "ok": [
      1,
@@ -825,9 +872,49 @@
     ],
     "note": "上傳看到「檢查完畢，未發現任何問題」與「影片已發布」；第 4 點依 V7.8 只看居住國家與語言"
    },
-   "views_24h": null,
+   "views_24h": 31,
    "views_7d": null,
-   "views_now": 0
+   "views_now": 31,
+   "asof": "2026-12-23 12:10（Studio 影片清單）"
+  },
+  {
+   "d": "2026-12-23",
+   "id": null,
+   "status": "pending_upload",
+   "file": "ops/fixmap_short_zixiu_kouzu.mp4",
+   "src": "ops/short_zixiu.html",
+   "topic": "房東不修可以自己修再扣租金嗎",
+   "bg": "B",
+   "style_note": "背景 B 深色台灣地圖；第 0 秒大字『房東不修 能自己修再扣租？』＋紅色 166,200 劃掉＋『法院：不認』；四步卡、LINE 訊息泡泡、片尾『先傳期限 再叫師傅』＋留言框＋點頭像；15.5 秒",
+   "title": "房東不修，可以自己修再扣租金嗎？先修才請款 16.6 萬，法院不認",
+   "tags": [
+    "房東不修",
+    "租屋修繕",
+    "自己修扣租金",
+    "租屋糾紛",
+    "高雄租屋"
+   ],
+   "desc_first_line": "https://fix-map.github.io/q/zixiu-kouzu.html",
+   "check7": {
+    "ok": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "miss": [
+     {
+      "n": 6,
+      "why": "未上傳"
+     },
+     {
+      "n": 7,
+      "why": "未上傳"
+     }
+    ],
+    "note": "12/23 填完標題說明標籤、勾非兒童、選公開後，對話框底部出現『已達每日上傳數量上限』，沒有按發布、關掉視窗；Studio Shorts 清單確認沒有新片公開"
+   }
   }
  ],
  "articles": [
@@ -844,7 +931,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "🔴",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
    "index": "12/18 已要求建立索引（送出成功）",
    "conclusion": "2026-12-21 加文章結尾結論（總則第二十六節）",
    "indexnow": "2026-12-21",
@@ -863,7 +950,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
    "index": "12/18 已要求建立索引（送出成功）",
    "conclusion": "2026-12-21 加文章結尾結論（總則第二十六節）",
    "indexnow": "2026-12-21"
@@ -881,9 +968,10 @@
     "zLto_RcO-gQ",
     "CaRiHo2lJCE"
    ],
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
    "index": "12/18 已要求建立索引（送出成功）",
-   "indexnow": "2026-12-21"
+   "indexnow": "2026-12-21",
+   "conclusion": "2026-12-23 加文章結尾結論＋橫式手機修正（總則第二十六節）"
   },
   {
    "title": "左營冷氣壞了找誰修？",
@@ -895,7 +983,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
    "debate": {
     "d": "2026-12-18",
     "ais": [
@@ -945,7 +1033,8 @@
      "https://edh.tw/articles/PFYE3VU"
     ]
    },
-   "indexnow": "2026-12-21"
+   "indexnow": "2026-12-21",
+   "conclusion": "2026-12-23 加文章結尾結論＋橫式手機修正（總則第二十六節）"
   },
   {
    "title": "台中社宅夠嗎？",
@@ -959,7 +1048,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
    "debate": {
     "d": "2026-12-19",
     "ais": [
@@ -1017,7 +1106,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
    "index": "12/20 已要求建立索引",
    "debate": {
     "d": "2026-12-20",
@@ -1082,7 +1171,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
    "index": "12/21 12:14 已要求建立索引（已加入優先檢索佇列）；網址審查：未編入（Google 還不知道這個網址）",
    "debate": {
     "d": "2026-12-21",
@@ -1147,8 +1236,8 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁）",
-   "index": "12/22 網址審查：不在 Google；要求建立索引超過配額（12/23 再送）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
+   "index": "12/23 網址審查顯示已要求建立索引",
    "indexnow": "2026-12-22",
    "debate": {
     "d": "2026-12-22",
@@ -1201,6 +1290,52 @@
     ]
    },
    "conclusion": "記住一件事：只想省稅租給領租補房客就夠；想要有人修、收租才選包租代管"
+  },
+  {
+   "title": "房東不修，可以自己修再扣租金嗎？",
+   "url": "https://fix-map.github.io/q/zixiu-kouzu.html",
+   "d": "2026-12-23",
+   "kw": "房東不修 自己修 扣租金",
+   "shorts": [],
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "tag": "⚪",
+   "asof": "2026-12-23（新文章）",
+   "index": "12/23 已要求建立索引（送出成功）",
+   "indexnow": "2026-12-23",
+   "conclusion": "新文章自帶結尾結論（class end）",
+   "debate": {
+    "d": "2026-12-23",
+    "ais": [
+     "ChatGPT",
+     "Gemini",
+     "Grok"
+    ],
+    "rounds": 2,
+    "idea": "房東不修可以自修扣租，但順序錯了錢拿不回來：先傳有期限的訊息、能證明對方收到，過期才叫師傅、留估價收據，扣前再通知；以北簡 464 判決（先修 5 項 166,200 元才請款，法院不認）當證據",
+    "killed": [
+     {
+      "idea": "只要傳一則訊息就好（Claude 原版）",
+      "why": "三家都指出：要能證明對方收到、期限要合理、修繕責任要先看租約與是否自己弄壞；已併入四步"
+     },
+     {
+      "idea": "證據鏈完整性（ChatGPT、Grok）",
+      "why": "不單獨成篇，併進第 1、3 步"
+     },
+     {
+      "idea": "可歸責性與契約特約雙門檻（Gemini）",
+      "why": "併進第 1 步與『誰該付』"
+     }
+    ],
+    "score": {
+     "原創": "ChatGPT 7／Gemini 7",
+     "可查證": "ChatGPT 9／Gemini 9",
+     "有人搜": "ChatGPT 9／Gemini 8",
+     "能追蹤": "ChatGPT 8／Gemini 8"
+    },
+    "note": "Grok 第 2 輪顯示 Free tier limit reached，只評到第 1 輪；ChatGPT 指正判決總請求 182,583（含公共區域 16,383），文章改成『這 5 項法院不認』"
+   }
   }
  ],
  "seo_list": [
@@ -1212,7 +1347,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "🔴",
-   "asof": "2026-12-21 12:12（Search Console 資料到 12-19：文章仍 0 曝光，只有首頁 12 次）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
    "conclusion": "2026-12-21 加文章結尾結論（總則第二十六節）",
    "indexnow": "2026-12-21",
    "red": "2026-12-22 滿 7 天 0 曝光（Search Console 只有首頁有曝光、已編入 4 頁）；照第十七節：鳳山漏水不再往下寫，文章保留"
@@ -1225,7 +1360,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
    "conclusion": "2026-12-21 加文章結尾結論（總則第二十六節）",
    "indexnow": "2026-12-21"
   },
@@ -1237,8 +1372,9 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
-   "indexnow": "2026-12-21"
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
+   "indexnow": "2026-12-21",
+   "conclusion": "2026-12-23 加文章結尾結論＋橫式手機修正（總則第二十六節）"
   },
   {
    "title": "左營冷氣壞了找誰修？",
@@ -1248,8 +1384,9 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
-   "indexnow": "2026-12-21"
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
+   "indexnow": "2026-12-21",
+   "conclusion": "2026-12-23 加文章結尾結論＋橫式手機修正（總則第二十六節）"
   },
   {
    "title": "台中社宅夠嗎？",
@@ -1259,7 +1396,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
    "indexnow": "2026-12-21"
   },
   {
@@ -1270,7 +1407,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
    "indexnow": "2026-12-21"
   },
   {
@@ -1281,7 +1418,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁，文章 0）",
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
    "index": "12/21 12:14 已要求建立索引（已加入優先檢索佇列）；網址審查：未編入（Google 還不知道這個網址）",
    "indexnow": "2026-12-21"
   },
@@ -1293,8 +1430,20 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-22 14:00（Search Console 資料到 12-20：28 天曝光 14 全在首頁）",
-   "indexnow": "2026-12-22"
+   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
+   "indexnow": "2026-12-22",
+   "index": "12/23 網址審查顯示已要求建立索引"
+  },
+  {
+   "title": "房東不修，可以自己修再扣租金嗎？",
+   "url": "https://fix-map.github.io/q/zixiu-kouzu.html",
+   "d": "2026-12-23",
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "tag": "⚪",
+   "asof": "2026-12-23（新文章）",
+   "indexnow": "2026-12-23"
   }
  ],
  "subs": {
@@ -1304,7 +1453,8 @@
   "2026-12-19": 1,
   "2026-12-20": 1,
   "2026-12-21": 1,
-  "2026-12-22": 1
+  "2026-12-22": 1,
+  "2026-12-23": 1
  },
  "video_template": "ops/short_template.html（window.STYLE='B' 切換 B 版；用 home-data.js 的數字）",
  "project_prev": "修繕師傅地圖（2026-12-19 升級，修繕降為子項目 repair.html）",
@@ -1312,11 +1462,11 @@
  "conclusion_backfill": {
   "done": [
    "q/fengshan-loushui.html",
-   "q/lingya-tiaodian.html"
+   "q/lingya-tiaodian.html",
+   "q/qianzhen-reshuiqi.html",
+   "q/zuoying-lengqi.html"
   ],
   "todo": [
-   "q/qianzhen-reshuiqi.html",
-   "q/zuoying-lengqi.html",
    "q/renwu-loushui.html",
    "a/taichung-shezhai.html",
    "a/tainan-shezhai.html"
@@ -1335,6 +1485,12 @@
    "n": 1,
    "urls": "a/kaohsiung-baozu.html",
    "check": "直接開通知網址＝空白頁（已收下）"
+  },
+  {
+   "d": "2026-12-23",
+   "n": 5,
+   "urls": "q/zixiu-kouzu.html、首頁、q/、q/qianzhen、q/zuoying",
+   "check": "直接開新文章通知網址＝空白頁（已收下）"
   }
  ]
 }

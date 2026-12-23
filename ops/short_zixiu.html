@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><script src="file:///home/claude/repo/map.js"></script><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:#0b1416;font-family:"Noto Sans CJK TC",sans-serif;color:#fff;font-weight:900}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 700px at 50% 45%,rgba(95,225,255,.12),transparent 70%)}
+.a{position:absolute}em{font-style:normal;color:#ffd21f}
+#tw{left:120px;top:250px;width:480px;height:672px;opacity:.22}
+.hook{left:20px;right:20px;top:80px;text-align:center;font-size:80px;line-height:1.15;-webkit-text-stroke:8px #000;paint-order:stroke fill}
+.cap{left:20px;right:20px;top:1010px;text-align:center;font-size:70px;line-height:1.15;-webkit-text-stroke:8px #000;paint-order:stroke fill}
+.tag{left:250px;top:960px;background:#2f6bff;color:#fff;font-size:28px;padding:6px 18px;border-radius:12px}
+#big{left:0;right:0;top:400px;text-align:center}
+#big .n{font-family:Inter,"Noto Sans CJK TC";font-size:150px;color:#ff5a5f;line-height:1}
+#big .s{position:absolute;left:70px;right:70px;top:78px;height:14px;background:#ff5a5f;transform-origin:left}
+#big .l{font-size:44px;color:#a9beba;margin-bottom:16px}
+#big .v{font-size:64px;color:#ff5a5f;margin-top:24px}
+.stk{left:470px;top:350px;background:#ff3b3b;color:#fff;font-size:40px;padding:8px 18px;border-radius:12px;transform:rotate(8deg)}
+#steps{left:60px;top:360px;width:600px}
+.st{display:flex;align-items:center;gap:26px;height:126px;margin-bottom:14px;border-radius:26px;background:rgba(20,40,42,.92);border:3px solid rgba(95,225,255,.35);padding:0 30px;font-size:50px}
+.st i{font-style:normal;flex:none;width:84px;height:84px;border-radius:50%;background:#5fe1ff;color:#06201f;display:flex;align-items:center;justify-content:center;font-size:52px}
+.st.g{border-color:#3ddc84}.st.g i{background:#3ddc84}
+#chat{left:60px;top:380px;width:600px}
+.bub{background:#06C755;color:#04210f;border-radius:30px 30px 8px 30px;padding:30px 34px;font-size:46px;line-height:1.35;margin-left:40px}
+.rd{text-align:right;color:#a9beba;font-size:30px;margin-top:10px}
+.ok{left:60px;right:60px;top:400px;text-align:center;font-size:80px;line-height:1.25;-webkit-text-stroke:6px #000;paint-order:stroke fill}
+.end{left:50px;right:50px;top:830px;background:#111;border:4px solid #fff;border-radius:24px;padding:22px;text-align:center;font-size:46px}
+.go{left:50px;right:50px;top:1150px;text-align:center;font-size:52px;color:#3ddc84;-webkit-text-stroke:6px #000;paint-order:stroke fill}
+</style></head><body>
+<svg id="tw" class="a" viewBox="0 0 400 560"></svg>
+<div class="hook a" id="hook">房東不修<br>能<em>自己修再扣租</em>？</div>
+<div id="big" class="a"><div class="l">先修、才請款</div><div style="position:relative"><div class="n">166,200</div><div class="s" id="strike"></div></div><div class="v" id="ver">法院：不認</div></div>
+<div class="stk a" id="stk">順序錯了</div>
+<div id="steps" class="a"></div>
+<div id="chat" class="a"><div class="bub">請在 ○月○日 前修好。<br>逾期我會自己找人修，<br>從租金扣除。</div><div class="rd">已讀 ✓</div></div>
+<div class="ok a" id="ok">先傳<em>期限</em><br>再叫師傅</div>
+<div class="end a" id="end">你先修過再請款嗎？留言 ▼</div>
+<div class="tag a" id="tag">租屋供給地圖</div>
+<div class="cap a" id="cap"></div>
+<div class="go a" id="go">點頭像，首頁有連結</div>
+<script>
+const tw=document.getElementById('tw');for(const k in TWMAP.paths){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',TWMAP.paths[k]);p.setAttribute('fill','#5fe1ff');p.setAttribute('stroke','#0b1416');tw.appendChild(p)}
+const S=['拍照、翻租約','傳訊息：寫期限','過期才叫師傅','扣租前再通知'];
+document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="st${i==3?' g':''}" id="st${i}"><i>${i+1}</i><span>${s}</span></div>`).join('');
+const CAP=[[0,'房東<em>不修</em>？'],[1.3,'先修才請款'],[2.4,'<em>16.6 萬</em>不被認'],[3.6,'順序<em>第 1 步</em>'],[5.0,'<em>寫期限</em>傳給他'],[6.4,'過期<em>才</em>叫師傅'],[7.8,'扣租<em>前</em>再通知'],[9.2,'訊息<em>這樣寫</em>'],[10.6,'留下<em>已讀</em>'],[12.2,'全國都<em>適用</em>'],[13.4,'收據<em>全留著</em>']];
+const cl=(x)=>Math.max(0,Math.min(1,x));const $=id=>document.getElementById(id);
+window.setT=function(t){
+ let c='';for(const [s,h] of CAP)if(t>=s)c=h;$('cap').innerHTML=c;
+ const A=t<3.4; $('big').style.opacity=A?1:cl(1-(t-3.4)*4);
+ $('strike').style.transform=`scaleX(${cl((t-0.6)/0.5)})`;$('ver').style.opacity=cl((t-1.2)*4);
+ $('stk').style.opacity=t>1.4&&t<3.4?1:0;
+ const B=t>=3.5&&t<9.1; $('steps').style.opacity=B?1:(t>=9.1?cl(1-(t-9.1)*4):0);
+ for(let i=0;i<4;i++){const s=$('st'+i);const k=cl((t-3.5-i*1.4)*3);s.style.opacity=k;s.style.transform=`translateX(${(1-k)*-60}px)`}
+ const C=t>=9.2&&t<12.6;$('chat').style.opacity=C?cl((t-9.2)*3):0;$('chat').style.transform=`translateY(${(1-cl((t-9.2)*3))*60}px)`;
+ $('ok').style.opacity=t>=12.6?cl((t-12.6)*3):0;$('end').style.opacity=t>=13.2?1:0;$('go').style.opacity=t>=13.2?1:0;
+ $('tw').style.opacity=t>=12.2?0.22+0.4*cl((t-12.2)*2):0.22;
+ $('hook').style.opacity=1;
+};
+setT(0);
+</script></body></html>
