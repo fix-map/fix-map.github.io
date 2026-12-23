@@ -55,7 +55,8 @@ footer a.go{background:var(--cu);color:#1b0f06;border-color:var(--cu)}
 .ans{min-height:0;overflow:auto}
 @media (max-width:760px){
  .app{padding:8px 12px calc(6px + env(safe-area-inset-bottom));gap:8px}
- main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px}
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px}
+.big{flex-wrap:wrap;gap:4px 8px}.big span{font-size:13px}
  .l,.r{padding:10px 12px;border-radius:12px;gap:6px}
  .l .grid,.l .leg{display:none}
  .big b{font-size:44px}
@@ -124,7 +125,7 @@ footer a.go{background:var(--cu);color:#1b0f06;border-color:var(--cu)}
  <div class="pane" role="tabpanel">
   <h2 style="font-size:1.05em;margin:0 0 .2em">台中社宅夠嗎？</h2><p>不夠。台中每 100 戶領租補家庭，只有 8.5 戶住進社宅或包租代管（本站試算），六都最低；桃園 29.6、新北 23.5、台北 20.7、高雄 10.9、台南 8.9。</p>
   <h2 style="font-size:1.05em;margin:0 0 .2em">台中好宅全部蓋完就夠了嗎？</h2><p>台中好宅總興辦 10,716 戶，已完工 4,849 戶。就算全部完工住滿，加上包租代管 15,340 戶，對照 214,181 戶租補家庭，規模也只有每 100 戶約 12 戶（本站試算，僅供規模對照）。</p>
-  <h2 style="font-size:1.05em;margin:0 0 .2em">上班族可以住包租代管嗎？</h2><p>可以申請，但有門檻：家庭成員沒有自有住宅，平均每人月所得低於當地最低生活費 3 倍（新婚或育有未成年子女可放寬到 3.5 倍），以各期計畫與縣市公告為準。</p>
+  <h2 style="font-size:1.05em;margin:0 0 .2em">上班族可以住包租代管嗎？</h2><p>可以申請，但有門檻：家庭成員沒有自有住宅，平均每人月所得低於當地最低生活費 3 倍（新婚或育有未成年子女可放寬到 3.5 倍），以各期計畫與縣市公告為準。</p><p class="relx" style="margin:8px 0 0;font-size:.9em;line-height:1.45">延伸：<a class="" href="tainan-shezhai.html" style="color:inherit">台南社宅夠嗎？</a>・<a class="" href="kaohsiung-baozu.html" style="color:inherit">高雄房東加入包租代管划算嗎？</a></p>
  </div>
 </section>
 </main>
