@@ -180,8 +180,8 @@
    "video": "ETFGH2uRWWQ",
    "track": "Ukulele Beach",
    "style": "輕快 ukulele",
-   "note": "12:23 儲存並看到處理中；下一趟重開確認",
-   "confirmed": false
+   "note": "12:23 儲存並看到處理中；下一趟重開確認；12/24 15:15 重開編輯器：最後發布的編輯有背景音軌（0–15.5 秒），處理狀態 EDITED",
+   "confirmed": true
   }
  ],
  "music_missing": 0,
@@ -543,11 +543,17 @@
   {
    "d": "2026-12-24",
    "slot": "12:00",
-   "ok": "等音樂重開確認",
+   "ok": true,
    "short": "https://youtube.com/shorts/ETFGH2uRWWQ",
-   "music": "Ukulele Beach（處理中）",
+   "music": "Ukulele Beach（15:15 重開編輯器確認：已發布編輯含音訊軌、處理狀態 EDITED）",
    "seo": "B 類：沒有可改的頁（有曝光的 2 頁 14 天內改過），算完成；today.seo=0",
-   "note": "Shorts 公開＋音樂已送出；15:00 那趟重開編輯器看到音訊軌就改 ok:true"
+   "note": "Shorts 公開＋音樂已送出；15:00 那趟重開編輯器看到音訊軌就改 ok:true；15:15 確認音樂已套用，今天成功"
+  },
+  {
+   "d": "2026-12-24",
+   "slot": "night",
+   "ok": true,
+   "note": "15:00 那趟：中午只差音樂確認，已確認，不補跑、不通知"
   }
  ],
  "log": [
