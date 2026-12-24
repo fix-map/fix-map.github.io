@@ -95,16 +95,7 @@
   }
  ],
  "topics_plan": "題目輪流：縣市接住率（a/<縣市>-*.html）、社宅與包租代管進度（a/）、高雄修繕「區×問題」（q/）。下一題見 next_topic",
- "queue": [
-  {
-   "what": "上傳 Shorts：ops/fixmap_short_zixiu_kouzu.mp4（12/23 遇到 YouTube「已達每日上傳數量上限」，24 小時後再傳；標題、說明、標籤寫在 videos 最後一筆 pending）；上傳後加背景音樂、7 點檢查",
-   "since": "2026-12-23"
-  },
-  {
-   "what": "12/23 那趟 Studio 上傳視窗關掉時可能留下一個草稿，先到 Studio「影片」分頁看有沒有 fixmap_short_zixiu_kouzu 的草稿，有就接著用它發布，不要重複上傳",
-   "since": "2026-12-23"
-  }
- ],
+ "queue": [],
  "music_used": [
   {
    "date": "2026-12-15",
@@ -183,6 +174,14 @@
    "style": "輕快",
    "note": "14:20 儲存並看到「編輯的影片正在處理中」；下一趟重開確認；12/23 12:10 重開編輯器音訊軌有完整波形",
    "confirmed": true
+  },
+  {
+   "date": "2026-12-24",
+   "video": "ETFGH2uRWWQ",
+   "track": "Ukulele Beach",
+   "style": "輕快 ukulele",
+   "note": "12:23 儲存並看到處理中；下一趟重開確認",
+   "confirmed": false
   }
  ],
  "music_missing": 0,
@@ -387,14 +386,36 @@
    "sc_range": "28 天，資料到 2026-12-21",
    "sc_pages": "只有首頁有曝光（16）；文章 0",
    "trend": "網站 31→4→13→9→4→9→11→8（12/15–12/22）；12/16–12/22 七天合計 58，前面不滿 7 天還不能比 → ；YT 1 支台南題撐起大部分觀看"
+  },
+  "2026-12-24": {
+   "asof": "2026-12-24 12:15",
+   "site_visits": "今天還沒有紀錄（12:05 讀取）",
+   "site_visits_yesterday": 6,
+   "claimed": 0,
+   "yt_views_total": 987,
+   "yt_views_note": "Studio Shorts 清單 11 支加總（不含今天新片）",
+   "yt_subs": 1,
+   "yt_comments": 0,
+   "yt_top": {
+    "id": "SkwM3IaKQKk",
+    "views": 481
+   },
+   "sc_impressions": 17,
+   "sc_clicks": 0,
+   "sc_pos": 9,
+   "sc_range": "28 天（資料到 2026-12-22）",
+   "sc_pages": "首頁 16 次 排名 9.2；q/qianzhen-reshuiqi.html 1 次 排名 5（查詢 rinnai 熱水器 維修 排名 3）",
+   "indexed_pages": 5,
+   "sitemap_urls": 17,
+   "trend": "網站 12/17–12/23：13,9,4,9,11,8,6（前 7 天不足，暫不比）"
   }
  },
  "gate": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "rule": "網站每天 ≥1,000 連續 7 天，或 YT 網站各 ≥1,000 連續 7 天，或單片 ≥10,000",
   "site_days_over_1000": 0,
-  "site_yesterday": 8,
-  "yt_top_single": 478,
+  "site_yesterday": 6,
+  "yt_top_single": 481,
   "passed": false
  },
  "money": {
@@ -518,6 +539,15 @@
    "short": null,
    "music": null,
    "note": "沒成功：缺 Shorts 與音樂。文章已上線；Shorts 做好（ops/fixmap_short_zixiu_kouzu.mp4），上傳時 YouTube 顯示『已達每日上傳數量上限』，照技能立刻停、不重試；24 小時後（12/24 12:00 那趟）先傳。15:00 那趟不要重試上傳"
+  },
+  {
+   "d": "2026-12-24",
+   "slot": "12:00",
+   "ok": "等音樂重開確認",
+   "short": "https://youtube.com/shorts/ETFGH2uRWWQ",
+   "music": "Ukulele Beach（處理中）",
+   "seo": "B 類：沒有可改的頁（有曝光的 2 頁 14 天內改過），算完成；today.seo=0",
+   "note": "Shorts 公開＋音樂已送出；15:00 那趟重開編輯器看到音訊軌就改 ok:true"
   }
  ],
  "log": [
@@ -616,12 +646,20 @@
    "next": "12/24 12:00 先上傳 zixiu Shorts＋音樂；12/24 題目照輪流是縣市接住率（新北 23.5 或桃園 29.6，照台南 0.3 紅字＋地圖開頭）",
    "fix": "改一件事：首頁 HTML 裡連到文章的純連結原本 0 個（文章連結只在地圖程式裡畫出來，Google 只編入首頁等 4 頁），首頁常見問題視窗加『全部文章』9 篇純連結（改後 9 個）。7 天後看文章是否開始有曝光。影片：高雄房東 -IyGkJxZizg 約 22 小時 31 次，遠低於台南 478——『縣市大數字』贏『房東算稅』，明天回縣市題",
    "reviewers": "看的人：上班族 A1 期限要給參考天數、A2 高雄名單對台中人沒用；房東 B1 範本太直接、要留房東自己派人的選項、B2 也問期限天數。採用：B1（範本加『您要自己安排師傅的話，請告訴我可以來的時間』）、A2（加 FAQ『台中、台北也一樣嗎』）。沒採用：A1／B2 具體天數（法律沒寫、查不到官方數字，維持『看損壞多急』）"
+  },
+  {
+   "d": "2026-12-24",
+   "done": "互動 0（YT 留言 0、API 認領 0）；上傳 12/23 做好的 zixiu Shorts ETFGH2uRWWQ（公開、非兒童、未發現問題）＋Ukulele Beach 處理中；Search Console 讀數；app.html 2 處 10px 小字改 12px",
+   "stuck": "首頁與前鎮兩頁 14 天內改過，SEO 不改；第四十節不按要求建立索引；check_site.py／check_phone.py 不在 repo，用 4 種螢幕自寫檢查",
+   "next": "15:00 或 12/25 重開編輯器確認 Ukulele Beach；12/25 照 next_topic 做縣市接住率（新北或桃園），第 0 秒大數字紅字＋地圖；開頭補一句生活情境（看的人 A1）",
+   "fix": "改一件事：app.html 量化圖標籤與分頁數字原本 10px（2 處，手機看不清楚），改 12px；4 種螢幕都沒有多出捲動。影片：台南 481 仍第一，高雄房東 32、仁武漏水 58；縣市大數字題勝出",
+   "reviewers": "看的人：上班族 A1 第 0 秒後加生活情境、A2 補『不是金額太高，是沒先給期限』；房東 B1 加房東先回覆就不會被扣租、B2 留言問題改成房東會答的。採用：無（影片已發布，A1、B1 留給下一支）"
   }
  ],
  "article_template": "ops/article_gen.py（12/17 起區名、標題、日期都集中在最上面改；目錄要保留舊文章並加新的一列）",
  "next_topic": {
   "file": "a/ 縣市",
-  "note": "12/24 縣市接住率：新北 23.5 或桃園 29.6，照台南『大數字紅字＋地圖 B』開頭（台南 478 次）；高雄房東題 31 次、修繕題多在 60 以下。先上傳 12/23 的 zixiu Shorts",
+  "note": "12/25 縣市接住率：新北 23.5 或桃園 29.6，照台南『大數字紅字＋地圖 B』開頭；第 0 秒後一句生活情境",
   "prev": {
    "topic": "房東不修自己修扣租",
    "file": "q/zixiu-kouzu.html"
@@ -636,7 +674,7 @@
    "style_note": "問句開頭＋蜂巢地圖（V6 之前）",
    "views_24h": null,
    "views_7d": null,
-   "asof": "2026-12-23 12:10（Studio 影片清單）",
+   "asof": "2026-12-24 12:15（Studio Shorts 清單）",
    "views_now": 62
   },
   {
@@ -646,9 +684,9 @@
    "style": "—",
    "style_note": "步驟教學（V6 之前）",
    "views_24h": null,
-   "views_now": 42,
+   "views_now": 43,
    "views_7d": null,
-   "asof": "2026-12-23 12:10（Studio 影片清單）"
+   "asof": "2026-12-24 12:15（Studio Shorts 清單）"
   },
   {
    "d": "2026-12-15",
@@ -659,7 +697,7 @@
    "views_24h": null,
    "views_now": 6,
    "views_7d": null,
-   "asof": "2026-12-23 12:10（Studio 影片清單）"
+   "asof": "2026-12-24 12:15（Studio Shorts 清單）"
   },
   {
    "d": "2026-12-16",
@@ -671,7 +709,7 @@
    "views_24h": 29,
    "views_7d": null,
    "views_now": 28,
-   "asof": "2026-12-23 12:10（Studio 影片清單）"
+   "asof": "2026-12-24 12:15（Studio Shorts 清單）"
   },
   {
    "d": "2026-12-16",
@@ -683,7 +721,7 @@
    "views_24h": null,
    "views_7d": null,
    "views_now": 25,
-   "asof": "2026-12-23 12:10（Studio 影片清單）"
+   "asof": "2026-12-24 12:15（Studio Shorts 清單）"
   },
   {
    "d": "2026-12-17",
@@ -694,8 +732,8 @@
    "published": "12:13",
    "views_24h": null,
    "views_7d": null,
-   "views_now": 3,
-   "asof": "2026-12-23 12:10（Studio 影片清單）"
+   "views_now": 2,
+   "asof": "2026-12-24 12:15（Studio Shorts 清單）"
   },
   {
    "d": "2026-12-17",
@@ -707,7 +745,7 @@
    "views_24h": null,
    "views_7d": null,
    "views_now": 244,
-   "asof": "2026-12-23 12:10（Studio 影片清單）",
+   "asof": "2026-12-24 12:15（Studio Shorts 清單）",
    "views_48h_approx": 243
   },
   {
@@ -750,7 +788,7 @@
    "views_24h": 4,
    "views_7d": null,
    "views_now": 6,
-   "asof": "2026-12-23 12:10（Studio 影片清單）"
+   "asof": "2026-12-24 12:15（Studio Shorts 清單）"
   },
   {
    "d": "2026-12-20",
@@ -790,8 +828,8 @@
    },
    "views_24h": 0,
    "views_7d": null,
-   "views_now": 57,
-   "asof": "2026-12-23 12:10（Studio 影片清單）"
+   "views_now": 58,
+   "asof": "2026-12-24 12:15（Studio Shorts 清單）"
   },
   {
    "d": "2026-12-21",
@@ -833,8 +871,8 @@
    },
    "views_24h": 475,
    "views_7d": null,
-   "views_now": 478,
-   "asof": "2026-12-23 12:10（Studio 影片清單）",
+   "views_now": 481,
+   "asof": "2026-12-24 12:15（Studio Shorts 清單）",
    "avg_viewed_pct": 65.3
   },
   {
@@ -874,19 +912,19 @@
    },
    "views_24h": 31,
    "views_7d": null,
-   "views_now": 31,
-   "asof": "2026-12-23 12:10（Studio 影片清單）"
+   "views_now": 32,
+   "asof": "2026-12-24 12:15（Studio Shorts 清單）"
   },
   {
    "d": "2026-12-23",
-   "id": null,
-   "status": "pending_upload",
+   "id": "ETFGH2uRWWQ",
+   "status": "public",
    "file": "ops/fixmap_short_zixiu_kouzu.mp4",
    "src": "ops/short_zixiu.html",
    "topic": "房東不修可以自己修再扣租金嗎",
    "bg": "B",
    "style_note": "背景 B 深色台灣地圖；第 0 秒大字『房東不修 能自己修再扣租？』＋紅色 166,200 劃掉＋『法院：不認』；四步卡、LINE 訊息泡泡、片尾『先傳期限 再叫師傅』＋留言框＋點頭像；15.5 秒",
-   "title": "房東不修，可以自己修再扣租金嗎？先修才請款 16.6 萬，法院不認",
+   "title": "房東不修，可以自己修再扣租金嗎？先修才請款 16.6 萬，法院不認 #租屋 #房東 #shorts",
    "tags": [
     "房東不修",
     "租屋修繕",
@@ -901,20 +939,22 @@
      2,
      3,
      4,
-     5
+     5,
+     6
     ],
     "miss": [
      {
-      "n": 6,
-      "why": "未上傳"
-     },
-     {
       "n": 7,
-      "why": "未上傳"
+      "why": "頻道 0 留言可回；沒有在平台停留互動"
      }
     ],
-    "note": "12/23 填完標題說明標籤、勾非兒童、選公開後，對話框底部出現『已達每日上傳數量上限』，沒有按發布、關掉視窗；Studio Shorts 清單確認沒有新片公開"
-   }
+    "note": "類別仍是頻道預設 DIY；12/23 做好、12/24 上傳（第一段：做好未傳的一天發一支）"
+   },
+   "url": "https://youtube.com/shorts/ETFGH2uRWWQ",
+   "published": "2026-12-24 12:20",
+   "music": "Ukulele Beach（12:23 儲存，看到「編輯的影片正在處理中」；下一趟重開確認）",
+   "views_24h": null,
+   "views_7d": null
   }
  ],
  "articles": [
@@ -1368,11 +1408,11 @@
    "title": "前鎮熱水器壞了找誰修？",
    "url": "https://fix-map.github.io/q/qianzhen-reshuiqi.html",
    "d": "2026-12-17",
-   "impr": 0,
+   "impr": 1,
    "clicks": 0,
-   "pos": null,
-   "tag": "⚪",
-   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
+   "pos": 5,
+   "tag": "🟡",
+   "asof": "2026-12-22",
    "indexnow": "2026-12-21",
    "conclusion": "2026-12-23 加文章結尾結論＋橫式手機修正（總則第二十六節）"
   },
@@ -1454,7 +1494,8 @@
   "2026-12-20": 1,
   "2026-12-21": 1,
   "2026-12-22": 1,
-  "2026-12-23": 1
+  "2026-12-23": 1,
+  "2026-12-24": 1
  },
  "video_template": "ops/short_template.html（window.STYLE='B' 切換 B 版；用 home-data.js 的數字）",
  "project_prev": "修繕師傅地圖（2026-12-19 升級，修繕降為子項目 repair.html）",
@@ -1492,5 +1533,20 @@
    "urls": "q/zixiu-kouzu.html、首頁、q/、q/qianzhen、q/zuoying",
    "check": "直接開新文章通知網址＝空白頁（已收下）"
   }
+ ],
+ "seo_edits": [],
+ "seo_week": {
+  "week": "2026-12-21~12-27",
+  "edits": 0,
+  "note": "12/24 沒改：有曝光的頁只有首頁（16 次、排名 9.2）與前鎮熱水器（1 次、排名 5，查詢 rinnai 熱水器 維修 排名 3），兩頁都在 12/22–12/23 改過，14 天內不動；Google 已編入 5 頁／sitemap 17 頁，第四十節：㗊品 4 頁送完前不按要求建立索引"
+ },
+ "index_queue": [
+  "https://fix-map.github.io/a/kaohsiung-baozu.html",
+  "https://fix-map.github.io/a/tainan-shezhai.html",
+  "https://fix-map.github.io/a/taichung-shezhai.html",
+  "https://fix-map.github.io/q/fengshan-loushui.html",
+  "https://fix-map.github.io/q/lingya-tiaodian.html",
+  "https://fix-map.github.io/q/zuoying-lengqi.html",
+  "https://fix-map.github.io/q/renwu-loushui.html"
  ]
 }
