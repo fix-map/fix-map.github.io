@@ -595,6 +595,12 @@
    "music": "Happy Beach Music（對話裡已加）",
    "seo": "B 類：台中社宅、仁武漏水 2 頁要求建立索引（未收錄，先修收錄、不改標題）；本週 seo_edits 0",
    "note": "今天的 Short 是審片第一支（RULES 第四十三節），已排定 20:00 就算；SEO 照 B 類完成；三件齊"
+  },
+  {
+   "d": "2026-12-25",
+   "slot": "night",
+   "ok": true,
+   "note": "15:44 那趟：12:00 已成功（Short AY_Jc1AmYuc 已提早公開、音樂已加、SEO B 類完成），不補跑、不通知"
   }
  ],
  "log": [
@@ -1018,8 +1024,8 @@
    "d": "2026-12-25",
    "id": "AY_Jc1AmYuc",
    "url": "https://youtube.com/shorts/AY_Jc1AmYuc",
-   "status": "已排定 2026-12-25 20:00",
-   "publish": "排程 2026-12-25 20:00",
+   "status": "public",
+   "publish": "已公開（12/25 15:35 前提早公開，RULES 第四十三節 15:27 逐支核對）",
    "title": "漏水要修 10 天不能住，房租還要照付嗎？ #租屋 #房東 #shorts",
    "topic": "漏水修繕期間不能住，房租可扣",
    "s5": true,
