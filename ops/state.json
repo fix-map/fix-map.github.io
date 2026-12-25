@@ -182,6 +182,14 @@
    "style": "輕快 ukulele",
    "note": "12:23 儲存並看到處理中；下一趟重開確認；12/24 15:15 重開編輯器：最後發布的編輯有背景音軌（0–15.5 秒），處理狀態 EDITED",
    "confirmed": true
+  },
+  {
+   "date": "2026-12-25",
+   "video": "AY_Jc1AmYuc",
+   "track": "Happy Beach Music",
+   "style": "輕快",
+   "note": "對話裡加好（停在 9.3 秒，揭曉前停）；記錄依 RULES 第四十三節",
+   "confirmed": true
   }
  ],
  "music_missing": 0,
@@ -407,15 +415,41 @@
    "sc_pages": "首頁 16 次 排名 9.2；q/qianzhen-reshuiqi.html 1 次 排名 5（查詢 rinnai 熱水器 維修 排名 3）",
    "indexed_pages": 5,
    "sitemap_urls": 17,
-   "trend": "網站 12/17–12/23：13,9,4,9,11,8,6（前 7 天不足，暫不比）"
+   "trend": "網站 12/17–12/23：13,9,4,9,11,8,6（前 7 天不足，暫不比）",
+   "site_visits_final": 4
+  },
+  "2026-12-25": {
+   "asof": "2026-12-25 12:20",
+   "site_visits": 2,
+   "site_visits_note": "12:05 讀取，今天到目前",
+   "site_visits_yesterday": 4,
+   "claimed": 0,
+   "yt_views_total": 2144,
+   "yt_views_note": "Studio Shorts 清單 12 支公開影片加總（idforbin 帳號）",
+   "yt_subs": 2,
+   "yt_comments": 0,
+   "yt_top": {
+    "id": "ETFGH2uRWWQ",
+    "views": 1150
+   },
+   "sc_impressions": 17,
+   "sc_clicks": 0,
+   "sc_pos": 9,
+   "sc_range": "28 天（2026-11-25～12-22，SEO 官方資料試算表）",
+   "sc_pages": "首頁 16 次 排名 9.3；q/qianzhen-reshuiqi.html 1 次 排名 5（查詢 rinnai 熱水器 維修 排名 3）",
+   "indexed_pages": 6,
+   "indexed_list": "/、a/tainan-shezhai、q/fengshan、q/lingya、q/qianzhen、q/zixiu-kouzu",
+   "sitemap_urls": 17,
+   "sitemap": "等待中，上次讀取：從未",
+   "trend": "網站 12/18–12/24：9,4,9,11,8,6,4（前 7 天不足，暫不比）；YT 12/24 987 → 12/25 2,144"
   }
  },
  "gate": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "rule": "網站每天 ≥1,000 連續 7 天，或 YT 網站各 ≥1,000 連續 7 天，或單片 ≥10,000",
   "site_days_over_1000": 0,
-  "site_yesterday": 6,
-  "yt_top_single": 481,
+  "site_yesterday": 4,
+  "yt_top_single": 1150,
   "passed": false
  },
  "money": {
@@ -426,9 +460,7 @@
   "稅籍資料是 2026-12-05 快照：每月第一個週一重抓（財政部 BGMOPEN1.csv，在使用者電腦的瀏覽器裡篩修繕業）並更新 kh.json、home-data.js",
   "認領沒有身分驗證：只有『衝突待確認』與 LINE 更正兩道；是否加名片／招牌照片由創辦人決定",
   "LINE 機器人 v2（防偽造、取代舊認領、刪除與更正）12/15 部署，等創辦人用手機實測",
-  "稅籍「使用統一發票」欄約 99% 為是，名單的「有開發票」篩選幾乎沒有區別力",
-  "app.html 還有 12px 小字（home 按鈕等），下一趟調整",
-  "舊的 q/ 文章：前鎮、左營在橫式矮螢幕第 1 站會被切掉（鳳山、苓雅 12/21 已套用仁武篇修正）"
+  "稅籍「使用統一發票」欄約 99% 為是，名單的「有開發票」篩選幾乎沒有區別力"
  ],
  "run": [
   {
@@ -554,6 +586,15 @@
    "slot": "night",
    "ok": true,
    "note": "15:00 那趟：中午只差音樂確認，已確認，不補跑、不通知"
+  },
+  {
+   "d": "2026-12-25",
+   "slot": "12:00",
+   "ok": true,
+   "short": "https://youtube.com/shorts/AY_Jc1AmYuc（排定 20:00）",
+   "music": "Happy Beach Music（對話裡已加）",
+   "seo": "B 類：台中社宅、仁武漏水 2 頁要求建立索引（未收錄，先修收錄、不改標題）；本週 seo_edits 0",
+   "note": "今天的 Short 是審片第一支（RULES 第四十三節），已排定 20:00 就算；SEO 照 B 類完成；三件齊"
   }
  ],
  "log": [
@@ -660,6 +701,14 @@
    "next": "15:00 或 12/25 重開編輯器確認 Ukulele Beach；12/25 照 next_topic 做縣市接住率（新北或桃園），第 0 秒大數字紅字＋地圖；開頭補一句生活情境（看的人 A1）",
    "fix": "改一件事：app.html 量化圖標籤與分頁數字原本 10px（2 處，手機看不清楚），改 12px；4 種螢幕都沒有多出捲動。影片：台南 481 仍第一，高雄房東 32、仁武漏水 58；縣市大數字題勝出",
    "reviewers": "看的人：上班族 A1 第 0 秒後加生活情境、A2 補『不是金額太高，是沒先給期限』；房東 B1 加房東先回覆就不會被扣租、B2 留言問題改成房東會答的。採用：無（影片已發布，A1、B1 留給下一支）"
+  },
+  {
+   "d": "2026-12-25",
+   "done": "互動 0（YT 留言 0、API 認領 0）；數字：造訪 12/24 4 人、今天到 12:05 2 人；YT 12 支公開共 2,144、訂閱 2、ETFGH2uRWWQ（自修扣租）1,150 成為第一；Search Console 28 天曝光 17、點擊 0、已編入 6 頁；台中社宅、仁武漏水要求建立索引",
+   "stuck": "Studio 用 authuser=1 直接開頻道網址會 403，要在 Studio 頭像選單→切換帳戶點『租屋供給地圖 @fixmaptw』（第 5 個）才進得去；youtube.com/channel_switcher 點了不會帶到 Studio",
+   "next": "12/26 起每日 1 支新風格（照 AY_Jc1AmYuc 的做法：固定主角大樓＋金鑰匙、第二個答案、揭曉前音樂停）；12/26 先重開編輯器確認 AY_Jc1AmYuc 已公開、音軌在；收錄還差 zuoying、kaohsiung-baozu、track、repair",
+   "fix": "影片：自修扣租（法院判決數字＋順序）一天 1,150，遠高於社宅縣市題（台南 486）；租屋糾紛＋判決數字是目前最強方向。改一件事：今天沒改網站（有曝光的頁 14 天內改過；把力氣放在收錄）",
+   "reviewers": "看的人：上班族 A1 修繕按鈕依縣市顯示（台中讀者覺得高雄不相關）、A2 首段加『今天就傳這一句』；房東 B1 標題加房東視角、B2 首段寫明『房東期限內回覆就不會被扣租』。採用：B2 與 A2 列為下次改這頁（14 天鎖到 1/6 之後）的候選，A1 列入版面建議"
   }
  ],
  "article_template": "ops/article_gen.py（12/17 起區名、標題、日期都集中在最上面改；目錄要保留舊文章並加新的一列）",
@@ -834,8 +883,8 @@
    },
    "views_24h": 0,
    "views_7d": null,
-   "views_now": 58,
-   "asof": "2026-12-24 12:15（Studio Shorts 清單）"
+   "views_now": 57,
+   "asof": "2026-12-25 12:20（Studio Shorts 清單，idforbin 帳號）"
   },
   {
    "d": "2026-12-21",
@@ -877,8 +926,8 @@
    },
    "views_24h": 475,
    "views_7d": null,
-   "views_now": 481,
-   "asof": "2026-12-24 12:15（Studio Shorts 清單）",
+   "views_now": 486,
+   "asof": "2026-12-25 12:20（Studio Shorts 清單，idforbin 帳號）",
    "avg_viewed_pct": 65.3
   },
   {
@@ -918,8 +967,8 @@
    },
    "views_24h": 31,
    "views_7d": null,
-   "views_now": 32,
-   "asof": "2026-12-24 12:15（Studio Shorts 清單）"
+   "views_now": 33,
+   "asof": "2026-12-25 12:20（Studio Shorts 清單，idforbin 帳號）"
   },
   {
    "d": "2026-12-23",
@@ -960,7 +1009,25 @@
    "published": "2026-12-24 12:20",
    "music": "Ukulele Beach（12:23 儲存，看到「編輯的影片正在處理中」；下一趟重開確認）",
    "views_24h": null,
-   "views_7d": null
+   "views_7d": null,
+   "views_now": 1150,
+   "asof": "2026-12-25 12:20（Studio Shorts 清單，idforbin 帳號）",
+   "views_24h_note": "約 1 天後 1,150（12/25 12:20）"
+  },
+  {
+   "d": "2026-12-25",
+   "id": "AY_Jc1AmYuc",
+   "url": "https://youtube.com/shorts/AY_Jc1AmYuc",
+   "status": "已排定 2026-12-25 20:00",
+   "publish": "排程 2026-12-25 20:00",
+   "title": "漏水要修 10 天不能住，房租還要照付嗎？ #租屋 #房東 #shorts",
+   "topic": "漏水修繕期間不能住，房租可扣",
+   "s5": true,
+   "hero": "頭像那棟樓，手拿金鑰匙（項目總機盤 hero/fm3d_m.py.txt）",
+   "src": "項目總機盤 hero/fm17.html.txt",
+   "music": "Happy Beach Music（停在 9.3 秒）",
+   "basis": "內政部住宅租賃定型化契約應記載事項修繕條款；4,000 元是舉例（月租 12,000）",
+   "note": "12/25 審片第一支，由對話做、創辦人已確認（RULES 第四十三節）；算今天的 1 支，每日排程不重做、不提早公開。12/25 12:20 Studio 看到已排定、0 觀看"
   }
  ],
  "articles": [
@@ -1393,10 +1460,11 @@
    "clicks": 0,
    "pos": null,
    "tag": "🔴",
-   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
+   "asof": "2026-12-25（SEO 官方資料，28 天到 12-22）",
    "conclusion": "2026-12-21 加文章結尾結論（總則第二十六節）",
    "indexnow": "2026-12-21",
-   "red": "2026-12-22 滿 7 天 0 曝光（Search Console 只有首頁有曝光、已編入 4 頁）；照第十七節：鳳山漏水不再往下寫，文章保留"
+   "red": "2026-12-22 滿 7 天 0 曝光（Search Console 只有首頁有曝光、已編入 4 頁）；照第十七節：鳳山漏水不再往下寫，文章保留",
+   "index": "12/25 官方資料：已編入"
   },
   {
    "title": "苓雅跳電找誰？",
@@ -1406,9 +1474,10 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
+   "asof": "2026-12-25（SEO 官方資料，28 天到 12-22）",
    "conclusion": "2026-12-21 加文章結尾結論（總則第二十六節）",
-   "indexnow": "2026-12-21"
+   "indexnow": "2026-12-21",
+   "index": "12/25 官方資料：已編入"
   },
   {
    "title": "前鎮熱水器壞了找誰修？",
@@ -1418,9 +1487,10 @@
    "clicks": 0,
    "pos": 5,
    "tag": "🟡",
-   "asof": "2026-12-22",
+   "asof": "2026-12-25（SEO 官方資料，28 天到 12-22）",
    "indexnow": "2026-12-21",
-   "conclusion": "2026-12-23 加文章結尾結論＋橫式手機修正（總則第二十六節）"
+   "conclusion": "2026-12-23 加文章結尾結論＋橫式手機修正（總則第二十六節）",
+   "index": "12/25 官方資料：已編入"
   },
   {
    "title": "左營冷氣壞了找誰修？",
@@ -1430,7 +1500,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
+   "asof": "2026-12-25（SEO 官方資料，28 天到 12-22）",
    "indexnow": "2026-12-21",
    "conclusion": "2026-12-23 加文章結尾結論＋橫式手機修正（總則第二十六節）"
   },
@@ -1442,8 +1512,9 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
-   "indexnow": "2026-12-21"
+   "asof": "2026-12-25（SEO 官方資料，28 天到 12-22）",
+   "indexnow": "2026-12-21",
+   "index": "12/25 網址審查：未編入（Google 無法辨識的網址）；12/25 已要求建立索引"
   },
   {
    "title": "仁武漏水找誰修？",
@@ -1453,8 +1524,9 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
-   "indexnow": "2026-12-21"
+   "asof": "2026-12-25（SEO 官方資料，28 天到 12-22）",
+   "indexnow": "2026-12-21",
+   "index": "12/25 網址審查：未編入（Google 無法辨識的網址）；12/25 已要求建立索引"
   },
   {
    "title": "台南社宅夠嗎？",
@@ -1464,8 +1536,8 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
-   "index": "12/21 12:14 已要求建立索引（已加入優先檢索佇列）；網址審查：未編入（Google 還不知道這個網址）",
+   "asof": "2026-12-25（SEO 官方資料，28 天到 12-22）",
+   "index": "12/25 官方資料：已編入",
    "indexnow": "2026-12-21"
   },
   {
@@ -1476,7 +1548,7 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-23 12:30（Search Console 28 天、資料到 12-21：曝光 16 全在首頁，文章 0）",
+   "asof": "2026-12-25（SEO 官方資料，28 天到 12-22）",
    "indexnow": "2026-12-22",
    "index": "12/23 網址審查顯示已要求建立索引"
   },
@@ -1488,8 +1560,9 @@
    "clicks": 0,
    "pos": null,
    "tag": "⚪",
-   "asof": "2026-12-23（新文章）",
-   "indexnow": "2026-12-23"
+   "asof": "2026-12-25（SEO 官方資料，28 天到 12-22）",
+   "indexnow": "2026-12-23",
+   "index": "12/25 官方資料：已編入"
   }
  ],
  "subs": {
@@ -1501,7 +1574,8 @@
   "2026-12-21": 1,
   "2026-12-22": 1,
   "2026-12-23": 1,
-  "2026-12-24": 1
+  "2026-12-24": 1,
+  "2026-12-25": 2
  },
  "video_template": "ops/short_template.html（window.STYLE='B' 切換 B 版；用 home-data.js 的數字）",
  "project_prev": "修繕師傅地圖（2026-12-19 升級，修繕降為子項目 repair.html）",
@@ -1544,15 +1618,23 @@
  "seo_week": {
   "week": "2026-12-21~12-27",
   "edits": 0,
-  "note": "12/24 沒改：有曝光的頁只有首頁（16 次、排名 9.2）與前鎮熱水器（1 次、排名 5，查詢 rinnai 熱水器 維修 排名 3），兩頁都在 12/22–12/23 改過，14 天內不動；Google 已編入 5 頁／sitemap 17 頁，第四十節：㗊品 4 頁送完前不按要求建立索引"
+  "note": "12/24 沒改：有曝光的頁只有首頁（16 次、排名 9.2）與前鎮熱水器（1 次、排名 5，查詢 rinnai 熱水器 維修 排名 3），兩頁都在 12/22–12/23 改過，14 天內不動；Google 已編入 5 頁／sitemap 17 頁，第四十節：㗊品 4 頁送完前不按要求建立索引；12/25：還沒收錄的頁先處理——台中社宅、仁武漏水 2 頁網址審查都是「Google 無法辨識的網址」（sitemap 從未被讀、沒有偵測到參照網頁），已要求建立索引（各站每天最多 2 頁，第四十節）；不改標題，算改舊頁的「收錄」那一步，不佔 seo_edits",
+  "index_req": [
+   {
+    "d": "2026-12-25",
+    "url": "https://fix-map.github.io/a/taichung-shezhai.html"
+   },
+   {
+    "d": "2026-12-25",
+    "url": "https://fix-map.github.io/q/renwu-loushui.html"
+   }
+  ]
  },
  "index_queue": [
   "https://fix-map.github.io/a/kaohsiung-baozu.html",
   "https://fix-map.github.io/a/tainan-shezhai.html",
-  "https://fix-map.github.io/a/taichung-shezhai.html",
   "https://fix-map.github.io/q/fengshan-loushui.html",
   "https://fix-map.github.io/q/lingya-tiaodian.html",
-  "https://fix-map.github.io/q/zuoying-lengqi.html",
-  "https://fix-map.github.io/q/renwu-loushui.html"
+  "https://fix-map.github.io/q/zuoying-lengqi.html"
  ]
 }
