@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="720" height="1280"></canvas><script src="lib.js"></script><script src="fixmap_all.js"></script><script src="lib2.js"></script><script>
+const G0=2.8,A1=5.5,DB=8.6,STOP=9.9,REV=10.2;const he=heroOf(390,874,625);
+const SR='內政部：住宅租賃定型化契約不得記載事項第 10 點、111-07-21 新聞稿・要符合租補資格';
+// 簽約桌：暖色牆、木桌、檯燈
+const desk=(d=0)=>{let G=x.createLinearGradient(0,0,0,H);G.addColorStop(0,'#3b2a5c');G.addColorStop(1,'#1a1030');x.fillStyle=G;x.fillRect(0,0,W,H);x.fillStyle='rgba(255,214,120,.16)';x.beginPath();x.moveTo(600,270);x.lineTo(360,860);x.lineTo(720,860);x.lineTo(720,270);x.fill();x.fillStyle='#8a5a34';x.fillRect(0,860,W,H-860);for(let i=0;i<7;i++){x.fillStyle='rgba(0,0,0,.16)';x.fillRect(0,880+i*58,W,5)}if(d){x.fillStyle=`rgba(10,5,22,${d})`;x.fillRect(0,0,W,H)}};
+const paper=(X,Y,s,r,k=0,sign=1)=>{if(s<=0)return;x.save();x.translate(X,Y);x.rotate(r);x.scale(s,s);RR(-190,-215,380,430,10,'#fdfaf0',K,7);T('租賃契約',0,-165,54,K,{st:0});x.fillStyle='#c9c2b0';for(let i=0;i<2;i++)x.fillRect(-150,-112+i*26,300-i*70,10);RR(-168,-48,336,126,10,'#ffe3e0',R1,6);T('不准申請',0,-14,52,'#c22',{st:0});T('租金補貼',0,44,52,'#c22',{st:0});if(sign){T('房客簽名',-84,140,34,'#556',{st:0});x.beginPath();x.moveTo(0,150);x.bezierCurveTo(30,100,50,180,80,135);x.bezierCurveTo(100,110,120,170,155,130);x.lineWidth=7;x.strokeStyle='#1c3fd0';x.stroke()}
+ if(k>0){const q=mix(2,1,eo(k));x.save();x.rotate(-.2);x.scale(q,q);x.globalAlpha=cl(k*3);RR(-150,-62,300,124,16,'rgba(255,255,255,.9)','#0a9a55',12);T('無效',0,4,96,'#0a9a55',{st:0});x.restore()}x.restore()};
+const env=(X,Y,s,r=0)=>{if(s<=0)return;x.save();x.translate(X,Y);x.rotate(r);x.scale(s,s);RR(-125,-85,250,170,14,'#ffd23f',K,7);x.beginPath();x.moveTo(-122,-80);x.lineTo(0,14);x.lineTo(122,-80);x.lineWidth=6;x.strokeStyle=K;x.stroke();T('政府租補',0,45,50,K,{st:0,max:220});x.restore()};
+start(12.8,REV,STOP,t=>{const g=t;
+ if(t<G0){desk();T('政府要給我租補',360,92,92,WH,{sc});T('合約卻不准申請？',360,206,88,YE,{sc});paper(215,535,1,-.04);env(560,470+Math.sin(g*5)*8,1,.06);T('給！',560,345,70,G1,{sc});
+  he('wow',190,1210,400,Math.sin(g*15)*.03,1+.03*Math.sin(g*14));card(520,1010,350,170,bk((t-.9)/.2),()=>{T('房東：',0,-36,44,WH,{st:0});T('你都簽名了',0,32,54,WH,{st:0})},{f:R1,b:'#fff',r:-.04});srcl(SR);return}
+ if(t<A1){const u=t-G0;desk(.35);T('簽了就不能申請？',360,120,88,WH,{sc,s:bk(u/.2)});T('租金補貼',360,220,58,CY,{sc,s:bk((u-.15)/.2)});he('think',160,1200,400,Math.sin(g*5)*.03);opts(u,['不能申請','照樣能申請'],515,985,380);count(u,.88,360,600);srcl(SR);return}
+ if(t<DB){const u=t-A1;desk(.4);T('B！照樣能申請',360,96,108,YE,{sc,s:bk(u/.2)});T('這一條寫了也不算',360,210,66,WH,{sc,s:bk((u-.2)/.2)});paper(360,510,1.05,-.02,cl((u-.5)/.2));
+  he('look',150,1210,350,Math.sin(g*6)*.03,1+.02*Math.sin(g*12));card(515,960,390,150,bk((u-1.2)/.2),()=>{T('也不用先問',0,-32,48,WH,{st:0});T('房東同意',0,32,56,YE,{st:0})});srcl(SR);return}
+ if(t<REV){const u=t-DB,dk=t>=STOP;desk(dk?.68:.4);T('那房東',360,110,96,WH,{sc,s:bk(u/.18)});T(dk?'……':'是不是虧到了？',360,234,92,YE,{sc,s:bk((u-.12)/.18)});env(360,520,1.5*bk((u-.2)/.2),.03);he('think',210,1200,420,Math.sin(g*(dk?50:6))*.012);srcl(SR);return}
+ const q=t-REV,e=bk(q/.25),[dx,dy]=shake(q);x.save();x.translate(dx,dy);desk(.35);x.restore();T('房東反而能',360,96,104,CY,{sc,s:e,max:660});T('少繳稅',360,222,136,YE,{sc,s:bk((q-.15)/.2)});
+ card(360,430,630,220,bk((q-.12)/.2),()=>{T('房客申請租補',0,-58,56,'#445',{st:0});T('房東＝公益出租人',0,32,70,'#0a7a45',{st:0,max:590})},{f:'#fdfaf0',b:YE});
+ card(360,635,630,130,bk((q-.35)/.2),()=>{T('所得稅等有減免',0,2,64,WH,{st:0,max:590})},{f:'#0a9a55',b:'#fff'});
+ he('up',170,1200,350,Math.sin(q*9)*.05,1+.03*Math.sin(q*18));spark(360,540,q,36,820,[YE,'#fff',CY]);endc(q-.7,'傳給你的房東看','點頭像，首頁有連結',525,1040,360);srcl(SR);flash(q,.1)});
+</script>
